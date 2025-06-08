@@ -1,10 +1,12 @@
 import { ConnectionPool } from 'mssql';
+import dotenv from "dotenv";
+dotenv.config();
 
 const config = {
-    user: 'sa',
-    password: 'Brezzy1234!',
-    server: 'localhost',
-    database: 'AuthService',
+    user: process.env.USER_DB,
+    password: process.env.PASSWORD_DB,
+    server: process.env.SERVER_DB,
+    database: process.env.DATABASE_DB,
     options: {
         encrypt: false,
         trustServerCertificate: true
@@ -22,4 +24,4 @@ const poolPromise = new ConnectionPool(config)
         throw err;
     });
 
-export { poolPromise };
+export default poolPromise;

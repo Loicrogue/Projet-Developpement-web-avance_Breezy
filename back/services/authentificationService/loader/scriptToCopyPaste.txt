@@ -1,0 +1,6 @@
+Avec un terminal ouvert dans ce dossier dossier :
+
+docker pull mcr.microsoft.com/mssql/server:2022-latest
+docker-compose up -d
+winget install --id Microsoft.SqlCmd --source winget
+sqlcmd -S localhost -U sa -P Brezzy1234! -i init.sql
