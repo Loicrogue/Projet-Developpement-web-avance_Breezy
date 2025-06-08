@@ -24,15 +24,6 @@ const generateRefreshToken = (user: AuthType) => {
     }
 };
 
-const testRoute = (req: any, res: any) => {
-    try{
-        res.send(req.user.mail + ' ' +req.user.password);
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
-};
-
 const refreshToken = async(req: any, res: any) => {
     try{
         const refreshToken = req.body.token;
@@ -92,7 +83,7 @@ const register = async (req: any, res: any) => {
             accessToken: accessToken, refreshToken: newRefreshToken.token,
         });
     } catch (err: any) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json(err);
     }
 };
 
@@ -101,8 +92,6 @@ const login = async(req: any, res: any) => {
     try{
         const mail: string = req.body.mail;
         const password: string = req.body.password;
-
-        if(!mail || !password) return res.status(401).json({error: `missing datas`});
 
         const userDb = await AuthDB.findOne({
             where: {
@@ -146,4 +135,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {testRoute, refreshToken, register, login, logout}
+export default {refreshToken, register, login, logout}

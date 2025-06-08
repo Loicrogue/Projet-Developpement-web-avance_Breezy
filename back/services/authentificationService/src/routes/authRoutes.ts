@@ -3,7 +3,6 @@ import authController from '../controllers/authController'
 import authenticateToken from '../middlewares/tokenCheckMiddleware'
 const router = express.Router();
 
-router.get('/', authenticateToken, authController.testRoute);
 router.post('/token', authController.refreshToken);
 router.post('/register', authController.register);
 router.post('/login', authController.login);
