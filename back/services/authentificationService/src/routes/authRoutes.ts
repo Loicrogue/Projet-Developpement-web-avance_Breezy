@@ -1,6 +1,5 @@
 import express from "express";
 import authController from '../controllers/authController'
-import authenticateToken from '../middlewares/tokenCheckMiddleware'
 const router = express.Router();
 
 router.post('/token', authController.refreshToken);
