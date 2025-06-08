@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mongo-users:
+    image: mongo:7.0
+    container_name: mongo-users
+    ports:
+      - 27018:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: rootUrootUserServiceser
+      MONGO_INITDB_ROOT_PASSWORD: rootUserService
+      MONGO_INITDB_DATABASE: dbUserService
+    volumes:
+      - mongo-users-data:/data/db
+
+volumes:
+  mongo-users-data:

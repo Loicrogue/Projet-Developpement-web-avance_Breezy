@@ -20,6 +20,7 @@
     "http": "^0.0.1-security",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.15.1",
+    "morgan": "^1.10.0",
     "mssql": "^11.0.1",
     "nodemon": "^3.1.10",
     "sequelize": "^6.37.7"
@@ -35,6 +36,7 @@
     "@types/express": "^5.0.2",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/mongoose": "^5.11.96",
+    "@types/morgan": "^1.9.10",
     "@types/mssql": "^9.1.7",
     "@types/nodemon": "^1.19.6",
     "@types/sequelize": "^4.28.20",

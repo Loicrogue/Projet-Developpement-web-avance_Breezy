@@ -8,4 +8,4 @@ router.post('/register', requiredFieldBody(["mail", "password"]), authController
 router.post('/login', requiredFieldBody(["mail", "password"]), authController.login);
 router.delete('/logout', requiredFieldBody(["token"]), authController.logout);
 
-export default router;
+export default router; 

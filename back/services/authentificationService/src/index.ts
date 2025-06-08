@@ -8,6 +8,7 @@ import authRoutes from "./routes/authRoutes";
 import sequelize from "./database/connection";
 import T_auth from "./models/auth";
 import T_refreshToken from "./models/refreshToken";
+import morgan from "morgan";
 
 
 const app = express();
@@ -15,7 +16,7 @@ const app = express();
 app.use(cors({
     credentials: true
 }));
-
+app.use(morgan('combined'));
 app.use(compression());
 app.use(cookieParser());
 app.use(bodyParser.json());

@@ -80,7 +80,7 @@ const register = async (req: any, res: any) => {
         });
 
         res.status(200).json({
-            accessToken: accessToken, refreshToken: newRefreshToken.token,
+            accessToken: accessToken, refreshToken: newRefreshToken.token, id_authentication: user.id_authentication
         });
     } catch (err: any) {
         res.status(500).json(err);

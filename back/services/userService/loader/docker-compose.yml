@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mssql_Auth:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_auth
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Brezzy1234!
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_auth:/var/opt/mssql
+      - ./mssql_init_auth:/docker-entrypoint-initdb.d
+    restart: always
+
+  mssql_User:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_user
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Brezzy1234!
+    ports:
+      - "1434:1433"
+    volumes:
+      - mssql_user:/var/opt/mssql
+      - ./mssql_init_user:/docker-entrypoint-initdb.d
+    restart: always
+
+volumes:
+  mssql_auth:
+  mssql_user:

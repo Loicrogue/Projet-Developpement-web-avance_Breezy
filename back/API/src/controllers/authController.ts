@@ -18,16 +18,22 @@ const refreshToken = async(req: any, res: any) => {
         res.status(response.status).json(response.data);
     }
     catch(err: any){
-        res.status(500).json(err);
+        res.status(500).json(err.response.data);
     }
 };
 
 const register = async (req: any, res: any) => {
     try {
-       const response = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/register`, req.body);
-        res.status(response.status).json(response.data);
+        const responseAuth = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/register`, req.body);
+        
+        const responseUser = await axios.post( `${process.env.LINK_USER_SERVICE}/user/createUser`,{
+                id_authentication: (responseAuth.data as any).id_authentication
+            }
+        );
+
+        res.status(200).json(responseAuth.data);
     } catch (err: any) {
-        res.status(500).json(err);
+        res.status(500).json(err.response.data);
     }
 };
 
@@ -38,7 +44,7 @@ const login = async(req: any, res: any) => {
         res.status(response.status).json(response.data);
     }
     catch(err: any){
-        res.status(500).json(err);
+        res.status(500).json(err.response.data);
     }
 };
 
@@ -48,7 +54,7 @@ const logout = async (req: any, res: any) => {
         res.status(response.status).json(response.data);
     }
     catch(err: any){
-        res.status(500).json(err);
+        res.status(500).json(err.response.data);
     }
 };
 
