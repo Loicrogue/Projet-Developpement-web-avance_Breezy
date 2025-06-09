@@ -53,6 +53,22 @@ const login = async(req: any, res: any) => {
     }
 };
 
+const isCorrectToken = async(req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/isCorrectToken`, {
+            headers: {
+                Authorization: req.headers.authorization,
+                'Content-Type': 'application/json'
+            }
+        })
+        res.status(response.status).json(response.data);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
+
 const logout = async (req: any, res: any) => {
     try{
         const response = await axios.delete(`${process.env.LINK_AUTH_SERVICE}/auth/logout`, req.body);
@@ -63,4 +79,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout}
+export default {refreshToken, register, login, logout, isCorrectToken}

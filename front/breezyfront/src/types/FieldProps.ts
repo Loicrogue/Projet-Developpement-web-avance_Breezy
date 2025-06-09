@@ -1,0 +1,11 @@
+import React from "react";
+
+export type FieldProps = {
+  name: string;
+  label: string;
+  type?: string;
+  value: string;
+  required?: boolean;
+  placeholder?: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+};

@@ -1,15 +1,15 @@
 // @ts-expect-error react
 import React from "react";
-import ListCardComponent from "../components/listCardComponent";
+import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 
-function Home() {
-    
-    return (
-      <div>
-        <h1>Nos Produits</h1>
-          <ListCardComponent/>
-      </div>
-    );
-  }
+const Home = () => {
 
-export default Home
+  useCheckValidateJWT()
+  return (
+    <div>
+      <h1>Si je vois ce message, alors je peux putain arreter de bosser</h1>
+    </div>
+  );
+};
+
+export default Home;

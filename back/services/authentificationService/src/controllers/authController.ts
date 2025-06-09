@@ -41,7 +41,7 @@ const refreshToken = async(req: any, res: any) => {
         jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err:any, user:AuthType) => {
             if(err) return res.status(403).json({error: `${err}`});
             const accessToken = generateAccessToken({id_authentication: user.id_authentication, userRight: user.userRight, mail: user.mail});
-            res.json({accesToken: accessToken});
+            res.status(200).json({accessToken: accessToken});
         });
     }
     catch(err: any){
@@ -110,7 +110,7 @@ const login = async(req: any, res: any) => {
                 token: refreshToken
             });
 
-            res.status(200).json({accesToken: accessToken, refreshToken: newRefreshToken.token});
+            res.status(200).json({accessToken: accessToken, refreshToken: newRefreshToken.token});
         }
         else{
             res.status(401).json({error: `uncorrect password`});
@@ -120,6 +120,18 @@ const login = async(req: any, res: any) => {
         res.status(500).json(err);
     }
 };
+
+const isCorrectToken = ((req:any, res:any, next:any) => {
+    const authHeader:string = req.headers['authorization'];
+    if(authHeader == null) return res.status(401).json({error: `authHeader missing`});
+    const token:string|undefined = authHeader && authHeader.split(' ')[1];
+    if(token == null) return res.status(401).json({error: `token missing`});
+
+    jwt.verify(token, process.env.ACCES_TOKEN_SECRET, (err: any, user: string) => {
+        if(err) return res.status(403).json({error: `${err}`});
+        res.status(200).json({message: true});
+    })
+});
 
 const logout = async (req: any, res: any) => {
     try{
@@ -135,4 +147,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout}
+export default {refreshToken, register, login, logout, isCorrectToken}

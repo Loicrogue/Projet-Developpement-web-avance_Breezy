@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const client = axios.create({
-  baseURL: "https://fakestoreapi.com",
+  baseURL: "http://localhost:8070",
   timeout: 5000,
 });
 
