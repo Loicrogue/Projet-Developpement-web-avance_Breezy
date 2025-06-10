@@ -1,35 +1,13 @@
-import React from "react";
-import type { FieldProps } from "../types/FieldProps";
+import React from 'react';
+import type { FieldProps } from '../types/FieldProps';
 
-const Field: React.FC<FieldProps> = ({
-  name,
-  label,
-  type = "text",
-  value,
-  required = false,
-  onChange,
-}) => {
-  return (
-    <div style={{ marginBottom: "1vh" }}>
-      <label style={{ display: "block", marginBottom: "0.25vh" }}>
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        value={value}
-        onChange={onChange}
-        required={required}
-        style={{
-          padding: "0.5vw",
-          width: "100%",
-          border: "1px solid #ccc",
-          borderRadius: "4px",
-        }}
-      />
-    </div>
-  );
+const Field: React.FC<FieldProps> = ({ name, label, type = 'text', value, required = false, onChange }) => {
+    return (
+        <div className="mb-2">
+            <label className="block font-bold">{label} :</label>
+            <input id={name} name={name} type={type} value={value} onChange={onChange} required={required} className="bg-white border border-green-breezy rounded-xl p-2 w-75" />
+        </div>
+    );
 };
 
 export default Field;

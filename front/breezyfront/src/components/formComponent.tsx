@@ -1,40 +1,34 @@
-import React from "react";
-import Field from "./fieldComponent";
-import type { FieldProps } from "../types/FieldProps";
+import React from 'react';
+import Field from './fieldComponent';
+import type { FieldProps } from '../types/FieldProps';
 
 type FormData = { [key: string]: string };
 
 interface RegisterFormProps {
-  title: string;
-  formData: FormData;
-  fields: FieldProps[];
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onSubmit: (e: React.FormEvent) => void;
+    title: string;
+    showTitle: boolean;
+    formData: FormData;
+    fields: FieldProps[];
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onSubmit: (e: React.FormEvent) => void;
 }
 
-const RegisterForm: React.FC<RegisterFormProps> = ({ title, formData, fields, onChange, onSubmit }) => {
-  return (
-    <form onSubmit={onSubmit} style={{ maxWidth: 400, margin: "0 auto" }}>
-      <h2>{title}</h2>
+const RegisterForm: React.FC<RegisterFormProps> = ({ title, showTitle, formData, fields, onChange, onSubmit }) => {
+    return (
+        <form onSubmit={onSubmit}>
+            {showTitle && <h2>{title}</h2>}
 
-      {fields.map(({ name, label, type = "text", required = false, placeholder }, i) => (
-        <Field
-          key={i}
-          name={name}
-          label={label}
-          type={type}
-          required={required}
-          placeholder={placeholder}
-          value={formData[name] || ""}
-          onChange={onChange}
-        />
-      ))}
+            {fields.map(({ name, label, type = 'text', required = false, placeholder }, i) => (
+                <Field key={i} name={name} label={label} type={type} required={required} placeholder={placeholder} value={formData[name] || ''} onChange={onChange} />
+            ))}
 
-      <button type="submit" style={{ padding: "0.5rem 1rem" }}>
-        {title}
-      </button>
-    </form>
-  );
+            <div className="flex justify-center">
+                <button type="submit" className="text-white bg-green-breezy font-bold py-1 px-4 rounded-xl cursor-pointer mt-5 hover:bg-white hover:text-black transition duration-300">
+                    {title}
+                </button>
+            </div>
+        </form>
+    );
 };
 
 export default RegisterForm;
