@@ -1,7 +1,6 @@
 import client from '../utils/client';
 
-export const saveUserInfosApi = (formData : {[key: string]: string }, id_authentication) => client.post('/user/saveUserInfos', {
-    id_authentication : id_authentication,
+export const saveUserInfosApi = (formData : {[key: string]: string }) => client.post('/user/saveUserInfos', {
     pseudo : formData.pseudo,
     at : formData.at,
     bio : formData.bio,

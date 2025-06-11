@@ -31,8 +31,8 @@ async function testConnection() {
     console.log("Connexion réussie à la base de données.");
 
     const server = http.createServer(app);
-    server.listen(8081, () => {
-        console.log('server running on http://localhost:8081')
+    server.listen(8086, () => {
+        console.log('server running on http://localhost:8086')
     });
 
   } catch (error) {

@@ -24,6 +24,6 @@ app.use('/user', userRoutes);
 app.use('/post', postRoutes);
 
 const server = http.createServer(app);
-server.listen(8070, () => {
-    console.log('server running on http://localhost:8070')
+server.listen(8071, () => {
+    console.log('server running on http://localhost:8071')
 });

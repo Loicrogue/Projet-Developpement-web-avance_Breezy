@@ -1,8 +1,9 @@
 import express from "express";
 import userController from '../controllers/userController'
 import requiredFieldBody from "../middlewares/requiredFieldsMiddleware";
+import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
 const router = express.Router();
 
-router.post('/saveUserInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "pp", "adress", "birthday"]), userController.saveUserInfos);
+router.post('/saveUserInfos', requiredFieldBody(["pseudo", "at", "bio", "pp", "adress", "birthday"]), userController.saveUserInfos);
 
-export default router; 
+export default router;
