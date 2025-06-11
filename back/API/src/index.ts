@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import compression from "compression";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes"
+import userRoutes from "./routes/userRoutes"
 //import postRoutes from "./routes/postRoutes"
 import morgan from "morgan"
 
@@ -19,6 +20,7 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 
 app.use('/auth', authRoutes);
+app.use('/user', userRoutes);
 //app.use('/post', postRoutes);
 
 const server = http.createServer(app);

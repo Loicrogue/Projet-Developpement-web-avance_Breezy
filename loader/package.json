@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "sqlcmd": "^3.0.4"
+  }
+}

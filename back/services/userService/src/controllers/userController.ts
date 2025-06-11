@@ -7,10 +7,10 @@ const createUser = async(req: any, res: any) => {
             pathProfilePicture: null,
             pseudo: null,
             atPseudo: null,
-            descriptionU: null,
+            description: null,
             emplacement: null,
             birthday: null,
-            languageU: null,
+            language: null,
             theme: null
         });
         res.status(200).json("ok");
@@ -20,5 +20,22 @@ const createUser = async(req: any, res: any) => {
     }
 }
 
+const saveUserInfos = async(req: any, res: any) => {
+    try{
+        await userDB.update(
+            {   pathProfilePicture: req.body.pp,
+                pseudo: req.body.pseudo,
+                atPseudo: req.body.at,
+                description: req.body.bio,
+                emplacement: req.body.adress,
+                birthday: req.body.birthday, },                     // les champs à modifier
+            { where: { id: req.body.id_authentication } }           // la condition (id ou autre)
+            );
+        res.status(200).json("ok");
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+}
 
-export default {createUser};
+export default {createUser, saveUserInfos};

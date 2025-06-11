@@ -7,6 +7,7 @@ const Field: React.FC<FieldProps> = ({
   type = "text",
   value,
   required = false,
+  placeholder = "",
   onChange,
 }) => {
   return (
@@ -19,6 +20,7 @@ const Field: React.FC<FieldProps> = ({
         name={name}
         type={type}
         value={value}
+        placeholder={placeholder}
         onChange={onChange}
         required={required}
         style={{

@@ -42,7 +42,6 @@ const register = async (req: any, res: any) => {
     }
 };
 
-
 const login = async(req: any, res: any) => {
     try{
         const response = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/login`, req.body);
@@ -68,7 +67,6 @@ const isCorrectToken = async(req: any, res: any) => {
     }
 };
 
-
 const logout = async (req: any, res: any) => {
     try{
         const response = await axios.delete(`${process.env.LINK_AUTH_SERVICE}/auth/logout`, req.body);
@@ -79,4 +77,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout, isCorrectToken}
+export default {refreshToken, register, login, logout, isCorrectToken};

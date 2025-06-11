@@ -1,4 +1,4 @@
-import { registerApi, loginApi, isCorrectTokenApi, refreshTokenApi } from "../api/authAPI";
+import { registerApi, loginApi, isCorrectTokenApi, refreshTokenApi} from "../api/authAPI";
 
 
 export async function register(mail: string, password: string) {

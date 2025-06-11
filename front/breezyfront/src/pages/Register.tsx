@@ -20,9 +20,7 @@ const Register = () => {
             e.preventDefault();
             const responseRegister = await register(formData.mail, formData.password);
             if(responseRegister.status === 200){
-                localStorage.setItem("accessToken", responseRegister.data.accessToken);
-                localStorage.setItem("refreshToken", responseRegister.data.refreshToken);
-                navigate('/');
+                navigate('/login');
             }
         }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
