@@ -22,7 +22,6 @@ const createUser = async(req: any, res: any) => {
 
 const saveUserInfos = async(req: any, res: any) => {
     try{
-        console.log("Saving user infos 222:", req.body);
         await userDB.update(
             {   pathProfilePicture: req.body.pp,
                 pseudo: req.body.pseudo,

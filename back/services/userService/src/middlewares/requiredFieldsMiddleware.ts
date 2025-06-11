@@ -15,7 +15,7 @@ const requiredFieldBody = (fieldsRequired: any[]) => {
                 missingFields.push(field)
             }
         });
-
+        
         if(missingFields.length > 0){
             return res.status(400).json({
                 error: `fields requested : ${missingFields.join(', ')}`,

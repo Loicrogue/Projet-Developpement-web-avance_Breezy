@@ -1,7 +1,7 @@
 import {saveUserInfosApi} from "../api/userAPI";
 
 export async function saveUserInfos(formData : {[key: string]: string }){
-    console.log("Saving user infos:", formData);
-    const response : any = await saveUserInfosApi(formData);
+    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
+    const response = await saveUserInfosApi(formData, token);
     return response;
 }

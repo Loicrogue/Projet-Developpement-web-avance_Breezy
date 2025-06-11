@@ -72,13 +72,13 @@ const isCorrectToken = async(req: any, res: any) => {
 };
 
 const getDecodeUserByToken = async(req: any) => {
-        const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
+        const response : any = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
             headers: {
                 Authorization: req.headers.authorization,
                 'Content-Type': 'application/json'
             }
         })
-        return response.data;
+        return response.data.decodeJWT;
 };
 
 const test = async(req: any, res: any) => {

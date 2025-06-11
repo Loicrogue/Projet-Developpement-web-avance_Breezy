@@ -1,10 +1,10 @@
 import client from '../utils/client';
 
-export const saveUserInfosApi = (formData : {[key: string]: string }) => {
-    
-    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
-    console.log("userAPI:", formData, token);
-    client.post('/user/saveUserInfos', {
+interface saveUserInfosResponse {
+  message: string;
+}
+
+export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.post<saveUserInfosResponse>('/user/saveUserInfos', {
         pseudo : formData.pseudo,
         at : formData.at,
         bio : formData.bio,
@@ -15,5 +15,4 @@ export const saveUserInfosApi = (formData : {[key: string]: string }) => {
         headers: {
              Authorization: `Bearer ${token}`
         }
-    })
-};
+});
