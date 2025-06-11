@@ -18,6 +18,7 @@
     "express": "^5.1.0",
     "http": "^0.0.1-security",
     "mongoose": "^8.15.1",
+    "morgan": "^1.10.0",
     "nodemon": "^3.1.10"
   },
   "devDependencies": {
@@ -29,6 +30,7 @@
     "@types/dotenv": "^6.1.1",
     "@types/express": "^5.0.2",
     "@types/mongoose": "^5.11.96",
+    "@types/morgan": "^1.9.10",
     "@types/nodemon": "^1.19.6",
     "eslint": "^9.28.0",
     "globals": "^16.2.0",

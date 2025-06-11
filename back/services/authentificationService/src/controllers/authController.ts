@@ -101,7 +101,7 @@ const login = async(req: any, res: any) => {
         if(!userDb) return res.status(401).json({error: `unknowned user`});
 
         if(await bcrypt.compare(password, userDb.password)){
-            const user: AuthType = {id_authentication: undefined, userRight: undefined, mail: mail};
+            const user: AuthType = {id_authentication: userDb.id_authentication, userRight: userDb.userRight, mail: mail};
 
             const accessToken: string = generateAccessToken(user);
             const refreshToken: string = generateRefreshToken(user);
@@ -147,4 +147,18 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout, isCorrectToken}
+const getDecodeUserByToken = (req: any, res: any) => {
+    try{
+        const authHeader:string = req.headers['authorization'];
+        if(authHeader == null) return res.status(401).json({error: `authHeader missing`});
+        const token:string|undefined = authHeader && authHeader.split(' ')[1];
+        if(token == null) return res.status(401).json({error: `token missing`});
+        const decodeJWT:any = jwt.decode(token)
+        res.status(200).json({decodeJWT});
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    } 
+}
+
+export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken}
