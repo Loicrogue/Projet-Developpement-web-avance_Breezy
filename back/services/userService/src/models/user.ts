@@ -5,7 +5,7 @@ class T_user extends Model {
   public pathProfilePicture?: string;
   public pseudo!: string;
   public atPseudo!: string;
-  public descriptionU!: string;
+  public description!: string;
   public emplacement!: string;
   public birthday!: Date;
   public languageU!: number;

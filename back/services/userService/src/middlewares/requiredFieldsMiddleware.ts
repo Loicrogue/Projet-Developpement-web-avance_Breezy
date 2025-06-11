@@ -1,7 +1,6 @@
 
 const requiredFieldBody = (fieldsRequired: any[]) => {
     return (req: any, res: any, next: any) => {
-
         const missingFields: any[] = [];
 
         if(!req.body) {

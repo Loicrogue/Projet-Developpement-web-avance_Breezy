@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import FormComponent from "../components/formComponent";
 import type { FieldProps } from "../types/FieldProps";
 import { login } from "../services/authService";
+import { checkIfFirstLogin } from "../services/userService";
 import { useNavigate } from "react-router-dom";
 
 
@@ -22,6 +23,10 @@ const Login = () => {
             if(responseRegister.status === 200){
                 localStorage.setItem("accessToken", responseRegister.data.accessToken);
                 localStorage.setItem("refreshToken", responseRegister.data.refreshToken);
+                console.log("reply", responseRegister);
+                const responseFirstLogin = await checkIfFirstLogin();
+                const isFirstLogin = responseFirstLogin.data.isFirstLogin;
+                console.log("isFirstLogin", isFirstLogin);
                 navigate('/');
             }
         }

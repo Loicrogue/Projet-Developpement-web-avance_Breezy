@@ -22,20 +22,62 @@ const createUser = async(req: any, res: any) => {
 
 const saveUserInfos = async(req: any, res: any) => {
     try{
+
         await userDB.update(
             {   pathProfilePicture: req.body.pp,
                 pseudo: req.body.pseudo,
                 atPseudo: req.body.at,
                 description: req.body.bio,
                 emplacement: req.body.adress,
-                birthday: req.body.birthday, },                           // les champs à modifier
+                //birthday: birthdayFormatted, 
+                },                           // les champs à modifier
             { where: { id_user: req.body.id_authentication } }           // la condition (id ou autre)
             );
+
         res.status(200).json("ok");
+    }
+    catch(err: any){
+        console.error("Error in saveUserInfos:", err);
+        res.status(500).json(err);
+    }
+}
+
+const checkIfFirstLogin = async(req: any, res: any) => {
+    try{
+        const user = await userDB.findOne({
+            where: { id_user: req.body.id_authentication }
+        });
+        
+        //print all users
+        const allUsers = await userDB.findAll();
+
+        console.log("All users:", allUsers);
+
+        if (!user) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        const fieldsToCheck = [
+            user.pathProfilePicture,
+            user.pseudo,
+            user.atPseudo,
+            user.description,
+            user.emplacement,
+            user.birthday
+        ];
+
+        let newUser = false;
+        if(fieldsToCheck[2]=== null){
+            newUser = true;
+        }
+
+        console.log("response checkIfFirstLogin", newUser);
+
+        res.status(200).json({ isFirstLogin: newUser });
     }
     catch(err: any){
         res.status(500).json(err);
     }
 }
 
-export default {createUser, saveUserInfos};
+export default {createUser, saveUserInfos, checkIfFirstLogin};

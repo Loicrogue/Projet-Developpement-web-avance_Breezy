@@ -12,4 +12,14 @@ const saveUserInfos = async (req: any, res: any) => {
     }
 };
 
-export default {saveUserInfos};
+const checkIfFirstLogin = async (req: any, res: any) => {
+    try{
+        const response = await axios.post(`${process.env.LINK_USER_SERVICE}/user/checkIfFirstLogin`,{id_authentication : req.decodeToken.id_authentication});
+        res.status(response.status).json(response.data);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
+export default {saveUserInfos, checkIfFirstLogin};

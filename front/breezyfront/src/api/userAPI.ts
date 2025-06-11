@@ -4,6 +4,10 @@ interface saveUserInfosResponse {
   message: string;
 }
 
+interface CheckFirstLoginResponse {
+    isFirstLogin: boolean;
+}
+
 export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.post<saveUserInfosResponse>('/user/saveUserInfos', {
         pseudo : formData.pseudo,
         at : formData.at,
@@ -15,4 +19,11 @@ export const saveUserInfosApi = (formData : {[key: string]: string }, token : st
         headers: {
              Authorization: `Bearer ${token}`
         }
+});
+
+export const checkIfFirstLoginApi = (token : string | null) =>  client.post<CheckFirstLoginResponse>('/user/checkIfFirstLogin', {}, 
+  {
+    headers: {
+          Authorization: `Bearer ${token}`
+    }
 });
