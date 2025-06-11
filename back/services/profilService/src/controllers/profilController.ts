@@ -2,7 +2,6 @@ import Profil from "../models/profilModel";
 
 const createProfil = async(req: any, res: any) => {
     try{
-        console.log("sdfsdfsdfsdfsd")
         const newTask = new Profil({
             id_user: req.body.id_authentication,
             nbSubcriber: 0,

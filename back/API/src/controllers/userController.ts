@@ -1,11 +1,11 @@
 import dotenv from "dotenv";
 import axios from "axios"
 dotenv.config();
-import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
 
 const saveUserInfos = async (req: any, res: any) => {
     try{
-        const response = await axios.post(`${process.env.LINK_USER_SERVICE}/user/saveUserInfos`,decodeTokenMiddleware(), req.body);
+        console.log("\n Saving user infos 32333: \n");
+        const response = await axios.post(`${process.env.LINK_USER_SERVICE}/user/saveUserInfos`,{...req.body, id_authentication: req.decodeToken.id_authentication});
         res.status(response.status).json(response.data);
     }
     catch(err: any){

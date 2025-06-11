@@ -18,7 +18,11 @@ const refreshToken = async(req: any, res: any) => {
         res.status(response.status).json(response.data);
     }
     catch(err: any){
-        res.status(500).json(err.response.data);
+        if (err.response) {
+        res.status(err.response.status || 500).json(err.response.data);
+    } else {
+        res.status(500).json({ error: err.message || 'Internal server error' });
+    }
     }
 };
 
@@ -67,8 +71,7 @@ const isCorrectToken = async(req: any, res: any) => {
     }
 };
 
-const getDecodeUserByToken = async(req: any, res: any) => {
-    try{
+const getDecodeUserByToken = async(req: any) => {
         const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
             headers: {
                 Authorization: req.headers.authorization,
@@ -76,10 +79,6 @@ const getDecodeUserByToken = async(req: any, res: any) => {
             }
         })
         return response.data;
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
 };
 
 const test = async(req: any, res: any) => {

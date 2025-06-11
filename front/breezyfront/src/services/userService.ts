@@ -1,7 +1,7 @@
 import {saveUserInfosApi} from "../api/userAPI";
 
-export async function saveUserInfos(formData : {[key: string]: string }) {
+export async function saveUserInfos(formData : {[key: string]: string }){
     console.log("Saving user infos:", formData);
-    const response = await saveUserInfosApi(formData);
+    const response : any = await saveUserInfosApi(formData);
     return response;
 }
