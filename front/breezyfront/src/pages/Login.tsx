@@ -23,11 +23,14 @@ const Login = () => {
             if(responseRegister.status === 200){
                 localStorage.setItem("accessToken", responseRegister.data.accessToken);
                 localStorage.setItem("refreshToken", responseRegister.data.refreshToken);
-                console.log("reply", responseRegister);
                 const responseFirstLogin = await checkIfFirstLogin();
                 const isFirstLogin = responseFirstLogin.data.isFirstLogin;
                 console.log("isFirstLogin", isFirstLogin);
-                navigate('/');
+                if (isFirstLogin) {
+                    navigate('/userForm');
+                } else {
+                    navigate('/');
+                }
             }
         }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -44,7 +44,7 @@ const Home = () => {
 
   return (
     <>
-      <FormComponent title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+      home
     </>
   );
 };
