@@ -72,10 +72,10 @@ const getDecodeUserByToken = async(req: any, res: any) => {
     try{
         const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
             headers: {
-                Authorization: req.headers.authorization,
+                Authorization: 'Bearer '+ req.headers.authorization,
                 'Content-Type': 'application/json'
             }
-        })
+        });
         return response.data;
     }
     catch(err: any){

@@ -56,7 +56,7 @@ const PostSchema = new mongoose.Schema({
     dateLastModif: {
         type: Date,
         default: Date.now,
-        required: true
+        required: false
     },
     isPublished: {
         type: Boolean,

@@ -29,6 +29,7 @@ const Register = () => {
         catch(error: any){
             alert(error.response.data.error);
         }
+        setFormData({});
     };
 
   const fields: FieldProps[] = [

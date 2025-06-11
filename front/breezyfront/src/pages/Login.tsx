@@ -30,14 +30,15 @@ const Login = () => {
             console.log(error)
             if(error.response) alert(error.response.data.error);
         }
+        setFormData({});
     };
 
-  const fields: FieldProps[] = [
-  { name: "mail", label: "Email", type: "email", required: true, placeholder: "exemple@mail.com", value: "", onChange: handleChange },
-  { name: "password", label: "Password", type: "password", required: true, placeholder: "******", value: "", onChange: handleChange }
-];
+    const fields: FieldProps[] = [
+        { name: "mail", label: "Email", type: "email", required: true, placeholder: "exemple@mail.com", value: "", onChange: handleChange },
+        { name: "password", label: "Password", type: "password", required: true, placeholder: "******", value: "", onChange: handleChange }
+    ];
 
-  return (
+    return (
     <>
         <FormComponent title="Login" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
         <form action="http://localhost:5173/register">
