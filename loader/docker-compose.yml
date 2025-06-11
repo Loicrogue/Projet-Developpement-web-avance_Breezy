@@ -36,8 +36,21 @@ services:
       volumes:
         - mongoProfil:/data/db
 
+  mongoPost: 
+      image: mongo:7.0
+      environment:
+        MONGO_INITDB_ROOT_USERNAME: root
+        MONGO_INITDB_ROOT_PASSWORD: root
+        MONGO_INITDB_DATABASE: mongoPost 
+      ports:
+        - 27018:27017
+      volumes:
+        - mongoPost:/data/db
+
 volumes:
   mssql_auth:
   mssql_user:
   mongoProfil:
+    driver: local
+  mongoPost:
     driver: local

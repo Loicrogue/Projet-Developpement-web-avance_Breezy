@@ -67,6 +67,31 @@ const isCorrectToken = async(req: any, res: any) => {
     }
 };
 
+const getDecodeUserByToken = async(req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
+            headers: {
+                Authorization: req.headers.authorization,
+                'Content-Type': 'application/json'
+            }
+        })
+        return response.data;
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
+const test = async(req: any, res: any) => {
+    try{
+        
+        res.status(200).json("ok");
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
 const logout = async (req: any, res: any) => {
     try{
         const response = await axios.delete(`${process.env.LINK_AUTH_SERVICE}/auth/logout`, req.body);
@@ -77,4 +102,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout, isCorrectToken};
+export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken, test}

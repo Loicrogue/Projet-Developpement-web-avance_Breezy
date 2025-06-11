@@ -7,12 +7,12 @@ import { useNavigate } from "react-router-dom";
 
 const Register = () => {
     const navigate = useNavigate();
-    
+
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
+        setFormData(prev => ({ ...prev, [name]: value })); // On copie tout l'état précédent et on modifier la clef
     };
 
     const handleSubmit = async(e: React.FormEvent) => {
