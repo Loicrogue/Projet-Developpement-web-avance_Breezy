@@ -3,6 +3,8 @@ import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { register } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
+import ParametersComponent from '../components/parametersComponent';
+import LogoComponent from '../components/logoComponent';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -51,8 +53,10 @@ const Register = () => {
     ];
 
     return (
-        <div className="fixed inset-0 bg-background-breezy overflow-hidden">
+        <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="fixed inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
+                <LogoComponent />
+                <ParametersComponent />
                 <div className="fixed inset-0 bg-child-container-breezy shadow-xl rounded-xl m-45 mx-100">
                     <div className="flex h-full">
                         <div className="w-3/5">
@@ -66,7 +70,7 @@ const Register = () => {
                                 <span className="text-white text-3xl font-bold select-none">Bienvenue</span>
                                 <form action="http://localhost:5173/login">
                                     <button
-                                        className="text-white mt-10 px-5 border-2 border-white rounded-lg hover:bg-white hover:text-green-breezy hover:font-bold transition duration-300 cursor-pointer"
+                                        className="text-white mt-10 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
                                         type="submit"
                                     >
                                         Se connecter
