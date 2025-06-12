@@ -23,7 +23,7 @@ export const requiredFieldBody = (fieldsRequired: any[]) => {
             return res.status(400).json({
                 error: `fields requested : ${missingFields.join(', ')}`,
             });
-        }
+        } 
 
         next();
     }

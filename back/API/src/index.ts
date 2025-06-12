@@ -7,6 +7,7 @@ import cors from "cors";
 import authRoutes from "./routes/authRoutes"
 import userRoutes from "./routes/userRoutes"
 import postRoutes from "./routes/postRoutes"
+import profilRoutes from "./routes/profilRoutes"
 import morgan from "morgan"
 
 const app = express();
@@ -22,6 +23,7 @@ app.use(bodyParser.json());
 app.use('/auth', authRoutes);
 app.use('/user', userRoutes);
 app.use('/post', postRoutes);
+app.use('/profil', profilRoutes);
 
 const server = http.createServer(app);
 server.listen(8071, () => {

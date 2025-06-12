@@ -51,6 +51,30 @@ const ProfilSchema = new mongoose.Schema({
         type: [conversationSchema],
         required: true
     },
+    pseudo: {
+        type: String,
+        required: false
+    },
+    atPseudo: {
+        type: String,
+        required: false
+    },
+    description: {
+        type: String,
+        required: false
+    },
+    pathProfilePicture: {
+        type: String,
+        required: false
+    },
+    emplacement: {
+        type: String,
+        required: false
+    },
+    //birthday: {
+    //    type: Date,
+    //    required: false
+    //}
 });
 
 const Profil = mongoose.model('Profil', ProfilSchema);

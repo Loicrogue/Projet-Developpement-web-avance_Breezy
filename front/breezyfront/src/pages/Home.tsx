@@ -1,50 +1,31 @@
-import React, { useState } from "react";
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
-import FormComponent from "../components/formComponent";
-import type { FieldProps } from "../types/FieldProps";
-import { saveUserInfos } from "../services/userService";
+import React, { useState, useEffect } from "react";
+import { getProfilInfos } from "../services/profilService";
 import { useNavigate } from "react-router-dom";
 
 const Home = () => {
-
-  //TODO : faire pp + tag qu'on veut
-
+  const navigate = useNavigate();
   useCheckValidateJWT()
 
-  const [formData, setFormData] = useState<{ [key: string]: string }>({});
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async(e: React.FormEvent) => {
-    try{
-      e.preventDefault();
-      const responseRegister = await saveUserInfos(formData);
-      if(responseRegister.status === 200){
-        //navigate('/');
+  const [responseRegister, setResponseRegister] = useState(null);
+  
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response : any = await getProfilInfos();
+        setResponseRegister(response);
+      } catch (error) {
+        console.error("Erreur lors de l'enregistrement :", error);
+        //setResponseRegister("Erreur lors de l'enregistrement");
       }
-    }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    catch(error: any){
-        console.log(error)
-        if(error.response) alert(error.response.data.error);
-    }
-  };
-
-  const fields: FieldProps[] = [
-    { name: "pseudo", label: "Pseudo", type: "text", required: true, placeholder: "", value: "", onChange: handleChange },
-    { name: "at", label: "Identifiant", type: "text", required: true, placeholder: "@", value: "", onChange: handleChange },
-    { name: "bio", label: "Biographie", type: "textarea", required: false, placeholder: "I am ...", value: "", onChange: handleChange },
-    { name: "pp", label: "Photo de profil", type: "file", required: false, placeholder: "", value: "", onChange: handleChange },
-    { name: "adress", label: "Adresse", type: "text", required: false, placeholder: "I am ...", value: "", onChange: handleChange },
-    { name: "birthday", label: "Date de naissance", type: "date", required: true, placeholder: "I am ...", value: "", onChange: handleChange },
-  ];
+    };
+    fetchData();
+  }, []);
 
   return (
     <>
-      home
+      test recup infos profil :
+      <div>{responseRegister ? JSON.stringify(responseRegister) : "Chargement..."}</div>
     </>
   );
 };

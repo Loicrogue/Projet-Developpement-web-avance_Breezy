@@ -23,7 +23,7 @@ const UserForm = () => {
       e.preventDefault();
       const responseRegister = await saveUserInfos(formData);
       if(responseRegister.status === 200){
-        navigate('/home');
+        navigate('/');
       }
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
