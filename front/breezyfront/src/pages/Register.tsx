@@ -5,6 +5,7 @@ import { register } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
 import ParametersComponent from '../components/parametersComponent';
 import LogoComponent from '../components/logoComponent';
+import { motion } from 'framer-motion';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -54,32 +55,35 @@ const Register = () => {
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
-            <div className="fixed inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
+            <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
                 <ParametersComponent />
-                <div className="fixed inset-0 bg-child-container-breezy shadow-xl rounded-xl m-45 mx-100">
-                    <div className="flex h-full">
-                        <div className="w-3/5">
-                            <div className="h-100 flex flex-col items-center justify-center">
-                                <span className="font-bold text-3xl mb-10">Créer un compte</span>
-                                <FormComponent title="Créer un compte" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
-                            </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -30 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute top-1/2 left-1/2 w-1/2 h-1/2 -translate-x-1/2 -translate-y-1/2"
+                >
+                    <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
+                        <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
+                            <span className="font-bold text-3xl mb-10 select-none">Créer un compte</span>
+                            <FormComponent title="Créer un compte" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
-                        <div className="w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl">
-                            <div className="h-100 flex flex-col items-center justify-center">
-                                <span className="text-white text-3xl font-bold select-none">Bienvenue</span>
-                                <form action="http://localhost:5173/login">
-                                    <button
-                                        className="text-white mt-10 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
-                                        type="submit"
-                                    >
-                                        Se connecter
-                                    </button>
-                                </form>
-                            </div>
+                        <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">
+                            <span className="text-white text-3xl font-bold select-none">Bienvenue</span>
+                            <form action="/login" className="flex flex-col items-center mt-10">
+                                <span className="text-white text-sm italic select-none">Déjà un compte ?</span>
+                                <button
+                                    className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
+                                    type="submit"
+                                >
+                                    Se connecter
+                                </button>
+                            </form>
                         </div>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </div>
     );
