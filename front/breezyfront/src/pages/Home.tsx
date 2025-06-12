@@ -14,7 +14,7 @@ const Home = () => {
 
   return (
     <div>
-      <h1>{t('pages.home.title')}</h1>
+      <h1>{t('pages.home.leftSideBar.title')}</h1>
       <p><b>Si je vois ce message, alors je peux putain arrêter de bosser</b></p>
       <button onClick={() => changeLanguage('fr')}>Français</button>
       <button onClick={() => changeLanguage('en')}>English</button>

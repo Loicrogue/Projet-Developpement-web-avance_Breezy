@@ -1,7 +1,136 @@
 {
     "pages": {
+        "createAccount": {
+            "title": "Créer un compte",
+            "mailAddress": "Adresse email :",
+            "password": "Mot de passe :",
+            "createButton": "Créer le compte",
+            "welcomeTitle": "Bienvenue",
+            "connectButton": "Se connecter"
+        },
+        "login": {
+            "welcomeTitle": "Bon retour",
+            "createAccountButton": "Créer un compte",
+            "title": "Se connecter",
+            "mailAddress": "Adresse email :",
+            "password": "Mot de passe :",
+            "loginButton": "Se connecter"
+        },
+        "configProfil": {
+            "title": "Configuration du profil",
+            "picture": "Photo de profil",
+            "addPicture": "Ajouter une photo",
+            "nickname": "Pseudo :",
+            "arobase": "@arobase :",
+            "required" : "(obligatoire)",
+            "description": "Description :",
+            "localization": "Emplacement :",
+            "birthday": "Anniversaire :",
+            "saveConfigButton": "Sauvegarder la configuration"
+        },
         "home": {
-            "title": "Bienvenue sur Breezy"
+            "leftSideBar": {
+                "title": "Page d'accueil",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "firstTopBox": {
+                    "flux": "Flux",
+                    "followers": "Abonnés"
+                },
+                "secondTopBox": {
+                },
+                "flowOfPosts": {
+                    "post":{
+                        "subscribeButton": "s'abonner",
+                        "unsubscribeButton": "se désabonner"
+                    }
+                }
+            },
+            "rightSideBar": {
+                "profilBox": {
+                    "following": "Abonnements :",
+                    "followers": "Abonnés :",
+                    "addAPost": "Ajouter un post"
+                },
+                "profilesFollowedBox": {
+                    "title": "Profils suivis"
+                }
+            },
+            "addAPost": {
+                "title": "Ajouter un post",
+                "media": "Média :",
+                "addMediaButton": "Ajouter un média",
+                "content": "Contenu :",
+                "draftButton": "Brouillon",
+                "publishButton": "Publier"
+            },
+            "flowOfPostsModal": {
+                "subscribeButton": "s'abonner",
+                "unsubscribeButton": "se désabonner",
+                "commentButton": "Commenter"
+            },
+            "addAPostModal": {
+                "subscribeButton": "s'abonner",
+                "unsubscribeButton": "se désabonner",
+                "media": "Média :",
+                "addMediaButton": "Ajouter un média",
+                "content": "Contenu :",
+                "draftButton": "Brouillon",
+                "publishButton": "Publier"
+            }
+        },
+        "profil": {
+            "leftSideBar": {
+                "title": "Page d'accueil",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "firstTopBox": {
+                    "following": "Abonnements :",
+                    "followers": "Abonnés :",
+                    "modifyProfil": "Modifier le profil"
+                },
+                "secondTopBox": {
+                    "postedStateButton": "Postés",
+                    "draftStateButton": "Brouillons"
+                },
+                "flowOfPosts": {
+                    "post":{
+                        "subscribeButton": "s'abonner",
+                        "unsubscribeButton": "se désabonner"
+                    }
+                }
+            },
+            "rightSideBar": {
+                "ago": "Il y a"
+            }
+        },
+        "notifications": {
+            "leftSideBar": {
+                "title": "Page d'accueil",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "ago": "Il y a"
+            }            
+        },
+        "messages": {
+            "leftSideBar": {
+                "title": "Page d'accueil",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },            
+            "rightSideBar": {
+                "ago": "Il y a"
+            }
         }
     }
 }
