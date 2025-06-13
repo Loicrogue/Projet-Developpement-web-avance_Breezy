@@ -81,7 +81,6 @@ const getDecodeUserByToken = async(req: any, res : any) => {
             }
         });
         const decodeJWT = response.data.decodeJWT;
-        console.log("............ jwt :", decodeJWT);
         return response.data.decodeJWT;
     }
     catch(err: any){

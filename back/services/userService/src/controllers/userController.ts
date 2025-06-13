@@ -51,8 +51,6 @@ const checkIfFirstLogin = async(req: any, res: any) => {
         //print all users
         const allUsers = await userDB.findAll();
 
-        console.log("All users:", allUsers);
-
         if (!user) {
             return res.status(404).json({ error: "User not found" });
         }
@@ -70,8 +68,6 @@ const checkIfFirstLogin = async(req: any, res: any) => {
         if(fieldsToCheck[2]=== null){
             newUser = true;
         }
-
-        console.log("response checkIfFirstLogin", newUser);
 
         res.status(200).json({ isFirstLogin: newUser });
     }

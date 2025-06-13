@@ -5,7 +5,6 @@ import Task from "../models/postModel";
 export const requiredFieldBody = (fieldsRequired: any[]) => {
 
     return (req: any, res: any, next: any) => {
-        console.log("req.body:", req.body);
         const missingFields: any[] = [];
 
         if(!req.body) {
