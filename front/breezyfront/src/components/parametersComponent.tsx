@@ -1,0 +1,7 @@
+﻿import { Cog8ToothIcon } from '@heroicons/react/24/solid';
+
+const ParametersComponent = () => {
+    return <Cog8ToothIcon className="absolute left-0 bottom-0 m-1 size-10 cursor-pointer text-green-breezy hover:text-white transition duration-300" />;
+};
+
+export default ParametersComponent;
