@@ -10,7 +10,7 @@ export const createPostApi = (content: string) =>
     { content: content },
     {
       headers: {
-        Authorization: localStorage.getItem("accessToken"),
+        Authorization: 'Bearer ' +localStorage.getItem("accessToken"),
         'Content-Type': 'application/json'
       }
     }

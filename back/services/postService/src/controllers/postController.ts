@@ -2,8 +2,9 @@ import Post from "../models/postModel";
 
 const createPost = async(req: any, res: any) => {
     try{
+        console.log("eeeeee");
         const newPost = new Post({
-            id_user: req.body.decodeToken.id_authentication,
+            id_user: req.body.decodeJWT.id_authentication,
             id_parent: 0,
             content: req.body.content,
             tags: [],

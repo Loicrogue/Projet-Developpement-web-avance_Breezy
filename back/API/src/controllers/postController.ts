@@ -6,9 +6,9 @@ const createPost = async (req: any, res: any) => {
     try {
         const bodyToSend: any = {
             ...req.body,
-            decodeToken: req.decodeToken?.decodeJWT,
+            decodeJWT: req.decodeToken,
         };
-
+        console.log("bodyToSend:", bodyToSend);
         const result = await axios.post(
             `${process.env.LINK_POST_SERVICE}/post/createPost`,
             bodyToSend,

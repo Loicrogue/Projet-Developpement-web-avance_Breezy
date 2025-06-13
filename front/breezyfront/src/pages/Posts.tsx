@@ -4,9 +4,12 @@ import { useGetAllPost } from "../hooks/useGetAllPost";
 import type { FieldProps } from "../types/FieldProps";
 import FormComponent from "../components/formComponent";
 import { createPost } from "../services/postService";
+import { useCheckIfFirstLogin } from "../hooks/useCheckIfFirstLogin";
 
 const Posts = () => {
     useCheckValidateJWT()
+    useCheckIfFirstLogin();
+
     const { posts, refetch } = useGetAllPost();
 
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
@@ -38,7 +41,7 @@ const Posts = () => {
     <>
         <div id="postContainer">
             <div id="formPost">
-                <FormComponent title="Post" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+                <FormComponent showTitle={false} title="Post" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
             </div>
             <div id="listPost">
                 {posts.map((post) => (

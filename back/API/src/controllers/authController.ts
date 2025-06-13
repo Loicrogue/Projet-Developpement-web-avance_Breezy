@@ -28,8 +28,9 @@ const refreshToken = async(req: any, res: any) => {
 
 const register = async (req: any, res: any) => {
     try {
+
         const responseAuth = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/register`, req.body);
-        
+
         const responseUser = await axios.post( `${process.env.LINK_USER_SERVICE}/user/createUser`,{
                 id_authentication: (responseAuth.data as any).id_authentication
             }
@@ -71,14 +72,17 @@ const isCorrectToken = async(req: any, res: any) => {
     }
 };
 
-const getDecodeUserByToken = async(req: any) => {
+const getDecodeUserByToken = async(req: any, res : any) => {
+    try{
         const response : any = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/getDecodeUserByToken`, {
             headers: {
-                Authorization: 'Bearer '+ req.headers.authorization,
+                Authorization: req.headers.authorization,
                 'Content-Type': 'application/json'
             }
         });
-        return response.data;
+        const decodeJWT = response.data.decodeJWT;
+        console.log("............ jwt :", decodeJWT);
+        return response.data.decodeJWT;
     }
     catch(err: any){
         res.status(500).json(err);

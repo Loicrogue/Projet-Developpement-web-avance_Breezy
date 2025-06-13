@@ -149,7 +149,7 @@ const logout = async (req: any, res: any) => {
 
 const getDecodeUserByToken = (req: any, res: any) => {
     try{
-        const authHeader:string = req.headers['authorization'];
+        const authHeader:string = req.headers['authorization'];   
         if(authHeader == null) return res.status(401).json({error: `authHeader missing`});
         const token:string|undefined = authHeader && authHeader.split(' ')[1];
         if(token == null) return res.status(401).json({error: `token missing`});
