@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import UserForm from './pages/UserForm';
 import Profil from './pages/Profil';
+import React from 'react';
 
 function AnimatedRoutes() {
     const location = useLocation();
