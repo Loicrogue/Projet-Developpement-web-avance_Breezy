@@ -65,8 +65,6 @@ const getProfilInfos = async(req: any, res: any) => {
             at: profil.atPseudo,
             bio: profil.description,
             pp: profil.pathProfilePicture,
-            adress: profil.emplacement,
-            //birthday: profil.birthday,
             nbSubcriber: profil.nbSubcriber,
             nbFollower: profil.nbFollower,
             followers: profil.followers,

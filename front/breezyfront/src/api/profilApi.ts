@@ -5,8 +5,10 @@ export interface getProfilInfosResponse {
     at: string;
     bio: string;
     pp: string;
-    adress: string;
-    //birthday: string;
+    nbSubcriber: number;
+    nbFollower: number;
+    followers: string[];
+    conversations: string[];
 }
 
 export const getProfilInfosApi = (token : string | null) =>  client.get<getProfilInfosResponse>('/profil/getProfilInfos',

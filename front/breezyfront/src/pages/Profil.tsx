@@ -1,4 +1,5 @@
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
+import { useCheckIfFirstLogin } from "../hooks/useCheckIfFirstLogin";
 import React, { useState, useEffect } from "react";
 import { getProfilInfos } from "../services/profilService";
 import { useNavigate } from "react-router-dom";
@@ -6,7 +7,8 @@ import type { getProfilInfosResponse } from "../api/profilApi";
 
 const Profil = () => {
   const navigate = useNavigate();
-  useCheckValidateJWT()
+  useCheckValidateJWT();
+  useCheckIfFirstLogin();
 
   const [responseRegister, setResponseRegister] = useState<getProfilInfosResponse>();
   
@@ -25,8 +27,13 @@ const Profil = () => {
 
   return (
     <>
-      test recup infos profil :
-      <div>{responseRegister ? JSON.stringify(responseRegister) : "Chargement..."}</div>
+      <div>Pseudo : {responseRegister?.pseudo}</div>
+      <div>at : {responseRegister?.at}</div>
+      <div>Bio : {responseRegister?.bio}</div>
+      <div>pp : {responseRegister?.pp}</div>
+      <div>nbFollower : {responseRegister?.nbFollower}</div>
+      <div>nbSubcriber : {responseRegister?.nbSubcriber}</div>
+      <div><button>modifier le profil</button></div>
     </>
   );
 };
