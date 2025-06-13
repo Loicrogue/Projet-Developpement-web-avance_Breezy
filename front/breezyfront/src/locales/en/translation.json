@@ -1,0 +1,136 @@
+{
+    "pages": {
+        "createAccount": {
+            "title": "Create an account",
+            "mailAddress": "Email adress:",
+            "password": "Password:",
+            "createButton": "Create the account",
+            "welcomeTitle": "Welcome",
+            "connectButton": "Sign in"
+        },
+        "login": {
+            "welcomeTitle": "Welcome back",
+            "createAccountButton": "Sign up",
+            "title": "Sign in",
+            "mailAddress": "Email adress:",
+            "password": "Password:",
+            "loginButton": "Sign in"
+        },
+        "configProfil": {
+            "title": "Profil configuration",
+            "picture": "Profil picture",
+            "addPicture": "Add a picture",
+            "nickname": "Nickname:",
+            "arobase": "@arobase:",
+            "required" : "(required)",
+            "description": "Description:",
+            "localization": "Localization:",
+            "birthday": "Birthday :",
+            "saveConfigButton": "Save configuration"
+        },
+        "home": {
+            "leftSideBar": {
+                "title": "Home page",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "firstTopBox": {
+                    "flux": "Flux",
+                    "followers": "Followers"
+                },
+                "secondTopBox": {
+                },
+                "flowOfPosts": {
+                    "post":{
+                        "subscribeButton": "subscribe",
+                        "unsubscribeButton": "unsubscribe"
+                    }
+                }
+            },
+            "rightSideBar": {
+                "profilBox": {
+                    "following": "Following:",
+                    "followers": "Followers:",
+                    "addAPost": "Add a post"
+                },
+                "profilesFollowedBox": {
+                    "title": "Profiles followed"
+                }
+            },
+            "addAPost": {
+                "title": "Add a post",
+                "media": "Media:",
+                "addMediaButton": "Add a media",
+                "content": "Content :",
+                "draftButton": "Draft",
+                "publishButton": "Publish"
+            },
+            "flowOfPostsModal": {
+                "subscribeButton": "subscribe",
+                "unsubscribeButton": "unsubscribe",
+                "commentButton": "Comment"
+            },
+            "addAPostModal": {
+                "subscribeButton": "subscribe",
+                "unsubscribeButton": "unsubscribe",
+                "media": "Media:",
+                "addMediaButton": "Add a media",
+                "content": "Content :",
+                "draftButton": "Draft",
+                "publishButton": "Publish"
+            }
+        },
+        "profil": {
+            "leftSideBar": {
+                "title": "Home page",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "firstTopBox": {
+                    "following": "Following:",
+                    "followers": "Followers:",
+                    "modifyProfil": "Modify profil"
+                },
+                "secondTopBox": {
+                    "postedStateButton": "Posted",
+                    "draftStateButton": "Drafts"
+                },
+                "flowOfPosts": {
+                    "post":{
+                        "subscribeButton": "subscribe",
+                        "unsubscribeButton": "unsubscribe"
+                    }
+                }
+            },
+            "rightSideBar": {
+                "ago": "ago"
+            }
+        },
+        "notifications": {
+            "leftSideBar": {
+                "title": "Home page",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },
+            "middleBar": {
+                "ago": "ago"
+            }            
+        },
+        "messages": {
+            "leftSideBar": {
+                "title": "Home page",
+                "Profile": "Profil",
+                "Notifications": "Notifications",
+                "Messages": "Messages"
+            },            
+            "rightSideBar": {
+                "ago": "ago"
+            }
+        }
+    }
+}
