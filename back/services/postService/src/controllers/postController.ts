@@ -2,9 +2,8 @@ import Post from "../models/postModel";
 
 const createPost = async(req: any, res: any) => {
     try{
-        console.log('try createPost')
         const newPost = new Post({
-            id_user: req.body.id_authentication,
+            id_user: req.body.decodeToken.id_authentication,
             id_parent: 0,
             content: req.body.content,
             tags: [],
@@ -17,11 +16,22 @@ const createPost = async(req: any, res: any) => {
             reports: [],
         });
         await newPost.save();
-        res.status(201).send("Post created");
+        res.status(200).json("Post created");
     }
     catch(err: any){
+        console.log(err);
         res.status(500).json(err);
     }
 }
 
-export default {createPost};
+const findAllPost = async(req: any, res: any) => {
+    try{
+        res.status(200).json(await Post.find({}));
+    }
+    catch(err: any){
+        console.log(err);
+        res.status(500).json(err);
+    }
+}
+
+export default {createPost, findAllPost};

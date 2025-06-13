@@ -2,14 +2,17 @@ import dotenv from "dotenv";
 import axios from "axios"
 dotenv.config();
 
-const createPost = async(req: any, res: any) => {
-    try{
-        const bodyToSend:any = {
-            ...req.body,              
-            decodeToken: req.decodeToken.decodeJWT, 
+const createPost = async (req: any, res: any) => {
+    try {
+        const bodyToSend: any = {
+            ...req.body,
+            decodeToken: req.decodeToken?.decodeJWT,
         };
-        console.log(bodyToSend)
-        const result = await axios.post(`${process.env.LINK_POST_SERVICE}/post/createPost`, bodyToSend, {
+
+        const result = await axios.post(
+            `${process.env.LINK_POST_SERVICE}/post/createPost`,
+            bodyToSend,
+            {
                 headers: {
                     Authorization: req.headers.authorization,
                     'Content-Type': 'application/json',
@@ -17,11 +20,25 @@ const createPost = async(req: any, res: any) => {
             }
         );
 
-        res.status(200).json(result);
+        return res.status(200).json(result.data);
+    } catch (err: any) {
+        console.error("Erreur dans createPost:", err?.response?.data || err.message || err);
+        return res.status(500).json({
+            error: err?.response?.data?.error || "Erreur serveur lors de la création du post",
+        });
+    }
+};
+
+
+const findAllPost = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllPost`);
+        res.status(200).json(result.data);
     }
     catch(err: any){
         res.status(500).json(err);
     }
 };
 
-export default {createPost}
+
+export default {createPost, findAllPost}

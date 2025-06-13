@@ -7,8 +7,6 @@ export const requiredFieldBody = (fieldsRequired: any[]) => {
 
         const missingFields: any[] = [];
 
-        console.log(req.body)
-
         if(!req.body) {
             return res.status(400).json({
                 error: `fields requested : ${fieldsRequired}`,

@@ -29,6 +29,7 @@ const Register = () => {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             alert(error.response.data.error);
         }
+        setFormData({});
     };
 
     const fields: FieldProps[] = [

@@ -31,6 +31,7 @@ const Login = () => {
             console.log(error);
             if (error.response) alert(error.response.data.error);
         }
+        setFormData({});
     };
 
     const fields: FieldProps[] = [

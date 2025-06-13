@@ -7,5 +7,6 @@ const router = express.Router();
 
 router.post('/createPost', decodeTokenMiddleware(), postController.createPost);
 
+router.get('/findAllPost', postController.findAllPost);
 
 export default router;
