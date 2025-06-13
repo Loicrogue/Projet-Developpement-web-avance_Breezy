@@ -1,31 +1,17 @@
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 import React, { useState, useEffect } from "react";
-import { getProfilInfos } from "../services/profilService";
 import { useNavigate } from "react-router-dom";
 
 const Home = () => {
   const navigate = useNavigate();
   useCheckValidateJWT()
 
-  const [responseRegister, setResponseRegister] = useState(null);
-  
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response : any = await getProfilInfos();
-        setResponseRegister(response);
-      } catch (error) {
-        console.error("Erreur lors de l'enregistrement :", error);
-        //setResponseRegister("Erreur lors de l'enregistrement");
-      }
-    };
-    fetchData();
-  }, []);
-
   return (
     <>
-      test recup infos profil :
-      <div>{responseRegister ? JSON.stringify(responseRegister) : "Chargement..."}</div>
+      Home
+      vers page profil :
+      <button onClick={() => navigate("/profil")}>Vers Profil</button>
+      <div></div>
     </>
   );
 };

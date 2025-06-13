@@ -8,7 +8,7 @@ interface CheckFirstLoginResponse {
     isFirstLogin: boolean;
 }
 
-export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.post<saveUserInfosResponse>('/user/saveUserInfos', {
+export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.put<saveUserInfosResponse>('/user/saveUserInfos', {
         pseudo : formData.pseudo,
         at : formData.at,
         bio : formData.bio,
@@ -21,7 +21,7 @@ export const saveUserInfosApi = (formData : {[key: string]: string }, token : st
         }
 });
 
-export const checkIfFirstLoginApi = (token : string | null) =>  client.post<CheckFirstLoginResponse>('/user/checkIfFirstLogin', {}, 
+export const checkIfFirstLoginApi = (token : string | null) =>  client.get<CheckFirstLoginResponse>('/user/checkIfFirstLogin', 
   {
     headers: {
           Authorization: `Bearer ${token}`

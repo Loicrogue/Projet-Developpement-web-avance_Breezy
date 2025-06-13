@@ -4,7 +4,9 @@ dotenv.config();
 
 const getProfilInfos = async (req: any, res: any) => {
     try{
-        const response = await axios.post(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,{id_authentication : req.decodeToken.id_authentication});
+        const response = await axios.get(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
+            {params: {id_authentication : req.decodeToken.id_authentication}}
+        );
         res.status(response.status).json(response.data);
     }
     catch(err: any){

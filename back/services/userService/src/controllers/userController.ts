@@ -20,32 +20,32 @@ const createUser = async(req: any, res: any) => {
     }
 }
 
-const saveUserInfos = async(req: any, res: any) => {
-    try{
+    const saveUserInfos = async(req: any, res: any) => {
+        try{
 
-        await userDB.update(
-            {   pathProfilePicture: req.body.pp,
-                pseudo: req.body.pseudo,
-                atPseudo: req.body.at,
-                description: req.body.bio,
-                emplacement: req.body.adress,
-                //birthday: birthdayFormatted, 
-                },                           // les champs à modifier
-            { where: { id_user: req.body.id_authentication } }           // la condition (id ou autre)
-            );
+            await userDB.update(
+                {   pathProfilePicture: req.body.pp,
+                    pseudo: req.body.pseudo,
+                    atPseudo: req.body.at,
+                    description: req.body.bio,
+                    emplacement: req.body.adress,
+                    //birthday: birthdayFormatted, 
+                    },                           // les champs à modifier
+                { where: { id_user: req.body.id_authentication } }           // la condition (id ou autre)
+                );
 
-        res.status(200).json("ok");
+            res.status(200).json("ok");
+        }
+        catch(err: any){
+            console.error("Error in saveUserInfos:", err);
+            res.status(500).json(err);
+        }
     }
-    catch(err: any){
-        console.error("Error in saveUserInfos:", err);
-        res.status(500).json(err);
-    }
-}
 
 const checkIfFirstLogin = async(req: any, res: any) => {
     try{
         const user = await userDB.findOne({
-            where: { id_user: req.body.id_authentication }
+            where: { id_user: req.query.id_authentication }
         });
         
         //print all users

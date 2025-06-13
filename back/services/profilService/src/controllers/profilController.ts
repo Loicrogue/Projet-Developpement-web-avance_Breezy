@@ -56,7 +56,7 @@ const saveProfilInfos = async(req: any, res: any) => {
 
 const getProfilInfos = async(req: any, res: any) => {
     try{
-        const profil : any = await Profil.findOne({ id_user: req.body.id_authentication });
+        const profil : any = await Profil.findOne({ id_user: req.query.id_authentication });
         if (!profil) {
             return res.status(404).json("Profil not found");
         }

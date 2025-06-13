@@ -4,7 +4,7 @@ import userController from '../controllers/userController';
 import requiredFieldBody from '../middlewares/requiredFieldsMiddleware';
 
 router.post('/createUser', requiredFieldBody(['id_authentication']), userController.createUser);
-router.post('/saveUserInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "pp", "adress", "birthday"]), userController.saveUserInfos);
-router.post('/checkIfFirstLogin', requiredFieldBody(['id_authentication']), userController.checkIfFirstLogin);
+router.put('/saveUserInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "pp", "adress", "birthday"]), userController.saveUserInfos);
+router.get('/checkIfFirstLogin', userController.checkIfFirstLogin);
 
 export default router;
