@@ -10,10 +10,11 @@
         },
         "login": {
             "welcomeTitle": "Welcome back",
+            "noAccount": "No account yet?",
             "createAccountButton": "Sign up",
             "title": "Sign in",
-            "mailAddress": "Email adress:",
-            "password": "Password:",
+            "mailAddress": "Email adress",
+            "password": "Password",
             "loginButton": "Sign in"
         },
         "configProfil": {
