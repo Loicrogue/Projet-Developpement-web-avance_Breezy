@@ -6,10 +6,13 @@ import { useNavigate } from 'react-router-dom';
 import ParametersComponent from '../components/parametersComponent';
 import LogoComponent from '../components/logoComponent';
 import { motion } from 'framer-motion';
+import {useTranslation } from 'react-i18next';
+
 
 const Register = () => {
     const navigate = useNavigate();
 
+    const { t } = useTranslation();
 
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
@@ -35,7 +38,7 @@ const Register = () => {
     const fields: FieldProps[] = [
         {
             name: 'mail',
-            label: 'Adresse mail',
+            label: t('pages.register.mailAddress'),
             type: 'email',
             required: true,
             placeholder: 'exemple@mail.com',
@@ -44,7 +47,7 @@ const Register = () => {
         },
         {
             name: 'password',
-            label: 'Mot de passe',
+            label: t('pages.register.password'),
             type: 'password',
             required: true,
             placeholder: '******',
@@ -67,18 +70,18 @@ const Register = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">Créer un compte</span>
-                            <FormComponent title="Créer un compte" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.register.title')}</span>
+                            <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
                         <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">
-                            <span className="text-white text-3xl font-bold select-none">Bienvenue</span>
+                            <span className="text-white text-3xl font-bold select-none">{t('pages.register.welcomeTitle')}</span>
                             <form action="/login" className="flex flex-col items-center mt-10">
-                                <span className="text-white text-sm italic select-none">Déjà un compte ?</span>
+                                <span className="text-white text-sm italic select-none">{t('pages.register.yesAccount')}</span>
                                 <button
                                     className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
                                     type="submit"
                                 >
-                                    Se connecter
+                                    {t('pages.register.connectButton')}
                                 </button>
                             </form>
                         </div>

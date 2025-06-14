@@ -1,21 +1,22 @@
 {
     "pages": {
-        "createAccount": {
+        "register": {
             "title": "Create an account",
-            "mailAddress": "Email adress:",
-            "password": "Password:",
-            "createButton": "Create the account",
+            "mailAddress": "Email adress",
+            "password": "Password",
+            "createButton": "Create",
             "welcomeTitle": "Welcome",
+            "yesAccount": "Already have an account?",
             "connectButton": "Sign in"
         },
         "login": {
-            "welcomeTitle": "Welcome back",
-            "noAccount": "No account yet?",
-            "createAccountButton": "Sign up",
             "title": "Sign in",
             "mailAddress": "Email adress",
             "password": "Password",
-            "loginButton": "Sign in"
+            "loginButton": "Sign in",
+            "welcomeTitle": "Welcome back",
+            "noAccount": "No account yet?",
+            "createAccountButton": "Sign up"
         },
         "configProfil": {
             "title": "Profil configuration",
