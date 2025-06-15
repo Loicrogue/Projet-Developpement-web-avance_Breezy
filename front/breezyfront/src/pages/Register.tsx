@@ -3,18 +3,17 @@ import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { register } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
-import ParametersComponent from '../components/parametersComponent';
 import LogoComponent from '../components/logoComponent';
+import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
 import {useTranslation } from 'react-i18next';
-
+import ModalComponent from '../components/ModalComponent';
 
 const Register = () => {
     const navigate = useNavigate();
-
     const { t } = useTranslation();
-
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -60,7 +59,10 @@ const Register = () => {
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
-                <ParametersComponent />
+                <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                <ModalComponent isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+                    <div>Paramètres</div>
+                </ModalComponent>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
