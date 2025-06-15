@@ -3,11 +3,13 @@ import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { login } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
-import LogoComponent from '../components/logoComponent.tsx';
-import ParametersComponent from '../components/parametersComponent.tsx';
+import LogoComponent from '../components/logoComponent';
+import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
 import {useTranslation } from 'react-i18next';
-import ModalComponent from '../components/ModalComponent.tsx';
+import ModalComponent from '../components/ModalComponent';
+import TraductionComponent from '../components/traductionComponent';
+import ThemeComponent from '../components/themeComponent';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -63,8 +65,9 @@ const Login = () => {
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
                 <ParametersComponent onClick={() => setIsModalOpen(true)} />
-                <ModalComponent isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                    <div>Paramètres</div>
+                <ModalComponent isOpen={isModalOpen} height="500px" width="700px" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
                 </ModalComponent>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}

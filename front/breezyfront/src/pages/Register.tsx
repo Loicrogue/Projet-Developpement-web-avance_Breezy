@@ -84,8 +84,7 @@ const Register = () => {
                                 <span className="text-white text-sm italic select-none">{t('pages.register.yesAccount')}</span>
                                 <button
                                     className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
-                                    type="submit"
-                                >
+                                    type="submit">
                                     {t('pages.register.connectButton')}
                                 </button>
                             </form>
