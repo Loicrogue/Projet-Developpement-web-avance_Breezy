@@ -1,5 +1,18 @@
 {
     "pages": {
+        "settings": {
+            "title": "Settings",
+            "language": "Language:",
+            "languageOptions": {
+                "fr": "French",
+                "en": "English"
+            },
+            "theme": "Theme:",
+            "themeOptions": {
+                "light": "Light",
+                "dark": "Dark"
+            }
+        },
         "register": {
             "title": "Create an account",
             "mailAddress": "Email adress",

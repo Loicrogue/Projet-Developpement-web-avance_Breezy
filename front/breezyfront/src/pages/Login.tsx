@@ -7,7 +7,7 @@ import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
 import { motion } from 'framer-motion';
 import {useTranslation } from 'react-i18next';
-import ModalComponent from '../components/ModalComponent';
+import ModalComponent from '../components/ModalComponent.tsx';
 
 const Login = () => {
     const navigate = useNavigate();

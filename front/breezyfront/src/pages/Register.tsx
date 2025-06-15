@@ -8,10 +8,12 @@ import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
 import {useTranslation } from 'react-i18next';
 import ModalComponent from '../components/ModalComponent';
+import TraductionComponent from '../components/traductionComponent';
+import ThemeComponent from '../components/themeComponent';
 
 const Register = () => {
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t} = useTranslation();
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -60,8 +62,9 @@ const Register = () => {
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
                 <ParametersComponent onClick={() => setIsModalOpen(true)} />
-                <ModalComponent isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                    <div>Paramètres</div>
+                <ModalComponent isOpen={isModalOpen} height="500px" width="700px" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
                 </ModalComponent>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
