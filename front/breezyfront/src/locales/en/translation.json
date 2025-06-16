@@ -31,7 +31,7 @@
             "noAccount": "No account yet?",
             "createAccountButton": "Sign up"
         },
-        "configProfil": {
+        "profilRegister": {
             "title": "Profil configuration",
             "picture": "Profil picture",
             "addPicture": "Add a picture",
