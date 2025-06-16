@@ -6,5 +6,6 @@ const router = express.Router();
 
 router.put('/saveUserInfos', requiredFieldBody(["pseudo", "at", "bio", "pp", "adress", "birthday"]), decodeTokenMiddleware(), userController.saveUserInfos);
 router.get('/checkIfFirstLogin', decodeTokenMiddleware(), userController.checkIfFirstLogin);
+router.get('/searchUsers', userController.searchUsers);
 
 export default router;

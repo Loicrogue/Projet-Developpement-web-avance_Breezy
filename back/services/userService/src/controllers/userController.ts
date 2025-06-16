@@ -1,4 +1,5 @@
-import userDB from "../models/user"
+import userDB from "../models/user";
+import { Op } from "sequelize";
 
 const createUser = async(req: any, res: any) => {
     try{
@@ -48,9 +49,6 @@ const checkIfFirstLogin = async(req: any, res: any) => {
             where: { id_user: req.query.id_authentication }
         });
         
-        //print all users
-        const allUsers = await userDB.findAll();
-
         if (!user) {
             return res.status(404).json({ error: "User not found" });
         }
@@ -76,4 +74,29 @@ const checkIfFirstLogin = async(req: any, res: any) => {
     }
 }
 
-export default {createUser, saveUserInfos, checkIfFirstLogin};
+const searchUsers = async(req: any, res: any) => {
+    try{
+
+        const search = req.query.query;
+
+        const users = await userDB.findAll({
+            attributes: [
+                ['id_user', 'id'],
+                ['pseudo', 'name']
+            ],
+            where: {
+                [Op.or]: [
+                { pseudo: { [Op.like]: `%${search}%` } },
+                { atPseudo: { [Op.like]: `%${search}%` } }
+                ]
+            },
+            raw:true
+        });
+        res.status(200).json({result : users});
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+}
+
+export default {createUser, saveUserInfos, checkIfFirstLogin, searchUsers};

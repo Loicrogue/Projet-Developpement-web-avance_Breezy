@@ -27,4 +27,16 @@ const checkIfFirstLogin = async (req: any, res: any) => {
     }
 };
 
-export default {saveUserInfos, checkIfFirstLogin};
+const searchUsers = async (req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_USER_SERVICE}/user/searchUsers`,{
+            params: {query : req.query.query}
+        });
+        res.status(response.status).json(response.data.result);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
+export default {saveUserInfos, checkIfFirstLogin, searchUsers};

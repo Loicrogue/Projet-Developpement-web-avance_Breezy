@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import type { profilInfos } from "../types/ProfilType";
 import type { Post } from "../types/PostType";
 import UpdateProfilInfos from "../components/modals/updateProfilInfos";
+import {SearchBar} from "../components/searchBar";
 
 const Profil = () => {
   const navigate = useNavigate();
@@ -54,6 +55,7 @@ const Profil = () => {
           <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
         </div>
       )}
+      <div><SearchBar></SearchBar></div>
       <button onClick={() => setShowBrouillon(false)}>Voir les publications</button>
       <button onClick={() => setShowBrouillon(true)}>Voir les brouillons</button>
       <div id="listPost">

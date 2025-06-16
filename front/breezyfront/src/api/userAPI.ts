@@ -1,4 +1,6 @@
 import client from '../utils/client';
+import type { SearchResult } from "../types/SearchType";
+
 
 interface saveUserInfosResponse {
   message: string;
@@ -7,6 +9,7 @@ interface saveUserInfosResponse {
 interface CheckFirstLoginResponse {
     isFirstLogin: boolean;
 }
+
 
 export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.put<saveUserInfosResponse>('/user/saveUserInfos', {
         pseudo : formData.pseudo,
@@ -24,6 +27,13 @@ export const saveUserInfosApi = (formData : {[key: string]: string }, token : st
 export const checkIfFirstLoginApi = (token : string | null) =>  client.get<CheckFirstLoginResponse>('/user/checkIfFirstLogin', 
   {
     headers: {
+          Authorization: `Bearer ${token}`
+    }
+});
+
+export const searchUsersApi = (query: string, token : string | null) => client.get<SearchResult[]>(`/user/searchUsers`, {
+  params: { query : query },
+  headers: {
           Authorization: `Bearer ${token}`
     }
 });
