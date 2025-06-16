@@ -19,9 +19,9 @@ const Profil = () => {
 
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
     const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
-    const [showModal, setShowModal] = useState(false);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isModalOpen2, setIsModalOpen2] = useState(false);
 
     const fetchData = async () => {
         try {
@@ -32,12 +32,11 @@ const Profil = () => {
             setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
-            //setresponseProfilInfosRegister("Erreur lors de l'enregistrement");
         }
     };
 
     const handleFormSubmit = () => {
-        setShowModal(false); // Fermer le modal
+        setIsModalOpen2(false); // Fermer le modal
         fetchData().catch((error) => {
             console.error(error);
         });
@@ -57,6 +56,13 @@ const Profil = () => {
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>
+                {isModalOpen2 && responseProfilInfosRegister && (
+                    <ModalComponent isOpen={isModalOpen2} height="60%" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <div>
+                            <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
+                        </div>
+                    </ModalComponent>
+                )}
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }} className="absolute inset-0 p-5">
                     <div className="flex h-full">
                         <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden relative">
@@ -77,7 +83,7 @@ const Profil = () => {
                                         </div>
                                         <button
                                             className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-start text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300"
-                                            onClick={() => setShowModal(true)}
+                                            onClick={() => setIsModalOpen2(true)}
                                         >
                                             Modifier le profil
                                         </button>
@@ -91,7 +97,6 @@ const Profil = () => {
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">{responseProfilInfosRegister?.bio}</div>
-                                    {showModal && responseProfilInfosRegister && <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />}
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                                     <button onClick={() => setShowBrouillon(false)}>Voir les publications</button>
