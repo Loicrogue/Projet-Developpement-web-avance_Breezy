@@ -6,11 +6,10 @@ import { useNavigate } from 'react-router-dom';
 import LogoComponent from '../components/logoComponent';
 import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
-import {useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import ModalComponent from '../components/ModalComponent';
 import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
-import type { ChangeEvent } from 'react';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -18,7 +17,7 @@ const Login = () => {
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'état précédent et on modifier la clef
     };
@@ -27,13 +26,12 @@ const Login = () => {
         try {
             e.preventDefault();
             const responseRegister = await login(formData.mail, formData.password);
-            console.log(responseRegister);
             if (responseRegister.status === 200) {
                 localStorage.setItem('accessToken', responseRegister.data.accessToken);
                 localStorage.setItem('refreshToken', responseRegister.data.refreshToken);
                 navigate('/');
             }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);

@@ -21,11 +21,17 @@ const UserForm = () => {
 
     useCheckValidateJWT();
 
-    const [formData, setFormData] = useState<{ [key: string]: string }>({});
+    const [formData, setFormData] = useState<{ [key: string]: string }>({
+        profilePicture: '',
+    });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handlePictureChange = (dataUrl: string) => {
+        setFormData((prev) => ({ ...prev, pp: dataUrl }));
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -112,7 +118,7 @@ const UserForm = () => {
                             <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
                                 <div className="grid grid-cols-2 gap-8">
                                     <div className="flex justify-center items-center">
-                                        <ProfilePictureComponent />
+                                        <ProfilePictureComponent value={formData.pp} onChange={handlePictureChange} />
                                     </div>
                                     <div>
                                         <FieldTextArea {...fields.find((f) => f.name === 'bio')!} />
