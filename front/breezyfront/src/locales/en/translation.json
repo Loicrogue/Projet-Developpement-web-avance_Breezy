@@ -36,12 +36,12 @@
             "picture": "Profil picture",
             "addPicture": "Add a picture",
             "nickname": "Nickname:",
-            "arobase": "@arobase:",
+            "arobase": "@At:",
             "required" : "(required)",
-            "description": "Description:",
-            "localization": "Localization:",
-            "birthday": "Birthday :",
             "placeholder": "I am ...",
+            "description": "Description:",
+            "localion": "Location:",
+            "birthday": "Birthday :",
             "saveConfigButton": "Save configuration"
         },
         "home": {
