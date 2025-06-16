@@ -44,7 +44,7 @@ const UserForm = () => {
 
   return (
     <>
-      <FormComponent title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+      <FormComponent showTitle={true} title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
     </>
   );
 };
