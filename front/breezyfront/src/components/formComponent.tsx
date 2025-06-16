@@ -23,7 +23,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ title, showTitle, formData,
             ))}
 
             <div className="flex justify-center">
-                <button type="submit" className="text-white bg-green-breezy font-bold py-1 px-4 rounded-xl cursor-pointer mt-5 hover:bg-white hover:text-green-breezy transition duration-300">
+                <button type="submit" className="border-2 rounded-full text-white bg-green-breezy font-bold py-1 px-4 rounded-xl cursor-pointer mt-5 hover:bg-white hover:text-green-breezy transition duration-300">
                     {title}
                 </button>
             </div>

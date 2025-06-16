@@ -3,14 +3,19 @@ import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { login } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
-import LogoComponent from '../components/logoComponent.tsx';
-import ParametersComponent from '../components/parametersComponent.tsx';
+import LogoComponent from '../components/logoComponent';
+import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
+import {useTranslation } from 'react-i18next';
+import ModalComponent from '../components/ModalComponent';
+import TraductionComponent from '../components/traductionComponent';
+import ThemeComponent from '../components/themeComponent';
 
 const Login = () => {
     const navigate = useNavigate();
-
+    const { t } = useTranslation();
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -37,7 +42,7 @@ const Login = () => {
     const fields: FieldProps[] = [
         {
             name: 'mail',
-            label: 'Adresse mail',
+            label: t('pages.login.mailAddress'),
             type: 'email',
             required: true,
             placeholder: 'exemple@mail.com',
@@ -46,7 +51,7 @@ const Login = () => {
         },
         {
             name: 'password',
-            label: 'Mot de passe',
+            label: t('pages.login.password'),
             type: 'password',
             required: true,
             placeholder: '******',
@@ -59,7 +64,11 @@ const Login = () => {
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
-                <ParametersComponent />
+                <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
+                </ModalComponent>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -69,18 +78,18 @@ const Login = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">Se connecter</span>
-                            <FormComponent title="Se connecter" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.login.title')}</span>
+                            <FormComponent title={t('pages.login.loginButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
                         <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">
-                            <span className="text-white text-3xl font-bold select-none">Bienvenue</span>
+                            <span className="text-white text-3xl font-bold select-none">{t('pages.login.welcomeTitle')}</span>
                             <form action="/register" className="flex flex-col items-center mt-10">
-                                <span className="text-white text-sm italic select-none">Pas de compte ?</span>
+                                <span className="text-white text-sm italic select-none">{t('pages.login.noAccount')}</span>
                                 <button
                                     className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
                                     type="submit"
                                 >
-                                    Créer un compte
+                                    {t('pages.login.createAccountButton')}
                                 </button>
                             </form>
                         </div>
