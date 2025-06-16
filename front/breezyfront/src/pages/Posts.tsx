@@ -7,7 +7,7 @@ import { createPost } from "../services/postService";
 import { useCheckIfFirstLogin } from "../hooks/useCheckIfFirstLogin";
 
 const Posts = () => {
-    useCheckValidateJWT()
+    useCheckValidateJWT();
     useCheckIfFirstLogin();
 
     const { posts, refetch } = useGetAllPost();

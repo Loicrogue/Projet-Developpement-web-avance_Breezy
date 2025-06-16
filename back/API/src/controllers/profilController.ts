@@ -14,4 +14,17 @@ const getProfilInfos = async (req: any, res: any) => {
     }
 };
 
-export default {getProfilInfos};
+const updateProfil = async (req: any, res: any) => {
+    try{
+        const response = await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/updateProfil`,
+           {...req.body, id_authentication: req.decodeToken.id_authentication}
+        );
+        console.log("...................profilsapicontorleler.......................");
+        res.status(response.status).json(response.data);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
+export default {getProfilInfos, updateProfil};

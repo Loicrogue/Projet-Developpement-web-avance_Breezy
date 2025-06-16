@@ -6,6 +6,7 @@ import { getPostByUserId } from "../services/postService";
 import { useNavigate } from "react-router-dom";
 import type { profilInfos } from "../types/ProfilType";
 import type { Post } from "../types/PostType";
+import UpdateProfilInfos from "../components/modals/updateProfilInfos";
 
 const Profil = () => {
   const navigate = useNavigate();
@@ -14,9 +15,9 @@ const Profil = () => {
 
   const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
   const [responsePostRegister, setresponsePostRegister] = useState<Post[]>([]);
-  
-  useEffect(() => {
-    const fetchData = async () => {
+  const [showModal, setShowModal] = useState(false);
+
+  const fetchData = async () => {
       try {
         const response = await getProfilInfos();
         setresponseProfilInfosRegister(response);
@@ -29,6 +30,13 @@ const Profil = () => {
         //setresponseProfilInfosRegister("Erreur lors de l'enregistrement");
       }
     };
+
+  const handleFormSubmit = () => {
+    setShowModal(false); // Fermer le modal
+    fetchData();
+  };
+  
+  useEffect(() => {
     fetchData();
   }, []);
 
@@ -40,7 +48,12 @@ const Profil = () => {
       <div>pp : {responseProfilInfosRegister?.pp}</div>
       <div>nbFollower : {responseProfilInfosRegister?.nbFollower}</div>
       <div>nbSubcriber : {responseProfilInfosRegister?.nbSubcriber}</div>
-      <div><button>modifier le profil</button></div>
+       <button onClick={() => setShowModal(true)}>Modifier le profil</button>
+       {showModal && responseProfilInfosRegister && (
+        <div>
+          <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
+        </div>
+      )}
       <div id="listPost">
           {responsePostRegister.map((post) => (
               <div key={post._id} className="card">
