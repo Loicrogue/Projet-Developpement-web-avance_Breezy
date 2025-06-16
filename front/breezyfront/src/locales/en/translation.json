@@ -13,6 +13,11 @@
                 "dark": "Dark"
             }
         },
+        "notFound": {
+            "title": "Page not found",
+            "message": "The page you are looking for does not exist yet, but don’t worry, your favorite engineers are working hard on its implementation ;)",
+            "backButton": "Go back to home"
+        },
         "register": {
             "title": "Create an account",
             "mailAddress": "Email adress",
