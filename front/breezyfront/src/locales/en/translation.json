@@ -1,20 +1,35 @@
 {
     "pages": {
-        "createAccount": {
+        "settings": {
+            "title": "Settings",
+            "language": "Language:",
+            "languageOptions": {
+                "fr": "French",
+                "en": "English"
+            },
+            "theme": "Theme:",
+            "themeOptions": {
+                "light": "Light",
+                "dark": "Dark"
+            }
+        },
+        "register": {
             "title": "Create an account",
-            "mailAddress": "Email adress:",
-            "password": "Password:",
-            "createButton": "Create the account",
+            "mailAddress": "Email adress",
+            "password": "Password",
+            "createButton": "Create",
             "welcomeTitle": "Welcome",
+            "yesAccount": "Already have an account?",
             "connectButton": "Sign in"
         },
         "login": {
-            "welcomeTitle": "Welcome back",
-            "createAccountButton": "Sign up",
             "title": "Sign in",
-            "mailAddress": "Email adress:",
-            "password": "Password:",
-            "loginButton": "Sign in"
+            "mailAddress": "Email adress",
+            "password": "Password",
+            "loginButton": "Sign in",
+            "welcomeTitle": "Welcome back",
+            "noAccount": "No account yet?",
+            "createAccountButton": "Sign up"
         },
         "configProfil": {
             "title": "Profil configuration",
