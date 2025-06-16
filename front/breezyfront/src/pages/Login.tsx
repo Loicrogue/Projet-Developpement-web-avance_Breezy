@@ -10,6 +10,7 @@ import {useTranslation } from 'react-i18next';
 import ModalComponent from '../components/ModalComponent';
 import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
+import type { ChangeEvent } from 'react';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -17,7 +18,7 @@ const Login = () => {
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'état précédent et on modifier la clef
     };
@@ -26,6 +27,7 @@ const Login = () => {
         try {
             e.preventDefault();
             const responseRegister = await login(formData.mail, formData.password);
+            console.log(responseRegister);
             if (responseRegister.status === 200) {
                 localStorage.setItem('accessToken', responseRegister.data.accessToken);
                 localStorage.setItem('refreshToken', responseRegister.data.refreshToken);

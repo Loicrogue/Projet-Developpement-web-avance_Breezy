@@ -11,11 +11,12 @@ import UpdateProfilInfos from "../components/modals/updateProfilInfos";
 const Profil = () => {
   const navigate = useNavigate();
   useCheckValidateJWT();
-  useCheckIfFirstLogin();
 
   const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-  const [responsePostRegister, setresponsePostRegister] = useState<Post[]>([]);
+  const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
   const [showModal, setShowModal] = useState(false);
+  const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
+
 
   const fetchData = async () => {
       try {
@@ -23,8 +24,7 @@ const Profil = () => {
         setresponseProfilInfosRegister(response);
 
         const responsePost = await getPostByUserId();
-        setresponsePostRegister(responsePost);
-        console.log("Posts:", responsePost);
+        setResponsePostRegister(responsePost);
       } catch (error) {
         console.error("Erreur lors de l'enregistrement :", error);
         //setresponseProfilInfosRegister("Erreur lors de l'enregistrement");
@@ -54,11 +54,15 @@ const Profil = () => {
           <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
         </div>
       )}
+      <button onClick={() => setShowBrouillon(false)}>Voir les publications</button>
+      <button onClick={() => setShowBrouillon(true)}>Voir les brouillons</button>
       <div id="listPost">
-          {responsePostRegister.map((post) => (
-              <div key={post._id} className="card">
+        {responsePostRegister
+          .filter((post) => post.isPublished !== showBrouillon) // filtre en fonction de l'état
+          .map((post) => (
+            <div key={post._id} className="card">
               <span>{post.content}</span>
-              </div>
+            </div>
           ))}
       </div>
     </>

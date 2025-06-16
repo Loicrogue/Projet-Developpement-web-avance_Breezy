@@ -17,3 +17,4 @@ CREATE TABLE T_refreshToken (
     token NVARCHAR(MAX) NOT NULL,
 );
 GO
+
