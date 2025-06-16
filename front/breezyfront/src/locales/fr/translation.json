@@ -41,6 +41,7 @@
             "description": "Description :",
             "localization": "Emplacement :",
             "birthday": "Anniversaire :",
+            "placeholder": "Je suis ...",
             "saveConfigButton": "Sauvegarder la configuration"
         },
         "home": {

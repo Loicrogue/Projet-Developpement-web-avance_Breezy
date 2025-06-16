@@ -13,7 +13,7 @@ const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-white/20 backdrop-blur-sm flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-white/20 backdrop-blur-sm flex items-center justify-center z-50" onClick={onClose}>
       <div className="bg-white rounded-lg shadow-lg relative flex flex-col" style={{ width, height }}>
         <div className="p-4 relative">
           <button className="absolute top-2 left-2 text-gray-500 hover:text-black" onClick={onClose}>
