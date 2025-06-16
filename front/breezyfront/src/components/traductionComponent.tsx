@@ -11,13 +11,20 @@ const TraductionComponent = () => {
     return (
         <>
             <div className="font-bold text-3xl mb-10 select-none">{t('pages.settings.title')}</div>
-            <div className='flex flex-row items-center mb-10 gap-4'>
-                <div className="grow text-2xl mb-10 select-none">{t('pages.settings.language')}</div>
+            <div className='flex flex-row items-center mb-10'>
+                <div className="grow text-2xl mb-10 select-none ">{t('pages.settings.language')}</div>
                 <div className="grow flex flex-col text-green-breezy border-2 rounded-md select-none">
-                    <button className="text-green-breezy hover:text-white h-10 hover:bg-green-breezy transition duration-300" onClick={() => changeLanguage('fr')}>{t('pages.settings.languageOptions.fr')}</button>
-                </div>
-                <div className="grow flex flex-col text-green-breezy border-2 rounded-md select-none">
-                    <button className="text-green-breezy hover:text-white h-10 hover:bg-green-breezy transition duration-300" onClick={() => changeLanguage('en')}>{t('pages.settings.languageOptions.en')}</button>
+                    <select className="text-green-breezy h-10 transition duration-300 px-2 focus:outline-none select-none"
+                        value={i18n.language}
+                        onChange={e => changeLanguage(e.target.value)}
+                    >
+                        <option value="fr" >
+                            {t('pages.settings.languageOptions.fr')}
+                        </option>
+                        <option value="en" className="hover:text-white hover:bg-green-breezy">
+                            {t('pages.settings.languageOptions.en')}
+                        </option>
+                    </select>
                 </div>
             </div>
         </>
