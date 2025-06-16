@@ -35,6 +35,7 @@ const UserForm = () => {
             if (responseRegister.status === 200) {
                 navigate('/');
             }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
@@ -89,7 +90,6 @@ const UserForm = () => {
         },
     ];
 
-    // @ts-ignore
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
