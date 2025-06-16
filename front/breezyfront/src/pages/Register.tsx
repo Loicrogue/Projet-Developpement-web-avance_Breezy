@@ -6,14 +6,14 @@ import { useNavigate } from 'react-router-dom';
 import LogoComponent from '../components/logoComponent';
 import ParametersComponent from '../components/parametersComponent';
 import { motion } from 'framer-motion';
-import {useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import ModalComponent from '../components/ModalComponent';
 import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
 
 const Register = () => {
     const navigate = useNavigate();
-    const { t} = useTranslation();
+    const { t } = useTranslation();
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -26,7 +26,7 @@ const Register = () => {
         try {
             e.preventDefault();
             const responseRegister = await register(formData.mail, formData.password);
-            if(responseRegister.status === 200){
+            if (responseRegister.status === 200) {
                 navigate('/login');
             }
         } catch (error: any) {
@@ -84,7 +84,8 @@ const Register = () => {
                                 <span className="text-white text-sm italic select-none">{t('pages.register.yesAccount')}</span>
                                 <button
                                     className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
-                                    type="submit">
+                                    type="submit"
+                                >
                                     {t('pages.register.connectButton')}
                                 </button>
                             </form>

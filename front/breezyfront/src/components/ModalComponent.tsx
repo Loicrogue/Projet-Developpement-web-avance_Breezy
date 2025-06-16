@@ -2,32 +2,30 @@ import React from 'react';
 import { ArrowUturnLeftIcon } from '@heroicons/react/24/solid';
 
 interface ModalProps {
-  isOpen: boolean;
-  height?: string;
-  width?: string;
-  onClose: () => void;
-  children: React.ReactNode;
+    isOpen: boolean;
+    height?: string;
+    width?: string;
+    onClose: () => void;
+    children: React.ReactNode;
 }
 
 const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = '95%', onClose, children }) => {
-  if (!isOpen) return null;
+    if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 bg-white/20 backdrop-blur-sm flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg relative flex flex-col" style={{ width, height }}>
-        <div className="p-4 relative">
-          <button className="absolute top-2 left-2 text-gray-500 hover:text-black" onClick={onClose}>
-            <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:text-white hover:bg-green-breezy transition duration-300" />
-          </button>
+    return (
+        <div className="fixed inset-0 bg-white/20 backdrop-blur-sm flex items-center justify-center z-50">
+            <div className="bg-white rounded-lg shadow-lg relative flex flex-col" style={{ width, height }}>
+                <div className="p-4 relative">
+                    <button className="absolute top-2 left-2 text-gray-500 hover:text-black" onClick={onClose}>
+                        <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:text-white hover:bg-green-breezy transition duration-300" />
+                    </button>
+                </div>
+                <div className="p-4 overflow-y-auto flex-1 ml-4 mr-4">
+                    <div className="space-y-4">{children}</div>
+                </div>
+            </div>
         </div>
-        <div className="p-4 overflow-y-auto flex-1 ml-4 mr-4">
-          <div className="space-y-4">
-            {children}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default ModalComponent;
