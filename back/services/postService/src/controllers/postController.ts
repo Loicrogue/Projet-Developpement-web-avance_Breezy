@@ -34,4 +34,14 @@ const findAllPost = async(req: any, res: any) => {
     }
 }
 
-export default {createPost, findAllPost};
+const findPostByUserId = async(req: any, res: any) => {
+    try{
+        res.status(200).json(await Post.find({ id_user: req.query.id_user }));
+    }
+    catch(err: any){
+        console.log(err);
+        res.status(500).json(err);
+    }
+}
+
+export default {createPost, findAllPost, findPostByUserId};

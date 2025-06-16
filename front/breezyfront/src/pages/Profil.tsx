@@ -2,24 +2,31 @@ import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 import { useCheckIfFirstLogin } from "../hooks/useCheckIfFirstLogin";
 import React, { useState, useEffect } from "react";
 import { getProfilInfos } from "../services/profilService";
+import { getPostByUserId } from "../services/postService";
 import { useNavigate } from "react-router-dom";
-import type { getProfilInfosResponse } from "../api/profilApi";
+import type { profilInfos } from "../types/ProfilType";
+import type { Post } from "../types/PostType";
 
 const Profil = () => {
   const navigate = useNavigate();
   useCheckValidateJWT();
   useCheckIfFirstLogin();
 
-  const [responseRegister, setResponseRegister] = useState<getProfilInfosResponse>();
+  const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
+  const [responsePostRegister, setresponsePostRegister] = useState<Post[]>([]);
   
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await getProfilInfos();
-        setResponseRegister(response);
+        setresponseProfilInfosRegister(response);
+
+        const responsePost = await getPostByUserId();
+        setresponsePostRegister(responsePost);
+        console.log("Posts:", responsePost);
       } catch (error) {
         console.error("Erreur lors de l'enregistrement :", error);
-        //setResponseRegister("Erreur lors de l'enregistrement");
+        //setresponseProfilInfosRegister("Erreur lors de l'enregistrement");
       }
     };
     fetchData();
@@ -27,13 +34,20 @@ const Profil = () => {
 
   return (
     <>
-      <div>Pseudo : {responseRegister?.pseudo}</div>
-      <div>at : {responseRegister?.at}</div>
-      <div>Bio : {responseRegister?.bio}</div>
-      <div>pp : {responseRegister?.pp}</div>
-      <div>nbFollower : {responseRegister?.nbFollower}</div>
-      <div>nbSubcriber : {responseRegister?.nbSubcriber}</div>
+      <div>Pseudo : {responseProfilInfosRegister?.pseudo}</div>
+      <div>at : {responseProfilInfosRegister?.at}</div>
+      <div>Bio : {responseProfilInfosRegister?.bio}</div>
+      <div>pp : {responseProfilInfosRegister?.pp}</div>
+      <div>nbFollower : {responseProfilInfosRegister?.nbFollower}</div>
+      <div>nbSubcriber : {responseProfilInfosRegister?.nbSubcriber}</div>
       <div><button>modifier le profil</button></div>
+      <div id="listPost">
+          {responsePostRegister.map((post) => (
+              <div key={post._id} className="card">
+              <span>{post.content}</span>
+              </div>
+          ))}
+      </div>
     </>
   );
 };

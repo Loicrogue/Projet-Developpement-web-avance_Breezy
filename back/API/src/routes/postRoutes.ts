@@ -6,7 +6,7 @@ import postController from "../controllers/postController"
 const router = express.Router();
 
 router.post('/createPost', decodeTokenMiddleware(), postController.createPost);
-
 router.get('/findAllPost', postController.findAllPost);
+router.get('/findPostByUserId',decodeTokenMiddleware(), postController.findPostByUserId);
 
-export default router;
+export default router;  
