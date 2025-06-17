@@ -1,18 +1,40 @@
-import type { Post } from "../types/PostType";
+import type { PostType } from "../types/PostType";
 import client from "../utils/client";
 
-export const findAllPostApi = () => client.get<Post[]>('post/findAllPost', {
+export const findAllPostApi = () => client.get<PostType[]>('post/findAllPost', {
 });
 
-export const createPostApi = (content: string) =>
-  client.post(
+export const findAllChildrenPostApi = (id_user: string) => {
+  return client.get<PostType[]>(`post/findAllChildrenPost`, {
+      params: {
+          id_parent: id_user
+      }
+  });
+}
+
+
+export const createPostApi = (id_parent: string | null, content: string, accessToken: string) => {
+    return client.post(
     'post/createPost',
-    { content: content },
+    { 
+      id_parent: id_parent,
+      content: content },
     {
       headers: {
-        Authorization: 'Bearer ' +localStorage.getItem("accessToken"),
+        Authorization: 'Bearer ' + accessToken,
         'Content-Type': 'application/json'
       }
     }
   );
+}
+  
+export const findPostByIdApi = (id_user: string) => {
+  return client.get<PostType>(`post/findPostById`, {
+      params: {
+          _id: id_user
+      }
+  });
+}
 
+
+// createPostWith parent

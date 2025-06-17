@@ -4,11 +4,21 @@ dotenv.config();
 
 const createPost = async (req: any, res: any) => {
     try {
+        const resultUser = await axios.get(
+            `${process.env.LINK_USER_SERVICE}/user/getUserById`,
+            {
+                params: {
+                    id_authentication: req.decodeToken.id_authentication
+                }
+            }
+        );
+
         const bodyToSend: any = {
             ...req.body,
             decodeJWT: req.decodeToken,
+            creator: resultUser.data
         };
-        console.log("bodyToSend:", bodyToSend);
+
         const result = await axios.post(
             `${process.env.LINK_POST_SERVICE}/post/createPost`,
             bodyToSend,
@@ -40,5 +50,38 @@ const findAllPost = async(req: any, res: any) => {
     }
 };
 
+const findAllChildrenPost = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllChildrenPost`,
+            {
+                params: {
+                    id_parent: req.query.id_parent
+                }
+            }
+        );
+        res.status(200).json(result.data);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
 
-export default {createPost, findAllPost}
+const findPostById = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`,
+            {
+                params: {
+                    _id: req.query._id
+                }
+            }
+        );
+        res.status(200).json(result.data[0]);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
+
+
+export default {createPost, findAllPost, findAllChildrenPost, findPostById}

@@ -5,7 +5,8 @@ import postController from '../controllers/postController';
 import { requiredFieldBody } from '../middlewares/requiredFields.middleware';
 
 router.post('/createPost', requiredFieldBody(["decodeJWT", "content"]), postController.createPost);
-
 router.get('/findAllPost', postController.findAllPost);
+router.get('/findAllChildrenPost', postController.findAllChildrenPost);
+router.get('/findPostById', postController.findPostById);
 
 export default router;

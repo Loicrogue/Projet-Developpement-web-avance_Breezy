@@ -16,6 +16,8 @@ const app = express();
 app.use(cors({
     credentials: true
 }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(morgan('combined'));
 app.use(compression());
 app.use(cookieParser());

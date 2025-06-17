@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { Post } from "../types/PostType";
+import type { PostType } from "../types/PostType";
 import { findAllPost } from "../services/postService";
 
 export function useGetAllPost() {
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<PostType[]>([]);
 
   const fetchPosts = async () => {
     const data = await findAllPost();

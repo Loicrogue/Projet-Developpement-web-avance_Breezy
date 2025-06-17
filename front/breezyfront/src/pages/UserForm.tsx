@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 import FormComponent from "../components/formComponent";
 import type { FieldProps } from "../types/FieldProps";
 import { saveUserInfos } from "../services/userService";
 import { useNavigate } from "react-router-dom";
+import { TokenContext } from "../context/tokenContext";
 
 const UserForm = () => {
   const navigate = useNavigate();
@@ -11,6 +12,9 @@ const UserForm = () => {
 
   useCheckValidateJWT()
 
+  const tokenContext = useContext(TokenContext);
+  const token = tokenContext?.token;
+  
   const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,11 +24,13 @@ const UserForm = () => {
 
   const handleSubmit = async(e: React.FormEvent) => {
     try{
-      e.preventDefault();
-      const responseRegister = await saveUserInfos(formData);
-      if(responseRegister.status === 200){
-        navigate('/');
-      }
+      if(token){
+        e.preventDefault();
+          const responseRegister = await saveUserInfos(formData, token.accessToken);
+          if(responseRegister.status === 200){
+            navigate('/');
+          }
+        }
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     catch(error: any){
@@ -44,7 +50,7 @@ const UserForm = () => {
 
   return (
     <>
-      <FormComponent title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
+      <FormComponent title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} showTitle={true} />
     </>
   );
 };

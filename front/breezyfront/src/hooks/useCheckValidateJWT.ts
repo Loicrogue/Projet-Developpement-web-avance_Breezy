@@ -1,36 +1,52 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import { isCorrectToken, refreshToken } from '../services/authService';
+import { TokenContext } from '../context/tokenContext';
 
 export const useCheckValidateJWT = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const tokenContext = useContext(TokenContext);
+  const token = tokenContext?.token;
+  const setToken = tokenContext?.setToken;
 
-    useEffect(() => {
-        const checkToken = async () => {
-        const accessToken: string|null = localStorage.getItem("accessToken");
-        const refreshTokenL: string|null = localStorage.getItem("refreshToken");
+  useEffect(() => {
+    if (!tokenContext) {
+      navigate("/register");
+      return;
+    }
 
-        if (!accessToken || !refreshToken) {
-            navigate("/register");
-            return;
-        }
+    if (!token) {
+      return;
+    }
 
+    const checkToken = async () => {
+      const accessToken: string | undefined = token?.accessToken;
+      const refreshTokenL: string | undefined = token?.refreshToken;
+
+      if (!accessToken || !refreshTokenL) {
+        navigate("/register");
+        return;
+      }
+
+      try {
+        await isCorrectToken(accessToken);
+      } catch (error) {
         try {
-            await isCorrectToken(accessToken);
-        } catch (error) {
-            try{
-                if (refreshTokenL) {
-                    const responseRefreshToken = await refreshToken(refreshTokenL)
-                    if(responseRefreshToken.status !== 200) throw new Error;
-                    localStorage.setItem("accessToken", responseRefreshToken.data.accessToken)
-                }
-            }catch{
-                console.error("Token validation error:", error);
-                navigate("/register");
-            }
+          if (token && refreshTokenL && setToken) {
+            const responseRefreshToken = await refreshToken(refreshTokenL);
+            if (responseRefreshToken.status !== 200) throw new Error();
+            setToken({
+              accessToken: responseRefreshToken.data.accessToken,
+              refreshToken: token.refreshToken,
+            });
+          }
+        } catch {
+          console.error("Token validation error:", error);
+          navigate("/register");
         }
-        };
+      }
+    };
 
-        checkToken();
-    }, [navigate]);
+    checkToken();
+  }, [navigate, token, setToken]);
 };

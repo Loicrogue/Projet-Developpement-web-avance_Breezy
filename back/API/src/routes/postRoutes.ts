@@ -9,4 +9,9 @@ router.post('/createPost', decodeTokenMiddleware(), postController.createPost);
 
 router.get('/findAllPost', postController.findAllPost);
 
+router.get('/findAllChildrenPost', postController.findAllChildrenPost);
+
+router.get('/findPostById', postController.findPostById);
+
+
 export default router;

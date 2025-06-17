@@ -1,9 +1,14 @@
+import { useContext } from "react";
 import { getProfilInfosApi } from "../api/profilApi";
 import type { getProfilInfosResponse } from "../api/profilApi";
+import { TokenContext } from "../context/tokenContext";
 
-export async function getProfilInfos() : Promise<getProfilInfosResponse> {
-    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
-    const response = await getProfilInfosApi(token);
-    const data: getProfilInfosResponse = response.data;
-    return data;
+export async function getProfilInfos() : Promise<getProfilInfosResponse | undefined> {
+    const tokenContext = useContext(TokenContext);
+    const token = tokenContext?.token;
+    if(token){
+        const response = await getProfilInfosApi(token.accessToken);
+        const data: getProfilInfosResponse = response.data;
+        return data;
+    }
 }

@@ -1,9 +1,11 @@
+import type { LinkedUser } from "./LinkedUserType";
 import type { Media } from "./MediaType";
 import type { Report } from "./ReportType";
+import React from "react";
 
-export type Post = {
+export type PostType = {
     _id: string;
-    id_parent: number;
+    id_parent: string;
     id_user: number;
     content: string;
     tags: string[];
@@ -12,6 +14,9 @@ export type Post = {
     datePost: Date;
     dateLastModif: Date;
     isPublished: boolean;
+    creator: LinkedUser;
     medias: Media[];
     reports: Report[];
+    onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+
 };
