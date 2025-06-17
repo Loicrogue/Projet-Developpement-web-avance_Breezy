@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export const SearchBar = () => {
   const [written, setWritten] = useState<string>("");
-  const searchResults = useSearch(written, { users: true, posts: false });
+  const searchResults = useSearch(written, { users: true, tags: false });
   console.log("..", searchResults);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWritten(e.target.value);

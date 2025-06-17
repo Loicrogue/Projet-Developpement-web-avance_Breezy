@@ -7,5 +7,6 @@ import { requiredFieldBody } from '../middlewares/requiredFields.middleware';
 router.post('/createPost', requiredFieldBody(["decodeJWT", "content"]), postController.createPost);
 router.get('/findAllPost', postController.findAllPost);
 router.get('/findPostByUserId', postController.findPostByUserId);
+router.get('/searchTags', postController.searchTags);
 
 export default router;

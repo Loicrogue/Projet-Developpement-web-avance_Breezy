@@ -53,4 +53,14 @@ const findPostByUserId = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findPostByUserId}
+const searchTags = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/searchTags`);
+        res.status(200).json(result.data);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
+export default {createPost, findAllPost, findPostByUserId, searchTags}

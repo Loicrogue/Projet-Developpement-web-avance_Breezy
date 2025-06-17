@@ -1,5 +1,5 @@
 import userDB from "../models/user";
-import { Op } from "sequelize";
+import { Op, literal } from "sequelize";
 
 const createUser = async(req: any, res: any) => {
     try{
@@ -82,7 +82,7 @@ const searchUsers = async(req: any, res: any) => {
         const users = await userDB.findAll({
             attributes: [
                 ['id_user', 'id'],
-                ['pseudo', 'name']
+                [literal(`'@' + pseudo`), 'name'] 
             ],
             where: {
                 [Op.or]: [
@@ -90,7 +90,8 @@ const searchUsers = async(req: any, res: any) => {
                 { atPseudo: { [Op.like]: `%${search}%` } }
                 ]
             },
-            raw:true
+            raw:true,
+            limit: 6
         });
         res.status(200).json({result : users});
     }

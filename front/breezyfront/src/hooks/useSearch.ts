@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import { searchUsers } from "../services/userService";
 import type { SearchResult } from "../types/SearchType";
+import { searchTags } from "../services/postService";
 
 type Target = {
   users: boolean;
-  posts: boolean;
+  tags: boolean;
 };
 
 export function useSearch(written: string, target: Target) {
@@ -14,22 +15,19 @@ export function useSearch(written: string, target: Target) {
   useEffect(() => {
     const getResults = async () => {
       let resultsUsers: SearchResult[] = [];
-      //let resultsPosts: SearchResult[] = [];
+      let resultsTags: SearchResult[] = [];
 
       if (target.users) {
         resultsUsers = await searchUsers(written);
       }
 
-      if (target.posts) {
-        // resultsPosts = await searchPosts(written);
+      if (target.tags) {
+        resultsTags = await searchTags(written);
       }
 
       setSearchResults([...resultsUsers]); //, ...resultsPosts
     };
-
-    if (written.trim() !== "") {
-      getResults();
-    }
+    getResults();
   }, [written]);
 
   return(searchResults);

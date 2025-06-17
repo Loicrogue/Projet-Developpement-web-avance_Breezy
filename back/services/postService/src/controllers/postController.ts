@@ -2,7 +2,6 @@ import Post from "../models/postModel";
 
 const createPost = async (req: any, res: any) => {
   try {
-    console.log("rtgdfgdfgdfg");
     const newPost = new Post({
       id_user: req.body.decodeJWT.id_authentication,
       id_parent: 0,
@@ -42,4 +41,31 @@ const findPostByUserId = async (req: any, res: any) => {
   }
 };
 
-export default { createPost, findAllPost, findPostByUserId };
+const searchTags = async(req: any, res: any) => {
+    try{
+
+        const search = req.query.query;
+
+        const posts = await Post.find({
+        tags: {
+          $elemMatch: {
+            $regex: search,
+            $options: "i" // insensible à la casse
+          }
+        }
+      }).select("id_user tags")
+        .limit(6);
+
+      const tags = posts.map(post => ({
+        id: post.id_user,
+        name: '#'+post.tags
+      }));
+      console.log('.................', tags);
+      res.status(200).json({result : tags});
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+}
+
+export default { createPost, findAllPost, findPostByUserId, searchTags };
