@@ -11,7 +11,8 @@
             "themeOptions": {
                 "light": "Light",
                 "dark": "Dark"
-            }
+            },
+            "logOut": "log out"
         },
         "notFound": {
             "title": "Page not found",
@@ -62,6 +63,7 @@
                     "followers": "Followers"
                 },
                 "secondTopBox": {
+                    "searchBarPlaceholder": "Search..."
                 },
                 "flowOfPosts": {
                     "post":{
