@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import UserForm from './pages/UserForm';
 import Profil from './pages/Profil';
-import Posts from './pages/Posts';
+import Posts from './pages/Posts.tsx';
 
 function AnimatedRoutes() {
     const location = useLocation();

@@ -64,8 +64,10 @@ const Login = () => {
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
-                <ParametersComponent onClick={() => setIsModalOpen(true)} />
-                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                <div className="absolute bottom-0 left-0">
+                    <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                </div>
+                <ModalComponent isOpen={isModalOpen} height="50%" width="25%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>

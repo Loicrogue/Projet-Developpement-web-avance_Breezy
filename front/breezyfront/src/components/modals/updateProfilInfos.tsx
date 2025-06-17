@@ -18,7 +18,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
                 pseudo: actualProfilInfos.pseudo || '',
                 at: actualProfilInfos.at || '',
                 bio: actualProfilInfos.bio || '',
-                pp: '', //TODO
+                pp: '',
             });
         }
     }, [actualProfilInfos]);
@@ -43,10 +43,42 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
     };
 
     const fields: FieldProps[] = [
-        { name: 'pseudo', label: 'Pseudo', type: 'text', required: true, placeholder: '', value: formData.pseudo, onChange: handleChange },
-        { name: 'at', label: 'Identifiant', type: 'text', required: true, placeholder: '@', value: formData.at, onChange: handleChange },
-        { name: 'bio', label: 'Biographie', type: 'textarea', required: false, placeholder: 'I am ...', value: formData.bio, onChange: handleChange },
-        { name: 'pp', label: 'Photo de profil', type: 'file', required: false, placeholder: '', value: formData.pp, onChange: handleChange },
+        {
+            name: 'pseudo',
+            label: 'Pseudo',
+            type: 'text',
+            required: true,
+            placeholder: '',
+            value: formData.pseudo,
+            onChange: handleChange,
+        },
+        {
+            name: 'at',
+            label: 'Identifiant',
+            type: 'text',
+            required: true,
+            placeholder: '@',
+            value: formData.at,
+            onChange: handleChange,
+        },
+        {
+            name: 'bio',
+            label: 'Biographie',
+            type: 'textarea',
+            required: false,
+            placeholder: 'I am ...',
+            value: formData.bio,
+            onChange: handleChange,
+        },
+        {
+            name: 'pp',
+            label: 'Photo de profil',
+            type: 'file',
+            required: false,
+            placeholder: '',
+            value: formData.pp,
+            onChange: handleChange,
+        },
     ];
 
     return <FormComponent title="Changer les infos de profil" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />;
