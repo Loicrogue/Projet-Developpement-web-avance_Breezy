@@ -10,7 +10,6 @@ interface CheckFirstLoginResponse {
     isFirstLogin: boolean;
 }
 
-
 export const saveUserInfosApi = (formData : {[key: string]: string }, token : string | null) =>  client.put<saveUserInfosResponse>('/user/saveUserInfos', {
         pseudo : formData.pseudo,
         at : formData.at,
