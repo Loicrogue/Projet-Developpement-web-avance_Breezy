@@ -38,7 +38,7 @@ const ThemeComponent = () => {
         <div className="grow text-breezy text-2xl mb-10 select-none">{t('pages.settings.theme')}</div>
             <Listbox value={selectedTheme} onChange={handleThemeChange}>
             <div className="relative w-40">
-                <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-child-container-breezy py-2 pl-3 pr-10 text-left text-green-breezy shadow-md focus:outline-none">
+                <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-child-container-breezy py-2 pl-3 pr-10 text-left text-breezy shadow-md focus:outline-none">
                 <span className="block truncate">{t(selectedTheme.labelKey)}</span>
                 </Listbox.Button>
                 <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-child-container-breezy py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-none z-20">

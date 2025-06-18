@@ -26,7 +26,7 @@ export default function LanguageSelector() {
         <div className="grow text-breezy text-2xl select-none">{t('pages.settings.language')}</div>
         <Listbox value={selected} onChange={changeLanguage}>
           <div className="relative w-40">
-            <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-child-container-breezy py-2 pl-3 pr-10 text-left text-green-breezy shadow-md focus:outline-none">
+            <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-child-container-breezy py-2 pl-3 pr-10 text-left text-breezy shadow-md focus:outline-none">
               <span className="block truncate">{t(selected.labelKey)}</span>
             </Listbox.Button>
             <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-child-container-breezy py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-none z-20">

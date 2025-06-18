@@ -75,7 +75,7 @@ const Register = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.register.title')}</span>
+                            <span className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.register.title')}</span>
                             <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
                         <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">
@@ -83,7 +83,7 @@ const Register = () => {
                             <form action="/login" className="flex flex-col items-center mt-10">
                                 <span className="text-white text-sm italic select-none">{t('pages.register.yesAccount')}</span>
                                 <button
-                                    className="text-white mt-1 px-5 border-2 font-bold border-white rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
+                                    className="text-white mt-1 px-5 border-2 border-text-green-breezy font-bold rounded-lg hover:bg-white hover:text-green-breezy transition duration-300 cursor-pointer"
                                     type="submit">
                                     {t('pages.register.connectButton')}
                                 </button>

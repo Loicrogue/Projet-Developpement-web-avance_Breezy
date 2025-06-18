@@ -78,7 +78,7 @@ const Login = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.login.title')}</span>
+                            <span className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.login.title')}</span>
                             <FormComponent title={t('pages.login.loginButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
                         <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">

@@ -27,7 +27,7 @@ const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = 
       >
         <div className="p-4 relative">
           <button className="absolute top-2 left-2 text-gray-500 hover:text-black" onClick={onClose}>
-            <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:text-container-breezy hover:bg-green-breezy transition duration-300" />
+            <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy bg-child-container-breezy hover:text-child-container-breezy hover:bg-green-breezy transition duration-300" />
           </button>
         </div>
         <div className="p-4 overflow-y-auto flex-1 ml-4 mr-4">
