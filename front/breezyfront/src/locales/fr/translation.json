@@ -11,7 +11,8 @@
             "themeOptions": {
                 "light": "Clair",
                 "dark": "Sombre"
-            }
+            },
+            "logOut": "Se déconnecter"
         },
         "notFound": {
             "title": "Page introuvable",
@@ -62,6 +63,7 @@
                     "followers": "Abonnés"
                 },
                 "secondTopBox": {
+                    "searchBarPlaceholder": "Rechercher..."
                 },
                 "flowOfPosts": {
                     "post":{
