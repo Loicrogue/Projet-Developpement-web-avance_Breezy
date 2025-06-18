@@ -79,6 +79,19 @@ const findPostByUserId = async(req: any, res: any) => {
         res.status(500).json(err);
     }
 };
+
+const searchUsers = async (req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_USER_SERVICE}/user/searchUsers`,{
+            params: {query : req.query.query}
+        });
+        res.status(response.status).json(response.data.result);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
 const findPostById = async(req: any, res: any) => {
     try{
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`,
@@ -95,6 +108,16 @@ const findPostById = async(req: any, res: any) => {
     }
 };
 
+const searchTags = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/searchTags`,
+            {params : req.query}
+        );
+        res.status(200).json(result.data.result);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
 
-
-export default {createPost, findAllPost, findPostByUserId, findAllChildrenPost, findPostById}
+export default {createPost, findAllPost, findAllChildrenPost, findPostByUserId, searchUsers, searchTags, findPostById}

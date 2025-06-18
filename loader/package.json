@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "sequelize": "^6.37.7",
     "sqlcmd": "^3.0.4"
   }
 }

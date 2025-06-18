@@ -63,6 +63,48 @@ const findPostByUserId = async (req: any, res: any) => {
   }
 };
 
+const searchTags = async(req: any, res: any) => {
+    try{
+        const search = req.query.query;
+
+        const posts = await Post.find({
+        tags: {
+          $elemMatch: {
+            $regex: search,
+            $options: "i" // insensible à la casse
+          }
+        }
+      }).select("id_user tags")
+        .limit(6);
+
+      const tags = posts.flatMap(post =>
+        post.tags.map((tag: string) => ({
+          id: post.creator.id_user,
+          name: '#' + tag
+        }))
+      );
+
+      const uniqueTagMap = new Map<string, { id: number; name: string }>();
+      
+      for (const tag of tags) {
+        if (!uniqueTagMap.has(tag.name)) {
+          uniqueTagMap.set(tag.name, tag); // conserve la première occurrence
+        }
+      }
+
+      const uniqueTags: { id: number; name: string }[] = Array.from(uniqueTagMap.values());
+      const final = uniqueTags.filter(tag =>
+        tag.name.toLowerCase().includes(search.toLowerCase())
+      );
+
+      res.status(200).json({result : final});
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+}
+
+
 const findPostById = async(req: any, res: any) => {
     try{
         res.status(200).json(await Post.find({
@@ -74,4 +116,4 @@ const findPostById = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findAllChildrenPost, findPostByUserId, findPostById};
+export default { createPost, findAllPost, findPostByUserId };

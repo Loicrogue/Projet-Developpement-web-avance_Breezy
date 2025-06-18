@@ -9,5 +9,6 @@ router.get('/findAllPost', postController.findAllPost);
 router.get('/findAllChildrenPost', postController.findAllChildrenPost);
 router.get('/findPostById', postController.findPostById);
 router.get('/findPostByUserId', postController.findPostByUserId);
+router.get('/searchTags', postController.searchTags);
 
 export default router;
