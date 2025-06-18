@@ -63,4 +63,15 @@ const findPostByUserId = async (req: any, res: any) => {
   }
 };
 
-export default {createPost, findAllPost, findAllChildrenPost, findPostByUserId};
+const findPostById = async(req: any, res: any) => {
+    try{
+        res.status(200).json(await Post.find({
+            _id: req.query._id
+        }));
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
+export default {createPost, findAllPost, findAllChildrenPost, findPostByUserId, findPostById};

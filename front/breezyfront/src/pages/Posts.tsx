@@ -29,6 +29,22 @@ import FormComponent from "../components/formComponent.tsx";
 const Posts = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+
+    useEffect(() => {
+        fetchData().catch((error) => {
+            console.error(error);
+        });
+    }, []);
+
+    const fetchData = async () => {
+        try {
+            const response = await getProfilInfos();
+            setresponseProfilInfosRegister(response);
+        } catch (error) {
+            console.error("Erreur lors de l'enregistrement :", error);
+        }
+    };
+
     const accessToken: string | null = localStorage.getItem('accessToken');
     const { posts, refetch } = useGetAllPost();
 
@@ -40,16 +56,6 @@ const Posts = () => {
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [formDataResponse, setFormDataResponse] = useState<{ [key: string]: string }>({});
-    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
-
-    const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-
-    const toggleLike = (postId: string) => {
-        setLikedPosts((prev) => ({
-            ...prev,
-            [postId]: !prev[postId],
-        }));
-    };
 
     const backChange = async() => {
         if(selectedPost){
@@ -57,18 +63,6 @@ const Posts = () => {
             setSelectedPost(await findPostById(accessToken, selectedPost?.id_parent))
         }else{
             setIsDetailsModalOpen(false);
-        }
-    };
-
-    const fetchData = async () => {
-        try {
-            const response = await getProfilInfos();
-            setresponseProfilInfosRegister(response);
-
-            const responsePost = await getPostByUserId();
-            setResponsePostRegister(responsePost);
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
         }
     };
 
@@ -83,7 +77,6 @@ const Posts = () => {
         setIsResponseModalOpen(true); 
     };
     
-
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -97,8 +90,7 @@ const Posts = () => {
             if(!accessToken) return;
             await createPost(null, formData.content, accessToken);
             await refetch();
-            
-           
+            setIsModalOpen2(false);
         }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         catch(error: any){
@@ -108,7 +100,7 @@ const Posts = () => {
         setFormData({});
     };
 
-    const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormDataResponse(prev => ({ ...prev, [name]: value }));
     };
@@ -133,30 +125,109 @@ const Posts = () => {
         setFormDataResponse({});
     };
 
-    const handleFormSubmit = () => {
-        setIsModalOpen2(false); // Fermer le modal
-        fetchData().catch((error) => {
-            console.error(error);
-        });
-    };
-
     const fields: FieldProps[] = [
         { name: "content", label: "Content", type: "text", required: true, placeholder: "content", value: formData["content"] || "", onChange: handleChange }
     ];     
 
-    return (
-        <div id="postContainer">
-            <div id="formPost">
-                <FormComponent showTitle={false} title="Post" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
-            </div>
-            <div id="listPost">
-                {posts.map((post) => (
-                    <div key={post._id} className="card">
-                    <span>{post.content}</span>
+        return (
+        <div className="fixed inset-0 bg-background-breezy overflow-auto">
+            <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
+                <LogoComponent />
+                <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }} className="absolute inset-0 p-5">
+                    <div className="flex h-full">
+                        <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden relative">
+                            <MenuComponent />
+                            <div className="absolute bottom-0 left-0">
+                                <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                            </div>
+                        </div>
+                        <div className="flex-1 flex flex-col gap-4 px-4 min-h-0">
+                            <div className="flex gap-4 flex-1">
+                                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between">
+                                    <button
+                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        onClick={() => setAbonnes(false)}
+                                    >
+                                        Flux
+                                    </button>
+                                    <button
+                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        onClick={() => setAbonnes(true)}
+                                    >
+                                        Abonnés
+                                    </button>
+                                </div>
+                                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
+                                    <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
+                                    <input type="text" placeholder="Rechercher..." className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded" />
+                                    <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
+                                        <ArrowPathIcon className="size-6 text-green-breezy" />
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto">
+                                <div id="listPost">
+                                    {posts
+                                        .filter((post) => post.isPublished !== showAbonnes) // filtre en fonction de l'état
+                                        .map((post) => (
+                                            <Post key={post._id} _id={post._id} id_parent={post.id_parent} id_user={post.id_user} content={post.content} tags={post.tags} mentions={post.mentions} nbLike={post.nbLike} datePost={post.datePost} dateLastModif={post.dateLastModif} isPublished={post.isPublished} creator={post.creator} medias={post.medias} reports={post.reports} onClick={(e: React.MouseEvent<HTMLElement>) => {openDetailsModal(e, post)}} ></Post>
+                                        ))}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-4 h-full w-[20%]">
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
+                                <div className="flex flex-col gap-4 flex-grow">
+                                    <div className="flex justify-between items-center">
+                                        <div className="flex">
+                                            <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
+                                            <div className="flex flex-col ms-5 mt-5">
+                                                <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
+                                                <span>@{responseProfilInfosRegister?.at}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-start space-x-10 text-md px-3">
+                                        <div>
+                                            Followers : <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                        </div>
+                                        <div>
+                                            Subscribers : <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                        </div>
+                                    </div>
+                                    <div className="whitespace-pre-wrap break-words px-3 w-full">
+                                        {responseProfilInfosRegister?.bio && responseProfilInfosRegister.bio.length > 150
+                                            ? responseProfilInfosRegister.bio.slice(0, 150) + '...'
+                                            : responseProfilInfosRegister?.bio}
+                                    </div>
+                                </div>
+                                <button
+                                    className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
+                                    onClick={() => setIsModalOpen2(true)}
+                                >
+                                    Ajouter un post
+                                </button>
+                            </div>
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
+                        </div>
                     </div>
-                ))}
-            </div>
-            {selectedPost && (
+
+                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
+                </ModalComponent>
+            {isModalOpen2 && responseProfilInfosRegister && (
+                <ModalComponent isOpen={isModalOpen2} height="70%" width="50%" onClose={() => setIsModalOpen2(false)}>
+                    <div className="flex justify-center">
+                        <span className="text-2xl font-bold">Ajouter un post</span>
+                    </div>
+                    <CreatePostModal handleChange={handleChange} formData={formData} onPostCreated={(e: React.FormEvent) => {handleSubmit(e)}} />
+                </ModalComponent>
+            )}
+
+                    {selectedPost && (
                 <DetailsPostModal
                     isOpen={isDetailsModalOpen}
                     onClose={() => setIsDetailsModalOpen(false)}
@@ -173,10 +244,12 @@ const Posts = () => {
                     onClose={() => setIsResponseModalOpen(false)}
                     postType={selectedPost}
                     formData={formDataResponse}
-                    handleChange={(e: React.ChangeEvent<HTMLInputElement>) => handleChangeResponsePost(e)}
+                    handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                     handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
                 />
             )}
+                </motion.div>
+            </div>
         </div>
     );
 };

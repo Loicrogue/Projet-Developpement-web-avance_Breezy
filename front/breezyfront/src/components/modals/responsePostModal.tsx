@@ -11,7 +11,7 @@ type ModalProps = {
     onClose: () => void;
     postType: PostType;
     formData: FormData
-    handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;  
+    handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;  
     handleSubmit: (e: React.FormEvent) => void;                 
 };
 
