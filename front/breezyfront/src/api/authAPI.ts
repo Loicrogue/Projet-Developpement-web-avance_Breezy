@@ -20,7 +20,7 @@ export const loginApi = (mail: string, password: string) => client.post<register
     password: password
 });
 
-export const isCorrectTokenApi = (accessToken: string) => client.get(`/auth/isCorrectToken`, {
+export const isCorrectTokenApi = (accessToken: string) => client.get(`/auth/isCorrectTokenChecker`, {
     headers: {
         Authorization: 'Bearer '+accessToken,
         'Content-Type': 'application/json',
