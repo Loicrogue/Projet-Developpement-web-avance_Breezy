@@ -116,4 +116,4 @@ const findPostById = async(req: any, res: any) => {
     }
 };
 
-export default { createPost, findAllPost, findPostByUserId };
+export default { createPost, findAllPost, findPostByUserId, findAllChildrenPost, searchTags, findPostById };
