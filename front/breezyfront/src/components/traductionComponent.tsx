@@ -21,22 +21,22 @@ export default function LanguageSelector() {
 
   return (
     <div className='z-10'>
-      <div className="font-bold text-3xl mb-10 select-none">{t('pages.settings.title')}</div>
+      <div className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.settings.title')}</div>
       <div className="flex flex-row items-center mb-10">
-        <div className="grow text-2xl select-none">{t('pages.settings.language')}</div>
+        <div className="grow text-breezy text-2xl select-none">{t('pages.settings.language')}</div>
         <Listbox value={selected} onChange={changeLanguage}>
           <div className="relative w-40">
-            <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-white py-2 pl-3 pr-10 text-left text-green-breezy shadow-md focus:outline-none">
+            <Listbox.Button className="relative w-full cursor-pointer rounded-lg border-2 border-green-breezy bg-child-container-breezy py-2 pl-3 pr-10 text-left text-green-breezy shadow-md focus:outline-none">
               <span className="block truncate">{t(selected.labelKey)}</span>
             </Listbox.Button>
-            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-none z-20">
+            <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-child-container-breezy py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-none z-20">
               {languages.map((lang) => (
                 <Listbox.Option
                   key={lang.code}
                   value={lang}
                   className={({ active }) =>
                     `relative cursor-pointer select-none py-2 pl-10 pr-4 ${
-                      active ? 'bg-green-breezy text-white' : 'text-gray-900'
+                      active ? 'bg-green-breezy text-breezy' : 'text-breezy'
                     }`
                   }
                 >
