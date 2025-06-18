@@ -36,14 +36,6 @@
     padding-right: 4px;
 }
 
-.cardDesc {
-    font-size: 0.9rem;
-}
-
-.btnCard {
-    width: 8%;
-}
-
 .modal-backdrop {
     position: fixed; /* IMPORTANT */
     top: 0;

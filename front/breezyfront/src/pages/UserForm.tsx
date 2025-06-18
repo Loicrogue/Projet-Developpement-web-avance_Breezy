@@ -34,19 +34,23 @@ const UserForm = () => {
         setFormData((prev) => ({ ...prev, pp: dataUrl }));
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        try {
-            e.preventDefault();
-            const responseRegister = await saveUserInfos(formData);
-            if (responseRegister.status === 200) {
-                navigate('/');
-            }
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } catch (error: any) {
-            console.log(error);
-            if (error.response) alert(error.response.data.error);
+  const handleSubmit = async(e: React.FormEvent) => {
+    try{
+        const accessToken: string | null = localStorage.getItem('accessToken');
+        if(!accessToken) return;
+        e.preventDefault();
+        const responseRegister = await saveUserInfos(formData, accessToken);
+        if(responseRegister.status === 200){
+          navigate('/');
         }
-    };
+
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    catch(error: any){
+        console.log(error)
+        if(error.response) alert(error.response.data.error);
+    }
+  };
 
     const fields: FieldProps[] = [
         {

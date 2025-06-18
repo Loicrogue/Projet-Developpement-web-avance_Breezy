@@ -64,8 +64,8 @@ const isCorrectToken = async(req: any, res: any) => {
                 Authorization: req.headers.authorization,
                 'Content-Type': 'application/json'
             }
-        })
-        res.status(response.status).json(response.data);
+        });
+        return response.data.message;
     }
     catch(err: any){
         res.status(500).json(err.response.data);
@@ -80,7 +80,6 @@ const getDecodeUserByToken = async(req: any, res : any) => {
                 'Content-Type': 'application/json'
             }
         });
-        const decodeJWT = response.data.decodeJWT;
         return response.data.decodeJWT;
     }
     catch(err: any){
@@ -88,15 +87,6 @@ const getDecodeUserByToken = async(req: any, res : any) => {
     }
 };
 
-const test = async(req: any, res: any) => {
-    try{
-        
-        res.status(200).json("ok");
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
-};
 
 const logout = async (req: any, res: any) => {
     try{
@@ -108,4 +98,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken, test}
+export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken}

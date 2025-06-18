@@ -1,8 +1,7 @@
 import {saveUserInfosApi, checkIfFirstLoginApi, searchUsersApi} from "../api/userAPI";
 
-export async function saveUserInfos(formData : {[key: string]: string }){
-    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
-    const response = await saveUserInfosApi(formData, token);
+export async function saveUserInfos(formData : {[key: string]: string }, accessToken: string){
+    const response = await saveUserInfosApi(formData, accessToken);
     return response;
 }
 

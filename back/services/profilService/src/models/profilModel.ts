@@ -5,6 +5,10 @@ const linkedUserSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    at: {
+        type: String,
+        required: true
+    },
     profilePicture: {
         type: String,
         required: false

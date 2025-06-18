@@ -1,10 +1,15 @@
 import { getProfilInfosApi, updateProfilApi } from "../api/profilApi";
 import type { profilInfos } from "../types/ProfilType";
+import type { getProfilInfosResponse } from "../api/profilApi";
 
-export async function getProfilInfos(id=-1) : Promise<profilInfos> {
-    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
-    const response = await getProfilInfosApi(token, id);
-    const data: profilInfos = response.data;
+
+export async function getProfilInfos(id=-1) : Promise<getProfilInfosResponse | undefined> {
+
+    const accessToken: string | null = localStorage.getItem('accessToken');
+    if(!accessToken) return;
+
+    const response = await getProfilInfosApi(accessToken, id);
+    const data: getProfilInfosResponse = response.data;
     return data;
 }
 

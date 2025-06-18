@@ -5,5 +5,5 @@ docker-compose up -d
 winget install --id Microsoft.SqlCmd --source winget
 
 
-sqlcmd -S localhost,1433 -U sa -P Brezzy1234! -i initAuth.sql
-sqlcmd -S localhost,1434 -U sa -P Brezzy1234! -i initUser.sql
+sqlcmd -S localhost,1435 -U sa -P Brezzy1234! -i initAuth.sql
+sqlcmd -S localhost,1436 -U sa -P Brezzy1234! -i initUser.sql

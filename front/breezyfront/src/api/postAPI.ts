@@ -1,9 +1,13 @@
-import type { Post } from "../types/PostType";
+import type { PostType } from "../types/PostType";
 import type { SearchResult } from "../types/SearchType";
 import client from "../utils/client";
 
-export const findAllPostApi = () => client.get<Post[]>('post/findAllPost', {
-});
+export const findAllPostApi = (accessToken: string) => client.get<PostType[]>('post/findAllPost', {
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      }
+    });
 
 export const getPostByUserIdApi = (id:number) => client.get<Post[]>('post/getPostByUserId', {
       params: {id:id},
@@ -13,22 +17,53 @@ export const getPostByUserIdApi = (id:number) => client.get<Post[]>('post/getPos
       }
     });
 
-export const createPostApi = (content: string) =>
-  client.post(
+export const findAllChildrenPostApi = (accessToken: string, id_user: string) => {
+  return client.get<PostType[]>(`post/findAllChildrenPost`, {
+      params: {
+          id_parent: id_user
+      },
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      }
+  });
+}
+
+
+export const createPostApi = (id_parent: string | null, content: string, accessToken: string) => {
+    return client.post(
     'post/createPost',
-    { content: content },
+    { 
+      id_parent: id_parent,
+      content: content },
     {
       headers: {
-        Authorization: 'Bearer ' +localStorage.getItem("accessToken"),
+        Authorization: 'Bearer ' + accessToken,
         'Content-Type': 'application/json'
       }
     }
   );
+}
 
-export const searchTagsApi = (query : string) => client.get<SearchResult[]>('post/searchTags', {
+
+  export const searchTagsApi = (query : string) => client.get<SearchResult[]>('post/searchTags', {
       params: { query : query},
       headers: {
         Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
         'Content-Type': 'application/json'
       }
     });
+
+
+
+    export const findPostByIdApi = (accessToken:  string, id_user: string) => {
+  return client.get<PostType>(`post/findPostById`, {
+      params: {
+          _id: id_user
+      },
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      }
+  });
+}

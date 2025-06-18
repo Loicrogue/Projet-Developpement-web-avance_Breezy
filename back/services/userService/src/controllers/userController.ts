@@ -74,6 +74,25 @@ const checkIfFirstLogin = async(req: any, res: any) => {
     }
 }
 
+const getUserById = async(req: any, res: any) => {
+    try{
+        const profil : any =  await userDB.findOne({
+            where: { id_user: req.query.id_authentication }
+        });
+
+        if (!profil) {
+            return res.status(404).json("user not found");
+        }
+        res.status(200).json({
+            pseudo: profil.pseudo,
+            at: profil.atPseudo,
+            pp: profil.pathProfilePicture
+        });
+    }catch(err: any){
+        console.error("Error in getUserById:", err);
+        res.status(500).json(err);
+    }
+}
 const searchUsers = async(req: any, res: any) => {
     try{
 
@@ -101,4 +120,4 @@ const searchUsers = async(req: any, res: any) => {
     }
 }
 
-export default {createUser, saveUserInfos, checkIfFirstLogin, searchUsers};
+export default {createUser, saveUserInfos, checkIfFirstLogin, getUserById, searchUsers};

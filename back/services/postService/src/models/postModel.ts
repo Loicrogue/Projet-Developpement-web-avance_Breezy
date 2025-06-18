@@ -22,14 +22,29 @@ const reportSchema = new mongoose.Schema({
     }
 });
 
-const PostSchema = new mongoose.Schema({
-    id_parent: {
-        type: Number,
-        required: false
-    },
+const linkedUserSchema = new mongoose.Schema({
     id_user: {
         type: Number,
         required: true
+    },
+    at: {
+        type: String,
+        required: true
+    },
+    profilePicture: {
+        type: String,
+        required: false
+    },
+    pseudo: {
+        type: String,
+        required: true
+    },
+}); 
+
+const PostSchema = new mongoose.Schema({
+    id_parent: {
+        type: String,
+        required: false
     },
     content: {
         type: String,
@@ -61,6 +76,10 @@ const PostSchema = new mongoose.Schema({
     isPublished: {
         type: Boolean,
         required: true,
+    },
+    creator: {
+        type: linkedUserSchema,
+        required: true
     },
     medias: {
         type: [mediasSchema],

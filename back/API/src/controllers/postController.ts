@@ -4,10 +4,21 @@ dotenv.config();
 
 const createPost = async (req: any, res: any) => {
     try {
+        const resultUser = await axios.get(
+            `${process.env.LINK_USER_SERVICE}/user/getUserById`,
+            {
+                params: {
+                    id_authentication: req.decodeToken.id_authentication
+                }
+            }
+        );
+
         const bodyToSend: any = {
             ...req.body,
             decodeJWT: req.decodeToken,
+            creator: resultUser.data
         };
+
 
         const result = await axios.post(
             `${process.env.LINK_POST_SERVICE}/post/createPost`,
@@ -33,6 +44,22 @@ const createPost = async (req: any, res: any) => {
 const findAllPost = async(req: any, res: any) => {
     try{
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllPost`);
+        return res.status(200).json(result.data);
+    }
+    catch(err: any){
+        return res.status(500).json(err);
+    }
+};
+
+const findAllChildrenPost = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllChildrenPost`,
+            {
+                params: {
+                    id_parent: req.query.id_parent
+                }
+            }
+        );
         res.status(200).json(result.data);
     }
     catch(err: any){
@@ -58,6 +85,34 @@ const getPostByUserId = async(req: any, res: any) => {
     }
 };
 
+const searchUsers = async (req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_USER_SERVICE}/user/searchUsers`,{
+            params: {query : req.query.query}
+        });
+        res.status(response.status).json(response.data.result);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
+const findPostById = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`,
+            {
+                params: {
+                    _id: req.query._id
+                }
+            }
+        );
+        res.status(200).json(result.data[0]);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
+
 const searchTags = async(req: any, res: any) => {
     try{
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/searchTags`,
@@ -70,4 +125,4 @@ const searchTags = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, getPostByUserId, searchTags}
+export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById}

@@ -4,20 +4,22 @@ import { checkIfFirstLogin } from '../services/userService';
 
 export const useCheckIfFirstLogin = () => {
     const navigate = useNavigate();
-
     useEffect(() => {
         let isMounted = true;
         const checkLogin = async () => {
-            try {
-                const responseFirstLogin = await checkIfFirstLogin();
-                if (!isMounted) return; // Ignore if component is unmounted
-                const isFirstLogin = responseFirstLogin.data.isFirstLogin;
-                if (isFirstLogin) {
-                    navigate('/profil-register');
-                }
-            } catch (error) {
-                console.log('eror checkIfFirstLogin', error);
-            }
+        try {
+            const accessToken: string | null = localStorage.getItem('accessToken');
+            if(!accessToken) return;
+            const responseFirstLogin = await checkIfFirstLogin(accessToken);
+            if (!isMounted) return;
+            if(!responseFirstLogin) return;
+            const isFirstLogin = responseFirstLogin.data.isFirstLogin;
+            if (isFirstLogin) {
+                navigate('/profil-register');
+            } 
+        } catch (error) {
+            console.log("error checkIfFirstLogin", error);
+        }
         };
         checkLogin();
         return () => {
