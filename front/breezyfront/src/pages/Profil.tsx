@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { getProfilInfos } from '../services/profilService';
 import { getPostByUserId } from '../services/postService';
 import type { profilInfos } from '../types/ProfilType';
-import type { Post } from '../types/PostType';
+import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
 import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
@@ -17,7 +17,6 @@ import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/solid';
 import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent.tsx';
-import React from 'react';
 import { SearchBar } from '../components/searchBar.tsx';
 
 const Profil = () => {
@@ -25,7 +24,7 @@ const Profil = () => {
     useCheckIfFirstLogin();
 
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
+    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);

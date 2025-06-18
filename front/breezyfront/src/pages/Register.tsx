@@ -29,9 +29,8 @@ const Register = () => {
             if (responseRegister.status === 200) {
                 navigate('/login');
             }
-        } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            alert(error.response.data.error);
+        } catch (error) {
+            console.error("Erreur lors de l'enregistrement :", error);
         }
         setFormData({});
     };
