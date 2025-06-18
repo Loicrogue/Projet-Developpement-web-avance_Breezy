@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 import { checkIfFirstLogin } from '../services/userService';
 
 export const useCheckIfFirstLogin = () => {
-
     const navigate = useNavigate();
     useEffect(() => {
         let isMounted = true;
@@ -16,7 +15,7 @@ export const useCheckIfFirstLogin = () => {
             if(!responseFirstLogin) return;
             const isFirstLogin = responseFirstLogin.data.isFirstLogin;
             if (isFirstLogin) {
-                navigate('/userForm');
+                navigate('/profil-register');
             } 
         } catch (error) {
             console.log("error checkIfFirstLogin", error);

@@ -12,8 +12,7 @@ const createProfil = async(req: any, res: any) => {
             atPseudo: '',
             description: '',
             pathProfilePicture: '',
-            emplacement: '',
-            //birthday: null
+            // birthday et tout useless
         });
         await newTask.save();
         console.log("Profil created successfully");
@@ -32,8 +31,6 @@ const saveProfilInfos = async(req: any, res: any) => {
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
             description: req.body.bio,
-            emplacement: req.body.adress,
-            //birthday
         };
 
         const updatedProfil = await Profil.findOneAndUpdate(
@@ -76,4 +73,35 @@ const getProfilInfos = async(req: any, res: any) => {
     }
 }
 
-export default {createProfil, saveProfilInfos, getProfilInfos};
+const updateProfil = async(req: any, res: any) => {
+    try{
+        
+        const updateFields: any = {
+            pathProfilePicture: req.body.pp,
+            pseudo: req.body.pseudo,
+            atPseudo: req.body.at,
+            description: req.body.bio,
+        };
+
+        const profil : any = await Profil.findOneAndUpdate(
+            { id_user: req.body.id_authentication }, // condition de recherche
+            { $set: updateFields },                   // champs à modifier
+            { new: true } // retourne le document mis à jour);
+        );
+        if (!profil) {
+            return res.status(404).json("Profil not found");
+        }
+        
+        res.status(200).json({
+            pseudo: profil.pseudo,
+            at: profil.atPseudo,
+            bio: profil.description,
+            pp: profil.pathProfilePicture,
+        });
+    }catch(err: any){
+        console.error("Error in getProfilInfos:", err);
+        res.status(500).json(err);
+    }
+}
+
+export default {createProfil, saveProfilInfos, getProfilInfos, updateProfil};

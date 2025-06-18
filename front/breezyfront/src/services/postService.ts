@@ -1,4 +1,4 @@
-import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi } from "../api/postAPI";
+import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi } from "../api/postAPI";
 
 export async function findAllPost(accessToken: string) {
     const response = await findAllPostApi(accessToken);
@@ -17,5 +17,10 @@ export async function createPost(id_parent: string | null, content: string, acce
 
 export async function findPostById(accessToken: string, id_user: string) {
     const response = await findPostByIdApi(accessToken, id_user);
+    return response.data;
+}
+
+export async function getPostByUserId() {
+    const response = await getPostByUserIdApi();
     return response.data;
 }

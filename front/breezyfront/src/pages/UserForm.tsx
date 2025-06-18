@@ -1,22 +1,38 @@
-import React, { useState } from "react";
-import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
-import FormComponent from "../components/formComponent";
-import type { FieldProps } from "../types/FieldProps";
-import { saveUserInfos } from "../services/userService";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from 'react';
+import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
+import type { FieldProps } from '../types/FieldProps';
+import { saveUserInfos } from '../services/userService';
+import { useNavigate } from 'react-router-dom';
+import LogoComponent from '../components/logoComponent.tsx';
+import ParametersComponent from '../components/parametersComponent.tsx';
+import ModalComponent from '../components/ModalComponent.tsx';
+import TraductionComponent from '../components/traductionComponent.tsx';
+import ThemeComponent from '../components/themeComponent.tsx';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import ProfilePictureComponent from '../components/profilePictureComponent';
+import Field from '../components/fieldComponent';
+import FieldTextArea from '../components/textAreaComponent.tsx';
 
 const UserForm = () => {
-  const navigate = useNavigate();
-  //TODO : faire pp + tag qu'on veut
+    const navigate = useNavigate();
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const { t } = useTranslation();
 
-  useCheckValidateJWT()
-  
-  const [formData, setFormData] = useState<{ [key: string]: string }>({});
+    useCheckValidateJWT();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+    const [formData, setFormData] = useState<{ [key: string]: string }>({
+        profilePicture: '',
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handlePictureChange = (dataUrl: string) => {
+        setFormData((prev) => ({ ...prev, pp: dataUrl }));
+    };
 
   const handleSubmit = async(e: React.FormEvent) => {
     try{
@@ -36,20 +52,109 @@ const UserForm = () => {
     }
   };
 
-  const fields: FieldProps[] = [
-    { name: "pseudo", label: "Pseudo", type: "text", required: true, placeholder: "", value: "", onChange: handleChange },
-    { name: "at", label: "Identifiant", type: "text", required: true, placeholder: "@", value: "", onChange: handleChange },
-    { name: "bio", label: "Biographie", type: "textarea", required: false, placeholder: "I am ...", value: "", onChange: handleChange },
-    { name: "pp", label: "Photo de profil", type: "file", required: false, placeholder: "", value: "", onChange: handleChange },
-    { name: "adress", label: "Adresse", type: "text", required: false, placeholder: "I am ...", value: "", onChange: handleChange },
-    { name: "birthday", label: "Date de naissance", type: "date", required: true, placeholder: "I am ...", value: "", onChange: handleChange },
-  ];
+    const fields: FieldProps[] = [
+        {
+            name: 'pseudo',
+            label: t('pages.configProfil.nickname'),
+            type: 'text',
+            required: true,
+            placeholder: '',
+            value: formData['pseudo'] || '',
+            onChange: handleChange,
+        },
+        {
+            name: 'at',
+            label: t('pages.configProfil.arobase'),
+            type: 'text',
+            required: true,
+            placeholder: '@',
+            value: formData['at'] || '',
+            onChange: handleChange,
+        },
+        {
+            name: 'bio',
+            label: t('pages.configProfil.description'),
+            type: 'textarea',
+            required: false,
+            placeholder: 'I am ...',
+            value: formData['bio'] || '',
+            onChange: handleChange,
+        },
+        {
+            name: 'adress',
+            label: t('pages.configProfil.localization'),
+            type: 'text',
+            required: false,
+            placeholder: 'I am ...',
+            value: formData['adress'] || '',
+            onChange: handleChange,
+        },
+        {
+            name: 'birthday',
+            label: t('pages.configProfil.birthday'),
+            type: 'date',
+            required: true,
+            placeholder: '',
+            value: formData['birthday'] || '',
+            onChange: handleChange,
+        },
+    ];
 
-  return (
-    <>
-      <FormComponent title="Create your account" formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} showTitle={true} />
-    </>
-  );
+    return (
+        <div className="fixed inset-0 bg-background-breezy overflow-auto">
+            <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
+                <LogoComponent />
+                <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
+                </ModalComponent>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -30 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute top-1/2 left-1/2 w-1/2 h-3/4 -translate-x-1/2 -translate-y-1/2"
+                >
+                    <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
+                        <div className="w-full flex flex-col items-center justify-center p-8">
+                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.configProfil.title')}</span>
+                            <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
+                                <div className="grid grid-cols-2 gap-8">
+                                    <div className="flex justify-center items-center">
+                                        <ProfilePictureComponent value={formData.pp} onChange={handlePictureChange} />
+                                    </div>
+                                    <div>
+                                        <FieldTextArea {...fields.find((f) => f.name === 'bio')!} />
+                                    </div>
+                                    <div>
+                                        <Field {...fields.find((f) => f.name === 'pseudo')!} />
+                                    </div>
+                                    <div>
+                                        <Field {...fields.find((f) => f.name === 'adress')!} />
+                                    </div>
+                                    <div>
+                                        <Field {...fields.find((f) => f.name === 'at')!} />
+                                    </div>
+                                    <div>
+                                        <Field {...fields.find((f) => f.name === 'birthday')!} />
+                                    </div>
+                                </div>
+                                <div className="flex justify-center mt-6">
+                                    <button
+                                        type="submit"
+                                        className="border-2 text-white bg-green-breezy font-bold py-2 px-6 rounded-xl cursor-pointer hover:bg-white hover:text-green-breezy transition duration-300"
+                                    >
+                                        {t('pages.configProfil.saveConfigButton')}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
 };
 
 export default UserForm;

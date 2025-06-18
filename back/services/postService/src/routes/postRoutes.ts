@@ -8,5 +8,6 @@ router.post('/createPost', requiredFieldBody(["decodeJWT", "content"]), postCont
 router.get('/findAllPost', postController.findAllPost);
 router.get('/findAllChildrenPost', postController.findAllChildrenPost);
 router.get('/findPostById', postController.findPostById);
+router.get('/findPostByUserId', postController.findPostByUserId);
 
 export default router;

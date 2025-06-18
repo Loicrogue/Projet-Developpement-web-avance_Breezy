@@ -19,6 +19,7 @@ const createPost = async (req: any, res: any) => {
             creator: resultUser.data
         };
 
+
         const result = await axios.post(
             `${process.env.LINK_POST_SERVICE}/post/createPost`,
             bodyToSend,
@@ -66,6 +67,18 @@ const findAllChildrenPost = async(req: any, res: any) => {
     }
 };
 
+const findPostByUserId = async(req: any, res: any) => {
+    try{
+        const result = await axios.get(
+        `${process.env.LINK_POST_SERVICE}/post/findPostByUserId`,
+        { params : { id_user: req.decodeToken.id_authentication } },
+        );
+        return res.status(200).json(result.data);
+    }
+    catch(err: any){
+        res.status(500).json(err);
+    }
+};
 const findPostById = async(req: any, res: any) => {
     try{
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`,
@@ -84,4 +97,4 @@ const findPostById = async(req: any, res: any) => {
 
 
 
-export default {createPost, findAllPost, findAllChildrenPost, findPostById}
+export default {createPost, findAllPost, findPostByUserId, findAllChildrenPost, findPostById}

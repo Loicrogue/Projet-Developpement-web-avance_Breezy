@@ -5,6 +5,7 @@ import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
 import isCorrectTokenMiddleWare from "../middlewares/isCorrectTokenMiddleWare";
 const router = express.Router();
 
-router.get('/getProfilInfos', isCorrectTokenMiddleWare(), decodeTokenMiddleware(), profilController.getProfilInfos)
+router.get('/getProfilInfos', isCorrectTokenMiddleWare(), decodeTokenMiddleware(), profilController.getProfilInfos);
+router.put('/updateProfil', isCorrectTokenMiddleWare(), decodeTokenMiddleware() , profilController.updateProfil);
 
 export default router;

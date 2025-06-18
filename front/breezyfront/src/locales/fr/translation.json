@@ -1,30 +1,51 @@
 {
     "pages": {
-        "createAccount": {
+        "settings": {
+            "title": "Paramètres",
+            "language": "Langue :",
+            "languageOptions": {
+                "fr": "Français",
+                "en": "Anglais"
+            },
+            "theme": "Thème :",
+            "themeOptions": {
+                "light": "Clair",
+                "dark": "Sombre"
+            }
+        },
+        "notFound": {
+            "title": "Page introuvable",
+            "message": "La page que vous recherchez n'existe pas encore, mais ne vous inquiétez pas, vos ingénieurs préférés travaillent d'arrache-pied à sa mise en oeuvre ;)",
+            "backButton": "Retour à la page d'accueil"
+        },
+        "register": {
             "title": "Créer un compte",
-            "mailAddress": "Adresse email :",
-            "password": "Mot de passe :",
-            "createButton": "Créer le compte",
+            "mailAddress": "Adresse email",
+            "password": "Mot de passe",
+            "createButton": "Créer",
             "welcomeTitle": "Bienvenue",
+            "yesAccount": "Déjà un compte ?",
             "connectButton": "Se connecter"
         },
         "login": {
-            "welcomeTitle": "Bon retour",
-            "createAccountButton": "Créer un compte",
             "title": "Se connecter",
-            "mailAddress": "Adresse email :",
-            "password": "Mot de passe :",
-            "loginButton": "Se connecter"
+            "mailAddress": "Adresse email",
+            "password": "Mot de passe",
+            "loginButton": "Se connecter",
+            "welcomeTitle": "Bon retour",
+            "noAccount": "Pas encore de compte ?",
+            "createAccountButton": "Créer un compte"
         },
-        "configProfil": {
+        "profilRegister": {
             "title": "Configuration du profil",
             "picture": "Photo de profil",
             "addPicture": "Ajouter une photo",
             "nickname": "Pseudo :",
-            "arobase": "@arobase :",
+            "arobase": "@Arobase :",
             "required" : "(obligatoire)",
+            "placeholder": "Je suis ...",
             "description": "Description :",
-            "localization": "Emplacement :",
+            "location": "Adresse :",
             "birthday": "Anniversaire :",
             "saveConfigButton": "Sauvegarder la configuration"
         },
