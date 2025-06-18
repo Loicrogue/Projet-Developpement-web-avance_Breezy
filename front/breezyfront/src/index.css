@@ -31,16 +31,6 @@
     border: 5px solid #FBFAF2;
 }
 
-.card {
-    background-color: var(--color-container-breezy);
-    color: var(--color-breezy);
-    margin: 1vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0.5rem;
-}
-
 .containerDesc {
     max-height: 8vh;
     overflow-y: auto;
