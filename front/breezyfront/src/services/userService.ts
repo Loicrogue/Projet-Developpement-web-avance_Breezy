@@ -12,7 +12,7 @@ export async function checkIfFirstLogin(){
 }
 
 export async function searchUsers(query: string) {
-    const token = localStorage.getItem('accessToken');  // Récupère le token stocké après le login
+    const token = localStorage.getItem('accessToken');
     const response = await searchUsersApi(query, token);
     return response.data;
 }

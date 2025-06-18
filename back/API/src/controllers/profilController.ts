@@ -5,7 +5,6 @@ dotenv.config();
 const getProfilInfos = async (req: any, res: any) => {
     try{
         let id_user = req.query.id;
-        console.log("iduser", id_user, req.decodeToken.id_authentication);
         if (id_user == -1){
             id_user = req.decodeToken.id_authentication
         }

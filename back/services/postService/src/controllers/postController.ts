@@ -22,6 +22,28 @@ const createPost = async(req: any, res: any) => {
             reports: [],
         });
         await newPost.save();
+
+        const post1 = new Post({
+          id_user: 1,
+          id_parent: null,
+          content: "Bonjour à tous ! 👋",
+          tags: ["tags1", "tag2"],
+          mentions: [],
+          nbLike: 0,
+          datePost: Date.now(),
+          dateLastModif: null,
+          isPublished: true,
+          creator: {
+            id_user: 1,
+            at: "john_doe",
+            profilePicture: "https://cdn.example.com/images/john.jpg",
+            pseudo: "JohnDoe"
+          },
+          medias: [],
+          reports: [],
+        });
+        await post1.save();
+
         res.status(200).json("Post created");
     }
     catch(err: any){
@@ -56,8 +78,8 @@ const findAllChildrenPost = async(req: any, res: any) => {
 
 const getPostByUserId = async (req: any, res: any) => {
   try {
-    
-    res.status(200).json(await Post.find({ id_user: req.query.id_user }));
+    const users = await Post.find({ "creator.id_user": req.query.id_user });
+    res.status(200).json(users);
   } catch (err: any) {
     console.log(err);
     res.status(500).json(err);
@@ -75,7 +97,7 @@ const searchTags = async(req: any, res: any) => {
             $options: "i" // insensible à la casse
           }
         }
-      }).select("id_user tags")
+      }).select("creator.id_user tags")
         .limit(6);
 
       const tags = posts.flatMap(post =>

@@ -6,11 +6,9 @@ export const SearchBar : React.FC<SearchBarProps> = ({ onSelect, searchUsers=tru
   const [written, setWritten] = useState<string>("");
   const searchResults = useSearch(written, { users: searchUsers, tags: searchTags });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(searchResults);
     setWritten(e.target.value);
   };
   const handleClick = (id : number, type:string) => {
-    console.log("id", id, "type", type, "onselect", onSelect);
       onSelect(id, type);
   };
 

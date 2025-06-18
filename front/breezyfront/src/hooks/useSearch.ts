@@ -24,11 +24,12 @@ export function useSearch(written: string, target: Target) {
       if (target.tags) {
         resultsTags = await searchTags(written);
       }
-
-      setSearchResults([...resultsUsers, ...resultsTags].slice(0,6));
+      const merged = [...resultsUsers, ...resultsTags].slice(0,6);
+      setSearchResults(merged);
     };
     if (written.trim() === "") {
-      setSearchResults([]); // efface les résultats
+      setSearchResults([]);
+      return
     }
     getResults();
     

@@ -73,7 +73,6 @@ const getPostByUserId = async(req: any, res: any) => {
         if (id_user == -1){
             id_user = req.decodeToken.id_authentication
         }
-        console.log("hrreeeeee");
         const result = await axios.get(
         `${process.env.LINK_POST_SERVICE}/post/getPostByUserId`,
         { params : { id_user: id_user } },

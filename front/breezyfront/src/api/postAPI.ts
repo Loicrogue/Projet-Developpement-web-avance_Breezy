@@ -9,7 +9,7 @@ export const findAllPostApi = (accessToken: string) => client.get<PostType[]>('p
       }
     });
 
-export const getPostByUserIdApi = (id:number) => client.get<Post[]>('post/getPostByUserId', {
+export const getPostByUserIdApi = (id:number) => client.get<PostType[]>('post/getPostByUserId', {
       params: {id:id},
       headers: {
         Authorization: 'Bearer ' +localStorage.getItem("accessToken"),

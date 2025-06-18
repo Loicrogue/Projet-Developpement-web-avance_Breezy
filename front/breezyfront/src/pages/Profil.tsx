@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { getProfilInfos } from '../services/profilService';
 import { getPostByUserId } from '../services/postService';
 import type { profilInfos } from '../types/ProfilType';
-import type { Post } from '../types/PostType';
+import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
 import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
@@ -26,7 +26,7 @@ const Profil = () => {
     useCheckIfFirstLogin();
 
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
+    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -47,7 +47,6 @@ const Profil = () => {
             setresponseProfilInfosRegister(response);
 
             const responsePost = await getPostByUserId();
-            console.log('posts: ', responsePost);
             setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
@@ -62,7 +61,6 @@ const Profil = () => {
     };
 
     const handleSearchSelect = (id: number, type: string) => {
-    console.log("la il passe");
     if (type === 'user') {
         setselectedResultSearchBar(id);
         setIsModalOpen3(true);

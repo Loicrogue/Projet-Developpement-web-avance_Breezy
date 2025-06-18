@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { getProfilInfos } from '../../services/profilService';
 import { getPostByUserId } from '../../services/postService';
 import type { profilInfos } from '../../types/ProfilType';
-import type { Post } from '../../types/PostType';
+import type { PostType } from '../../types/PostType';
 import React from 'react';
 
 type CreatePostModalProps = {
@@ -16,7 +16,7 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
     useCheckIfFirstLogin();
 
     const [responseOtherProfilInfosRegister, setresponseOtherProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
+    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
 
     const fetchData = async () => {
             try {
@@ -24,7 +24,6 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
                 setresponseOtherProfilInfosRegister(response);
     
                 const responsePost = await getPostByUserId(idUser);
-                console.log("newpost", responsePost);
                 setResponsePostRegister(responsePost);
             } catch (error) {
                 console.error("Erreur lors de l'enregistrement :", error);
