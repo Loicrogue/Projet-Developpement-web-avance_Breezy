@@ -4,18 +4,21 @@ import { useState } from "react";
 
 export const SearchBar = () => {
   const [written, setWritten] = useState<string>("");
-  const searchResults = useSearch(written, { users: true, tags: false });
-  console.log("..", searchResults);
+  const searchResults = useSearch(written, { users: true, tags: true });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(searchResults);
     setWritten(e.target.value);
+  };
+  const handleClick = (postId : number) => {
+
   };
 
   return (
     <div>
       <input type="text" onChange={handleChange} placeholder="Rechercher..." />
       <ul>
-        {searchResults.map((result) => (
-          <li key={result.id}>{result.name}</li>
+        {searchResults.map((result, index) => (
+          <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id)}>{result.name}</li>
         ))}
       </ul>
     </div>

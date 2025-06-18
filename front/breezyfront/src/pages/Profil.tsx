@@ -17,6 +17,8 @@ import { ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import { EllipsisHorizontalIcon } from '@heroicons/react/24/solid';
 import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent.tsx';
+import React from 'react';
+import { SearchBar } from '../components/searchBar.tsx';
 
 const Profil = () => {
     useCheckValidateJWT();
@@ -86,6 +88,7 @@ const Profil = () => {
                             </div>
                         </div>
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
+                            <SearchBar></SearchBar>
                             <div className="flex gap-4 flex-1  max-h-[35%]">
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">
@@ -146,7 +149,7 @@ const Profil = () => {
                                                         <div className="flex items-center mt-1">
                                                             <span className="text-sm text-gray-500">@At</span>
                                                             <button className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300">
-                                                                S'abonner
+                                                                Sabonner
                                                             </button>
                                                         </div>
                                                         <span className="mt-2 text-base break-words whitespace-pre-wrap">{post.content}</span>

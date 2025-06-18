@@ -16,6 +16,7 @@ export async function getPostByUserId() {
 }
 
 export async function searchTags(query : string) {
+    console.log(".....");
     const response = await searchTagsApi(query);
-    return response.data.result;
+    return response.data;
 }

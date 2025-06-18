@@ -25,9 +25,13 @@ export function useSearch(written: string, target: Target) {
         resultsTags = await searchTags(written);
       }
 
-      setSearchResults([...resultsUsers]); //, ...resultsPosts
+      setSearchResults([...resultsUsers, ...resultsTags].slice(0,6));
     };
+    if (written.trim() === "") {
+      setSearchResults([]); // efface les résultats
+    }
     getResults();
+    
   }, [written]);
 
   return(searchResults);
