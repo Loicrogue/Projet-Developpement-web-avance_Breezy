@@ -4,9 +4,11 @@ import { findAllChildrenPost } from "../services/postService";
 
 export function useGetAllChildrenPost() {
   const [posts, setPosts] = useState<PostType[]>([]);
+  const accessToken: string | null = localStorage.getItem('accessToken');
 
   const fetchPosts = async (id_user: string) => {
-    const data = await findAllChildrenPost(id_user);
+    if(!accessToken) return;
+    const data = await findAllChildrenPost(accessToken, id_user);
     setPosts(data);
   };
 

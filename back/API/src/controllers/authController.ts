@@ -64,8 +64,8 @@ const isCorrectToken = async(req: any, res: any) => {
                 Authorization: req.headers.authorization,
                 'Content-Type': 'application/json'
             }
-        })
-        res.status(response.status).json(response.data);
+        });
+        return response.data.message;
     }
     catch(err: any){
         res.status(500).json(err.response.data);

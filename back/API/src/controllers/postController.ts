@@ -43,10 +43,10 @@ const createPost = async (req: any, res: any) => {
 const findAllPost = async(req: any, res: any) => {
     try{
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllPost`);
-        res.status(200).json(result.data);
+        return res.status(200).json(result.data);
     }
     catch(err: any){
-        res.status(500).json(err);
+        return res.status(500).json(err);
     }
 };
 

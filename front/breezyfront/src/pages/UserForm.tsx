@@ -1,19 +1,15 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 import FormComponent from "../components/formComponent";
 import type { FieldProps } from "../types/FieldProps";
 import { saveUserInfos } from "../services/userService";
 import { useNavigate } from "react-router-dom";
-import { TokenContext } from "../context/tokenContext";
 
 const UserForm = () => {
   const navigate = useNavigate();
   //TODO : faire pp + tag qu'on veut
 
   useCheckValidateJWT()
-
-  const tokenContext = useContext(TokenContext);
-  const token = tokenContext?.token;
   
   const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
@@ -24,13 +20,14 @@ const UserForm = () => {
 
   const handleSubmit = async(e: React.FormEvent) => {
     try{
-      if(token){
+        const accessToken: string | null = localStorage.getItem('accessToken');
+        if(!accessToken) return;
         e.preventDefault();
-          const responseRegister = await saveUserInfos(formData, token.accessToken);
-          if(responseRegister.status === 200){
-            navigate('/');
-          }
+        const responseRegister = await saveUserInfos(formData, accessToken);
+        if(responseRegister.status === 200){
+          navigate('/');
         }
+
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     catch(error: any){

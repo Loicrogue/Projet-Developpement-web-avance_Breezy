@@ -13,7 +13,7 @@ export interface getProfilInfosResponse {
 
 export const getProfilInfosApi = (token : string | null) =>  client.get<getProfilInfosResponse>('/profil/getProfilInfos',
    {
-        headers: {
-             Authorization: `Bearer ${token}`
-        }
+     headers: {
+          Authorization: `Bearer ${token}`
+     }
 });

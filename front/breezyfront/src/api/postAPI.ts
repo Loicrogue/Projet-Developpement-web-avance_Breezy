@@ -1,13 +1,21 @@
 import type { PostType } from "../types/PostType";
 import client from "../utils/client";
 
-export const findAllPostApi = () => client.get<PostType[]>('post/findAllPost', {
-});
+export const findAllPostApi = (accessToken: string) => client.get<PostType[]>('post/findAllPost', {
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      }
+    });
 
-export const findAllChildrenPostApi = (id_user: string) => {
+export const findAllChildrenPostApi = (accessToken: string, id_user: string) => {
   return client.get<PostType[]>(`post/findAllChildrenPost`, {
       params: {
           id_parent: id_user
+      },
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
       }
   });
 }
@@ -28,10 +36,14 @@ export const createPostApi = (id_parent: string | null, content: string, accessT
   );
 }
   
-export const findPostByIdApi = (id_user: string) => {
+export const findPostByIdApi = (accessToken:  string, id_user: string) => {
   return client.get<PostType>(`post/findPostById`, {
       params: {
           _id: id_user
+      },
+      headers: {
+        Authorization: 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
       }
   });
 }

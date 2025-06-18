@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useCheckValidateJWT } from "../hooks/useCheckValidateJWT";
 import { useGetAllPost } from "../hooks/useGetAllPost";
 import type { FieldProps } from "../types/FieldProps";
@@ -8,16 +8,12 @@ import { useCheckIfFirstLogin } from "../hooks/useCheckIfFirstLogin";
 import Post from "../components/postComponent";
 import type { PostType } from "../types/PostType";
 import DetailsPostModal from "../components/modals/detailsPostModal"
-import { TokenContext } from "../context/tokenContext";
 import ResponsePostModal from "../components/modals/responsePostModal";
 
 const Posts = () => {
     useCheckValidateJWT()
     useCheckIfFirstLogin();
-
-    const tokenContext = useContext(TokenContext);
-    const token = tokenContext?.token;
-
+    const accessToken: string | null = localStorage.getItem('accessToken');
     const { posts, refetch } = useGetAllPost();
 
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
@@ -28,7 +24,8 @@ const Posts = () => {
     
     const backChange = async() => {
         if(selectedPost){
-            setSelectedPost(await findPostById(selectedPost?.id_parent))
+            if(!accessToken) return;
+            setSelectedPost(await findPostById(accessToken, selectedPost?.id_parent))
         }else{
             setIsDetailsModalOpen(false);
         }
@@ -53,10 +50,10 @@ const Posts = () => {
     const handleSubmit = async(e: React.FormEvent) => {
         try{
             e.preventDefault();
-            if(token){
-                await createPost(null, formData.content, token.accessToken);
-                await refetch();
-            }
+            if(!accessToken) return;
+            await createPost(null, formData.content, accessToken);
+            await refetch();
+            
            
         }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -75,15 +72,14 @@ const Posts = () => {
     const handleSubmitResponsePost = async(e: React.FormEvent) => {
         try{
             e.preventDefault();
-            if(token){
-                if(selectedPost){
-                    await createPost(selectedPost._id, formDataResponse.content, token.accessToken);
-                    await refetch();
-                    setIsResponseModalOpen(false); 
-                    setIsDetailsModalOpen(true); 
-                }
+            const accessToken: string | null = localStorage.getItem('accessToken');
+            if(!accessToken) return;
+            if(selectedPost){
+                await createPost(selectedPost._id, formDataResponse.content, accessToken);
+                await refetch();
+                setIsResponseModalOpen(false); 
+                setIsDetailsModalOpen(true); 
             }
-           
         }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         catch(error: any){

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { login } from '../services/authService';
@@ -6,14 +6,10 @@ import { useNavigate } from 'react-router-dom';
 import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
 import { motion } from 'framer-motion';
-import { TokenContext } from '../context/tokenContext.tsx';
 
 const Login = () => {
     const navigate = useNavigate();
 
-    const context = useContext(TokenContext);
-    if (!context) throw new Error('TokenContext is undefined');
-    const { setToken } = context;
     
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
 
@@ -27,10 +23,9 @@ const Login = () => {
             e.preventDefault();
             const responseRegister = await login(formData.mail, formData.password);
             if (responseRegister.status === 200) {
-                setToken({
-                    accessToken: responseRegister.data.accessToken,
-                    refreshToken: responseRegister.data.refreshToken
-                });
+
+                localStorage.setItem('accessToken', responseRegister.data.accessToken)
+                localStorage.setItem('refreshToken', responseRegister.data.refreshToken)
 
                 navigate('/');
             }
