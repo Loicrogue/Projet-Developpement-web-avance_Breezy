@@ -21,7 +21,7 @@ const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = 
       onClick={() => navigate(0)}
     >
       <div
-        className="bg-container-breezy rounded-lg shadow-lg relative flex flex-col"
+        className="bg-child-container-breezy rounded-lg shadow-lg relative flex flex-col"
         style={{ width, height }}
         onClick={e => e.stopPropagation()}
       >
