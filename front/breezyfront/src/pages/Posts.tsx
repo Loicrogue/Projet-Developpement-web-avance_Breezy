@@ -8,6 +8,7 @@ import ParametersComponent from '../components/parametersComponent.tsx';
 import ModalComponent from '../components/ModalComponent.tsx';
 import TraductionComponent from '../components/traductionComponent.tsx';
 import ThemeComponent from '../components/themeComponent.tsx';
+import SignOutComponent from '../components/signOutComponent.tsx';
 import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent.tsx';
 import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
@@ -219,9 +220,10 @@ const Posts = () => {
                         </div>
                     </div>
 
-                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="70%" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
+                        <SignOutComponent />
                     </ModalComponent>
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="70%" width="50%" onClose={() => setIsModalOpen2(false)}>
