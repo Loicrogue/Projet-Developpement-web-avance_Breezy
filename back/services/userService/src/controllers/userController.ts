@@ -82,7 +82,8 @@ const searchUsers = async(req: any, res: any) => {
         const users = await userDB.findAll({
             attributes: [
                 ['id_user', 'id'],
-                [literal(`'@' + pseudo`), 'name'] 
+                [literal(`'@' + pseudo`), 'name'] ,
+                [literal(`'user'`), 'type']
             ],
             where: {
                 [Op.or]: [

@@ -103,8 +103,9 @@ const findAllPost = async (req: any, res: any) => {
   }
 };
 
-const findPostByUserId = async (req: any, res: any) => {
+const getPostByUserId = async (req: any, res: any) => {
   try {
+    
     res.status(200).json(await Post.find({ id_user: req.query.id_user }));
   } catch (err: any) {
     console.log(err);
@@ -129,7 +130,8 @@ const searchTags = async(req: any, res: any) => {
       const tags = posts.flatMap(post =>
         post.tags.map((tag: string) => ({
           id: post.id_user,
-          name: '#' + tag
+          name: '#' + tag,
+          type: 'tag'
         }))
       );
 
@@ -153,4 +155,4 @@ const searchTags = async(req: any, res: any) => {
     }
 }
 
-export default { createPost, findAllPost, findPostByUserId, searchTags };
+export default { createPost, findAllPost, getPostByUserId, searchTags };

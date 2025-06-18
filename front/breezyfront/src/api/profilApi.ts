@@ -1,8 +1,9 @@
 import client from '../utils/client';
 import type { profilInfos } from '../types/ProfilType';
 
-export const getProfilInfosApi = (token : string | null) =>  client.get<profilInfos>('/profil/getProfilInfos',
+export const getProfilInfosApi = (token : string | null, id: number) =>  client.get<profilInfos>('/profil/getProfilInfos',
    {
+     params: {id: id}, 
         headers: {
              Authorization: `Bearer ${token}`
         }

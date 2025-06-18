@@ -40,11 +40,16 @@ const findAllPost = async(req: any, res: any) => {
     }
 };
 
-const findPostByUserId = async(req: any, res: any) => {
+const getPostByUserId = async(req: any, res: any) => {
     try{
+        let id_user = req.query.id;
+        if (id_user == -1){
+            id_user = req.decodeToken.id_authentication
+        }
+        console.log("hrreeeeee");
         const result = await axios.get(
-        `${process.env.LINK_POST_SERVICE}/post/findPostByUserId`,
-        { params : { id_user: req.decodeToken.id_authentication } },
+        `${process.env.LINK_POST_SERVICE}/post/getPostByUserId`,
+        { params : { id_user: id_user } },
         );
         return res.status(200).json(result.data);
     }
@@ -65,4 +70,4 @@ const searchTags = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findPostByUserId, searchTags}
+export default {createPost, findAllPost, getPostByUserId, searchTags}

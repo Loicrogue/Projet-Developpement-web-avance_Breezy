@@ -5,7 +5,8 @@ import client from "../utils/client";
 export const findAllPostApi = () => client.get<Post[]>('post/findAllPost', {
 });
 
-export const getPostByUserIdApi = () => client.get<Post[]>('post/findPostByUserId', {
+export const getPostByUserIdApi = (id:number) => client.get<Post[]>('post/getPostByUserId', {
+      params: {id:id},
       headers: {
         Authorization: 'Bearer ' +localStorage.getItem("accessToken"),
         'Content-Type': 'application/json'

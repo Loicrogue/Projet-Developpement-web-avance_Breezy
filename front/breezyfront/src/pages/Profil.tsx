@@ -19,6 +19,7 @@ import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent.tsx';
 import React from 'react';
 import { SearchBar } from '../components/searchBar.tsx';
+import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 
 const Profil = () => {
     useCheckValidateJWT();
@@ -29,7 +30,9 @@ const Profil = () => {
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
+    const [isModalOpen3, setIsModalOpen3] = useState(false);
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
+    const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
@@ -44,6 +47,7 @@ const Profil = () => {
             setresponseProfilInfosRegister(response);
 
             const responsePost = await getPostByUserId();
+            console.log('posts: ', responsePost);
             setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
@@ -56,6 +60,14 @@ const Profil = () => {
             console.error(error);
         });
     };
+
+    const handleSearchSelect = (id: number, type: string) => {
+    console.log("la il passe");
+    if (type === 'user') {
+        setselectedResultSearchBar(id);
+        setIsModalOpen3(true);
+    }
+};
 
     useEffect(() => {
         fetchData().catch((error) => {
@@ -88,7 +100,15 @@ const Profil = () => {
                             </div>
                         </div>
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
-                            <SearchBar></SearchBar>
+                           <SearchBar searchUsers={true} searchTags={true} onSelect={handleSearchSelect}/>
+                            {isModalOpen3 && selectedResultSearchBar && (
+                                <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                                    <div className="flex justify-center">
+                                        <span className="text-2xl font-bold"></span>
+                                    </div>
+                                    <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
+                                </ModalComponent>
+                            )}
                             <div className="flex gap-4 flex-1  max-h-[35%]">
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">

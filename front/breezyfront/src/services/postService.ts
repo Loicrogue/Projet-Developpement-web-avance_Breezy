@@ -10,13 +10,13 @@ export async function createPost(content: string) {
     return response;
 }
 
-export async function getPostByUserId() {
-    const response = await getPostByUserIdApi();
+export async function getPostByUserId(id=-1) {
+    console.log(".....");
+    const response = await getPostByUserIdApi(id);
     return response.data;
 }
 
 export async function searchTags(query : string) {
-    console.log(".....");
     const response = await searchTagsApi(query);
     return response.data;
 }
