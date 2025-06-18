@@ -53,7 +53,7 @@ const UserForm = () => {
     const fields: FieldProps[] = [
         {
             name: 'pseudo',
-            label: t('pages.configProfil.nickname'),
+            label: t('pages.profilRegister.nickname'),
             type: 'text',
             required: true,
             placeholder: '',
@@ -62,7 +62,7 @@ const UserForm = () => {
         },
         {
             name: 'at',
-            label: t('pages.configProfil.arobase'),
+            label: t('pages.profilRegister.arobase'),
             type: 'text',
             required: true,
             placeholder: '@',
@@ -71,25 +71,25 @@ const UserForm = () => {
         },
         {
             name: 'bio',
-            label: t('pages.configProfil.description'),
+            label: t('pages.profilRegister.description'),
             type: 'textarea',
             required: false,
-            placeholder: 'I am ...',
+            placeholder: t('pages.profilRegister.placeholderDescription'),
             value: formData['bio'] || '',
             onChange: handleChange,
         },
         {
             name: 'adress',
-            label: t('pages.configProfil.localization'),
+            label: t('pages.profilRegister.location'),
             type: 'text',
             required: false,
-            placeholder: 'I am ...',
+            placeholder: t('pages.profilRegister.placeholderLocation'),
             value: formData['adress'] || '',
             onChange: handleChange,
         },
         {
             name: 'birthday',
-            label: t('pages.configProfil.birthday'),
+            label: t('pages.profilRegister.birthday'),
             type: 'date',
             required: true,
             placeholder: '',

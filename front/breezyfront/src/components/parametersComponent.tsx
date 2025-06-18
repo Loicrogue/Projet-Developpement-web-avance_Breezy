@@ -8,7 +8,7 @@ interface ParametersComponentProps {
 const ParametersComponent: React.FC<ParametersComponentProps> = ({ onClick }) => (
     <button onClick={onClick}>
         <span>
-            <Cog8ToothIcon className="rounded-full m-1 size-10 cursor-pointer text-green-breezy hover:text-white hover:bg-green-breezy transition duration-300" />
+            <Cog8ToothIcon className="rounded-full m-1 size-10 cursor-pointer text-green-breezy hover:text-white hover:bg-green-breezy transition duration-300 hover:animate-spin" />
         </span>
     </button>
 );

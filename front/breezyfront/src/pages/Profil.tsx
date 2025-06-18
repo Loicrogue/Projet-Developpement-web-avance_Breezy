@@ -10,6 +10,7 @@ import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
 import ModalComponent from '../components/ModalComponent.tsx';
 import TraductionComponent from '../components/traductionComponent.tsx';
+import { useTranslation } from 'react-i18next';
 import ThemeComponent from '../components/themeComponent.tsx';
 import { HeartIcon } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
@@ -23,6 +24,7 @@ const Profil = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
 
+    const { t } = useTranslation();
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
     const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
@@ -80,7 +82,7 @@ const Profil = () => {
                 )}
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }} className="absolute inset-0 p-5">
                     <div className="flex h-full">
-                        <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden relative">
+                        <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl text-breezy bg-child-container-breezy overflow-hidden relative">
                             <MenuComponent />
                             <div className="absolute bottom-0 left-0">
                                 <ParametersComponent onClick={() => setIsModalOpen(true)} />
@@ -94,7 +96,7 @@ const Profil = () => {
                                         <div className="flex">
                                             <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
                                             <div className="flex flex-col ms-5 mt-5">
-                                                <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
+                                                <span className="text-3xl ">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>
                                             </div>
                                         </div>
@@ -102,15 +104,15 @@ const Profil = () => {
                                             className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-start text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300"
                                             onClick={() => setIsModalOpen2(true)}
                                         >
-                                            Modifier le profil
+                                            {t('pages.profil.middleBar.firstTopBox.modifyProfil')}
                                         </button>
                                     </div>
-                                    <div className="flex justify-start space-x-10 text-md px-3">
+                                    <div className="flex justify-start text-breezy space-x-10 text-md px-3">
                                         <div>
-                                            Followers : <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                            {t('pages.profil.middleBar.firstTopBox.following')}<span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                            Subscribers : <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.profil.middleBar.firstTopBox.followers')}<span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full min-w-0">{responseProfilInfosRegister?.bio}</div>
@@ -118,17 +120,17 @@ const Profil = () => {
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between overflow-hidden">
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(false)}
                                     >
-                                        Posté
+                                        {t('pages.profil.middleBar.secondTopBox.postedStateButton')}
                                     </button>
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(true)}
                                     >
-                                        Brouillon
+                                        {t('pages.profil.middleBar.secondTopBox.draftStateButton')}
                                     </button>
                                 </div>
                             </div>
@@ -148,7 +150,7 @@ const Profil = () => {
                                                         <div className="flex items-center mt-1">
                                                             <span className="text-sm text-gray-500">@At</span>
                                                             <button className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300">
-                                                                Sabonner
+                                                                {t('pages.profil.middleBar.flowOfPosts.post.subscribeButton')}
                                                             </button>
                                                         </div>
                                                         <span className="mt-2 text-base break-words whitespace-pre-wrap">{post.content}</span>

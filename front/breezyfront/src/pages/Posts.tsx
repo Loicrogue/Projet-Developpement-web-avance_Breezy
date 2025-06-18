@@ -7,6 +7,7 @@ import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
 import ModalComponent from '../components/ModalComponent.tsx';
 import TraductionComponent from '../components/traductionComponent.tsx';
+import { useTranslation } from 'react-i18next';
 import ThemeComponent from '../components/themeComponent.tsx';
 import SignOutComponent from '../components/signOutComponent.tsx';
 import { motion } from 'framer-motion';
@@ -23,6 +24,8 @@ import { createPost, findPostById } from '../services/postService.ts';
 const Posts = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+
+    const { t } = useTranslation();
 
     useEffect(() => {
         fetchData().catch((error) => {
@@ -50,6 +53,9 @@ const Posts = () => {
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [formDataResponse, setFormDataResponse] = useState<{ [key: string]: string }>({});
+
+    // Ajoute ce useState pour l'animation
+    const [isIconGrowing, setIsIconGrowing] = useState(false);
 
     const backChange = async () => {
         if (selectedPost) {
@@ -123,7 +129,7 @@ const Posts = () => {
                 <LogoComponent />
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }} className="absolute inset-0 p-5">
                     <div className="flex h-full">
-                        <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden relative">
+                        <div className="w-[12%] h-[88%] self-end rounded-xl shadow-xl text-breezy bg-child-container-breezy overflow-hidden relative">
                             <MenuComponent />
                             <div className="absolute bottom-0 left-0">
                                 <ParametersComponent onClick={() => setIsModalOpen(true)} />
@@ -134,23 +140,47 @@ const Posts = () => {
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between">
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(false)}
                                     >
-                                        Flux
+                                        {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(true)}
                                     >
-                                        Abonnés
+                                        {t('pages.home.middleBar.firstTopBox.followers')}
                                     </button>
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
-                                    <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
-                                    <input type="text" placeholder="Rechercher..." className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded" />
-                                    <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
+                                    <MagnifyingGlassIcon
+                                        className={`w-5 h-5 text-green-breezy m-3 cursor-pointer transition-all duration-300 ${isIconGrowing ? 'scale-150' : ''}`}
+                                        onClick={() => {
+                                            setIsIconGrowing(true);
+                                            setTimeout(() => setIsIconGrowing(false), 300);
+                                        }}
+                                    />
+                                    <input type="text" placeholder={t('pages.home.middleBar.secondTopBox.searchBarPlaceholder')} className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded" />
+                                    <button
+                                        type="button"
+                                        className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300"
+                                        onClick={e => {
+                                            const icon = (e.currentTarget.querySelector('svg') as HTMLElement);
+                                            if (icon) {
+                                                icon.animate(
+                                                    [
+                                                        { transform: 'rotate(0deg)' },
+                                                        { transform: 'rotate(360deg)' }
+                                                    ],
+                                                    {
+                                                        duration: 1000,
+                                                        easing: 'ease-in-out'
+                                                    }
+                                                );
+                                            }
+                                        }}
+                                    >
                                         <ArrowPathIcon className="size-6 text-green-breezy" />
                                     </button>
                                 </div>
@@ -195,12 +225,12 @@ const Posts = () => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="flex justify-start space-x-10 text-md px-3">
+                                    <div className="flex justify-start text-breezy space-x-10 text-md px-3">
                                         <div>
-                                            Followers : <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                            {t('pages.home.rightSideBar.profilBox.following')}<span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                            Subscribers : <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
@@ -213,14 +243,16 @@ const Posts = () => {
                                     className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
                                     onClick={() => setIsModalOpen2(true)}
                                 >
-                                    Ajouter un post
+                                    {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
-                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
+                            <div className="flex-1 rounded-xl p-4  shadow-xl bg-child-container-breezy overflow-hidden">
+                                <span className='text-breezy'>{t('pages.home.rightSideBar.profilesFollowedBox.title')}</span>
+                            </div>
                         </div>
                     </div>
 
-                    <ModalComponent isOpen={isModalOpen} height="70%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="45%" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
                         <SignOutComponent />
