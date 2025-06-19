@@ -10,8 +10,8 @@ export async function findAllChildrenPost(accessToken: string, id_user: string) 
     return response.data;
 }
 
-export async function createPost(id_parent: string | null, content: string, accessToken: string) {
-    const response = await createPostApi(id_parent, content, accessToken);
+export async function createPost(id_parent: string | null, content: string, image: File | null, accessToken: string) {
+    const response = await createPostApi(id_parent, content, image, accessToken);
     return response;
 }
 
@@ -26,7 +26,6 @@ export async function getPostByUserId() {
 }
 
 export async function searchTags(query : string) {
-    console.log(".....");
     const response = await searchTagsApi(query);
     return response.data;
 }

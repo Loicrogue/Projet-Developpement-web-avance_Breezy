@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { getProfilInfos } from '../services/profilService';
 import { getPostByUserId } from '../services/postService';
 import type { profilInfos } from '../types/ProfilType';
-import type { Post } from '../types/PostType';
+import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
 import LogoComponent from '../components/logoComponent.tsx';
 import ParametersComponent from '../components/parametersComponent.tsx';
@@ -25,7 +25,7 @@ const Profil = () => {
     useCheckIfFirstLogin();
 
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<Post[]>([]);
+    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -93,7 +93,7 @@ const Profil = () => {
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
-                                            <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
+                                            <img src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
                                             <div className="flex flex-col ms-5 mt-5">
                                                 <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>

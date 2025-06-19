@@ -5,7 +5,7 @@ import profilController from '../controllers/profilController';
 import { requiredFieldBody } from '../middlewares/requiredFields.middleware';
 
 router.post('/createProfil', requiredFieldBody(["id_authentication"]), profilController.createProfil);
-router.put('/saveProfilInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "pp", "adress", "birthday"]), profilController.saveProfilInfos);
+router.put('/saveProfilInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "adress", "birthday"]), profilController.saveProfilInfos);
 router.get('/getProfilInfos', profilController.getProfilInfos);
 router.put('/updateProfil', profilController.updateProfil);
 

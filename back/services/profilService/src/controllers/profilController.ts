@@ -11,11 +11,10 @@ const createProfil = async(req: any, res: any) => {
             pseudo: '',
             atPseudo: '',
             description: '',
-            pathProfilePicture: '',
+            pathProfilPicture: '',
             // birthday et tout useless
         });
         await newTask.save();
-        console.log("Profil created successfully");
         res.status(201).send("Profil created");
     }
     catch(err: any){
@@ -27,7 +26,7 @@ const createProfil = async(req: any, res: any) => {
 const saveProfilInfos = async(req: any, res: any) => {
     try{
         const updateFields: any = {
-            pathProfilePicture: req.body.pp,
+            pathProfilPicture: req.body.fileName,
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
             description: req.body.bio,
@@ -42,7 +41,6 @@ const saveProfilInfos = async(req: any, res: any) => {
         if (!updatedProfil) {
             return res.status(404).json("Profil not found");
         }
-        console.log("Profil updated successfully");
         res.status(200).json("ok");
     }
     catch(err: any){
@@ -61,7 +59,7 @@ const getProfilInfos = async(req: any, res: any) => {
             pseudo: profil.pseudo,
             at: profil.atPseudo,
             bio: profil.description,
-            pp: profil.pathProfilePicture,
+            pp: profil.pathProfilPicture,
             nbSubcriber: profil.nbSubcriber,
             nbFollower: profil.nbFollower,
             followers: profil.followers,
@@ -77,7 +75,7 @@ const updateProfil = async(req: any, res: any) => {
     try{
         
         const updateFields: any = {
-            pathProfilePicture: req.body.pp,
+            pathProfilPicture: req.body.pp,
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
             description: req.body.bio,
@@ -96,7 +94,7 @@ const updateProfil = async(req: any, res: any) => {
             pseudo: profil.pseudo,
             at: profil.atPseudo,
             bio: profil.description,
-            pp: profil.pathProfilePicture,
+            pp: profil.pathProfilPicture,
         });
     }catch(err: any){
         console.error("Error in getProfilInfos:", err);

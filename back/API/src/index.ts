@@ -9,8 +9,11 @@ import userRoutes from "./routes/userRoutes"
 import postRoutes from "./routes/postRoutes"
 import profilRoutes from "./routes/profilRoutes"
 import morgan from "morgan"
+import path from "path";
 
 const app = express();
+
+app.use('/static', express.static(path.join(__dirname, '..', 'public')));
 
 app.use(cors({
     credentials: true

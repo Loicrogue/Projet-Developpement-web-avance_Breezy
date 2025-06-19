@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import axios from "axios"
-dotenv.config();
+dotenv.config(); 
 
 const createPost = async (req: any, res: any) => {
     try {
@@ -16,9 +16,9 @@ const createPost = async (req: any, res: any) => {
         const bodyToSend: any = {
             ...req.body,
             decodeJWT: req.decodeToken,
-            creator: resultUser.data
+            creator: resultUser.data,
+            fileName: req.savedFilename
         };
-
 
         const result = await axios.post(
             `${process.env.LINK_POST_SERVICE}/post/createPost`,

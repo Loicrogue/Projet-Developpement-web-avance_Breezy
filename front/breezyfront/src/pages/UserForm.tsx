@@ -10,9 +10,8 @@ import TraductionComponent from '../components/traductionComponent.tsx';
 import ThemeComponent from '../components/themeComponent.tsx';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import ProfilePictureComponent from '../components/profilePictureComponent';
-import Field from '../components/fieldComponent';
-import FieldTextArea from '../components/textAreaComponent.tsx';
+import type { FormDataInfoUserPost } from '../types/FormDataPost.ts';
+import FormComponent from '../components/formComponent.tsx';
 
 const UserForm = () => {
     const navigate = useNavigate();
@@ -21,8 +20,13 @@ const UserForm = () => {
 
     useCheckValidateJWT();
 
-    const [formData, setFormData] = useState<{ [key: string]: string }>({
-        profilePicture: '',
+    const [formData, setFormData] = useState<FormDataInfoUserPost>({
+        pseudo: '',
+        at: '',
+        bio: '',
+        adress: '',
+        birthday: null,
+        image: null
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -30,9 +34,17 @@ const UserForm = () => {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handlePictureChange = (dataUrl: string) => {
-        setFormData((prev) => ({ ...prev, pp: dataUrl }));
-    };
+    const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const { name } = e.target;
+    
+                setFormData(prev => ({
+                    ...prev,
+                    [name]: file,
+                }));
+            }
+        };
 
   const handleSubmit = async(e: React.FormEvent) => {
     try{
@@ -59,7 +71,7 @@ const UserForm = () => {
             type: 'text',
             required: true,
             placeholder: '',
-            value: formData['pseudo'] || '',
+            value: '',
             onChange: handleChange,
         },
         {
@@ -68,7 +80,7 @@ const UserForm = () => {
             type: 'text',
             required: true,
             placeholder: '@',
-            value: formData['at'] || '',
+            value: '',
             onChange: handleChange,
         },
         {
@@ -77,7 +89,7 @@ const UserForm = () => {
             type: 'textarea',
             required: false,
             placeholder: 'I am ...',
-            value: formData['bio'] || '',
+            value: '',
             onChange: handleChange,
         },
         {
@@ -86,7 +98,7 @@ const UserForm = () => {
             type: 'text',
             required: false,
             placeholder: 'I am ...',
-            value: formData['adress'] || '',
+            value: '',
             onChange: handleChange,
         },
         {
@@ -95,9 +107,18 @@ const UserForm = () => {
             type: 'date',
             required: true,
             placeholder: '',
-            value: formData['birthday'] || '',
+            value: '',
             onChange: handleChange,
         },
+        {
+            name: 'image',
+            label: 'image',
+            type: 'file',
+            required: false,
+            placeholder: 'image',
+            value: '',
+            onChange: handleChangeImg,
+        }
     ];
 
     return (
@@ -119,36 +140,9 @@ const UserForm = () => {
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
                             <span className="font-bold text-3xl mb-10 select-none">{t('pages.configProfil.title')}</span>
-                            <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
-                                <div className="grid grid-cols-2 gap-8">
-                                    <div className="flex justify-center items-center">
-                                        <ProfilePictureComponent value={formData.pp} onChange={handlePictureChange} />
-                                    </div>
-                                    <div>
-                                        <FieldTextArea {...fields.find((f) => f.name === 'bio')!} />
-                                    </div>
-                                    <div>
-                                        <Field {...fields.find((f) => f.name === 'pseudo')!} />
-                                    </div>
-                                    <div>
-                                        <Field {...fields.find((f) => f.name === 'adress')!} />
-                                    </div>
-                                    <div>
-                                        <Field {...fields.find((f) => f.name === 'at')!} />
-                                    </div>
-                                    <div>
-                                        <Field {...fields.find((f) => f.name === 'birthday')!} />
-                                    </div>
-                                </div>
-                                <div className="flex justify-center mt-6">
-                                    <button
-                                        type="submit"
-                                        className="border-2 text-white bg-green-breezy font-bold py-2 px-6 rounded-xl cursor-pointer hover:bg-white hover:text-green-breezy transition duration-300"
-                                    >
-                                        {t('pages.configProfil.saveConfigButton')}
-                                    </button>
-                                </div>
-                            </form>
+                            <div className="grid grid-cols-2 gap-8">
+                                <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
+                            </div>
                         </div>
                     </div>
                 </motion.div>

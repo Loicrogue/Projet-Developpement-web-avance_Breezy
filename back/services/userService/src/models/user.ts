@@ -2,7 +2,7 @@ import { DataTypes, Model, Sequelize } from 'sequelize';
 
 class T_user extends Model {
   public id_user!: number;
-  public pathProfilePicture?: string;
+  public pathProfilPicture?: string;
   public pseudo!: string;
   public atPseudo!: string;
   public description!: string;
@@ -19,7 +19,7 @@ class T_user extends Model {
           primaryKey: true,
           allowNull: false,
         },
-        pathProfilePicture: {
+        pathProfilPicture: {
           type: DataTypes.STRING(320),
           allowNull: true,
         },

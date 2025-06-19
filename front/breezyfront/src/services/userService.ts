@@ -1,7 +1,8 @@
 import {saveUserInfosApi, checkIfFirstLoginApi, searchUsersApi} from "../api/userAPI";
+import type { FormDataInfoUserPost } from "../types/FormDataPost";
 
-export async function saveUserInfos(formData : {[key: string]: string }, accessToken: string){
-    const response = await saveUserInfosApi(formData, accessToken);
+export async function saveUserInfos(formDataPost : FormDataInfoUserPost, accessToken: string){
+    const response = await saveUserInfosApi(formDataPost, accessToken);
     return response;
 }
 

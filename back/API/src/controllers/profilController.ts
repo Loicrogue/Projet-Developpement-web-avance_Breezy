@@ -19,7 +19,6 @@ const updateProfil = async (req: any, res: any) => {
         const response = await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/updateProfil`,
            {...req.body, id_authentication: req.decodeToken.id_authentication}
         );
-        console.log("...................profilsapicontorleler.......................");
         res.status(response.status).json(response.data);
     }
     catch(err: any){

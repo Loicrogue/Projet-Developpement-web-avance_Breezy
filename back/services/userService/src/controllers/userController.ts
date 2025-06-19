@@ -5,7 +5,7 @@ const createUser = async(req: any, res: any) => {
     try{
         await userDB.create({
             id_user: req.body.id_authentication,
-            pathProfilePicture: null,
+            pathProfilPicture: null,
             pseudo: null,
             atPseudo: null,
             description: null,
@@ -23,9 +23,8 @@ const createUser = async(req: any, res: any) => {
 
     const saveUserInfos = async(req: any, res: any) => {
         try{
-
             await userDB.update(
-                {   pathProfilePicture: req.body.pp,
+                {   pathProfilPicture: req.body.fileName,
                     pseudo: req.body.pseudo,
                     atPseudo: req.body.at,
                     description: req.body.bio,
@@ -54,7 +53,7 @@ const checkIfFirstLogin = async(req: any, res: any) => {
         }
 
         const fieldsToCheck = [
-            user.pathProfilePicture,
+            user.pathProfilPicture,
             user.pseudo,
             user.atPseudo,
             user.description,
@@ -86,7 +85,7 @@ const getUserById = async(req: any, res: any) => {
         res.status(200).json({
             pseudo: profil.pseudo,
             at: profil.atPseudo,
-            pp: profil.pathProfilePicture
+            pp: profil.pathProfilPicture
         });
     }catch(err: any){
         console.error("Error in getUserById:", err);

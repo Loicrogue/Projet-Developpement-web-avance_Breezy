@@ -6,7 +6,6 @@ export const SearchBar = () => {
   const [written, setWritten] = useState<string>("");
   const searchResults = useSearch(written, { users: true, tags: true });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(searchResults);
     setWritten(e.target.value);
   };
   const handleClick = (postId : number) => {
