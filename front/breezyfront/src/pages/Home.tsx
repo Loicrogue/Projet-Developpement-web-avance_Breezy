@@ -17,6 +17,7 @@ import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
 import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import { createPost, findPostById } from '../services/postService.ts';
+import { SearchBar } from '../components/searchBar';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -142,7 +143,7 @@ const Home = () => {
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
                                     <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
-                                    <input type="text" placeholder="Rechercher..." className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded" />
+                                    <SearchBar />
                                     <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                                         <ArrowPathIcon className="size-6 text-green-breezy" />
                                     </button>

@@ -10,7 +10,6 @@ import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
 import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent';
-import { SearchBar } from '../components/searchBar';
 import Post from '../components/postComponent';
 import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import DetailsPostModal from '../components/modals/detailsPostModal.tsx';
@@ -108,7 +107,6 @@ const Profil = () => {
                     <div className="flex h-full">
                         <MenuComponent onParametersClick={() => setIsModalOpen(true)} />
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
-                            <SearchBar></SearchBar>
                             <div className="flex gap-4 flex-1  max-h-[35%]">
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">
