@@ -27,14 +27,14 @@ export default function ProfilePictureComponent({ value, onChange }: Props) {
             <img src={preview || blankImage} alt="profile" className="w-24 h-24 rounded-full border-2 bg-white border-green-breezy object-cover" />
 
             <div className="flex flex-col space-y-2">
-                <span className="text-lg font-semibold">{t('pages.configProfil.picture')}</span>
+                <span className="text-lg text-breezy font-semibold">{t('pages.profilRegister.picture')}</span>
 
                 <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="bg-white px-2 border-green-breezy border-2 rounded-xl text-green-breezy font-bold cursor-pointer hover:bg-green-breezy hover:text-white transition duration-300"
+                    className="bg-green-breezy px-2 border-green-breezy border-2 rounded-xl text-white font-bold cursor-pointer hover:bg-white hover:text-green-breezy transition duration-300"
                 >
-                    {t('pages.configProfil.addPicture')}
+                    {t('pages.profilRegister.addPicture')}
                 </button>
 
                 <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />

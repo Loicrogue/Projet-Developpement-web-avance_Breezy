@@ -105,7 +105,7 @@ const UserForm = () => {
                 <div className="absolute bottom-0 left-0">
                     <ParametersComponent onClick={() => setIsModalOpen(true)} />
                 </div>
-                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="40%" width="35%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>
@@ -118,7 +118,7 @@ const UserForm = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.configProfil.title')}</span>
+                            <span className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.profilRegister.title')}</span>
                             <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
                                 <div className="grid grid-cols-2 gap-8">
                                     <div className="flex justify-center items-center">
@@ -143,9 +143,9 @@ const UserForm = () => {
                                 <div className="flex justify-center mt-6">
                                     <button
                                         type="submit"
-                                        className="border-2 text-white bg-green-breezy font-bold py-2 px-6 rounded-xl cursor-pointer hover:bg-white hover:text-green-breezy transition duration-300"
+                                        className="border-2 border-green-breezy text-white bg-green-breezy font-bold py-2 px-6 rounded-xl cursor-pointer hover:bg-white hover:text-green-breezy transition duration-300"
                                     >
-                                        {t('pages.configProfil.saveConfigButton')}
+                                        {t('pages.profilRegister.saveConfigButton')}
                                     </button>
                                 </div>
                             </form>
