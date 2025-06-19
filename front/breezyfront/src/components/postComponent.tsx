@@ -38,7 +38,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
         <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
                 <img src="" alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
-                <div className="flex flex-col w-full max-w-4xl relative">
+                <div className="flex flex-col w-full relative">
                     <button className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                         <EllipsisHorizontalIcon className="size-7" />
                     </button>
@@ -52,7 +52,9 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                             sub
                         </button>
                     </div>
-                    <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
+                    <div className="max-w-5xl">
+                        <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
+                    </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">
                             <button>
@@ -79,35 +81,3 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
 };
 
 export default Post;
-
-/*
-{likedPosts[post._id] ? (
-    <HeartIconSolid className="text-green-breezy size-6 cursor-pointer" />
-) : (
-    <HeartIcon className="size-6 cursor-pointer text-black hover:text-green-breezy" />
-)}
-        */
-
-/*
-
-  <div className="mb-5">
-            <section id={_id} data-id_parent={id_parent} data-id_user={id_user} className="bg-white border border-green-breezy rounded-xl p-2 w-75" onClick={onClick}>
-                <div>
-                    <div>
-                        <div className='img'>
-                            img
-                        </div>
-                        <h2> {creator.pseudo} </h2>    
-                        <h4> {datePost.toString()} </h4>
-                    </div>
-                    
-                    <h4> {creator.at} </h4>
-                    <button> subscribe </button>
-                </div>
-                <div className='content'>
-                    {content}
-                </div>
-                
-            </section>
-        </div>
-        */

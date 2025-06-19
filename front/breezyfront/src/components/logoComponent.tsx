@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import logo_light from '../assets/logo_light.png';
+﻿import logo_light from '../assets/logo_light.png';
 import logo_dark from '../assets/logo_dark.png';
 
 const LogoComponent = () => {
