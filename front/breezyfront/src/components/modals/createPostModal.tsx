@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useEffect } from 'react';
 import { useCheckValidateJWT } from '../../hooks/useCheckValidateJWT';
 import type { FieldProps } from '../../types/FieldProps';
 import FormComponent from '../../components/formComponent';
@@ -15,6 +15,12 @@ type CreatePostModalProps = {
 const CreatePostModal: React.FC<CreatePostModalProps> = ({ onPostCreated, handleChange, formData }) => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+
+    // Focus dès que le composant est monté
+    useEffect(() => {
+        const textarea = document.querySelector('textarea[name="content"]') as HTMLTextAreaElement | null;
+        textarea?.focus();
+    }, []);
 
     const fields: FieldProps[] = [
         {

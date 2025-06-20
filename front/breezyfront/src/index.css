@@ -5,6 +5,15 @@
     --color-background-breezy: #E6E4DF;
     --color-container-breezy: #F4F2E8;
     --color-child-container-breezy: #FBFAF2;
+    --color-breezy: #222222;
+}
+
+.dark {
+    --color-green-breezy: #017344;
+    --color-background-breezy: #1E1F1C;
+    --color-container-breezy: #2A2B28;
+    --color-child-container-breezy: #353632;
+    --color-breezy: #FFFFFF;
 }
 
 .scrollbar-child-container-breezy::-webkit-scrollbar {
@@ -22,18 +31,18 @@
     border: 5px solid #FBFAF2;
 }
 
-.card {
-    margin: 1vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0.5rem;
-}
-
 .containerDesc {
     max-height: 8vh;
     overflow-y: auto;
     padding-right: 4px;
+}
+
+.cardDesc {
+    font-size: 0.9rem;
+}
+
+.btnCard {
+    width: 8%;
 }
 
 .modal-backdrop {
@@ -58,6 +67,6 @@
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
 }
 
-#postContainer {
+#postContainer{
     display: flex;
 }

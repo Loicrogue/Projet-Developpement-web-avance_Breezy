@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 
 echo.
 echo === Recherche des processus utilisant les ports 8070, 8080, 8081, 8082 ===
-set PORTS=8071 8080 8086 8082 8083
+set PORTS=8071 8080 8082 8083 8086
 
 for %%P in (%PORTS%) do (
     echo.

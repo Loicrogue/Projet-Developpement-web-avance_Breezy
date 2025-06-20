@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import UserForm from './pages/UserForm';
 import Profil from './pages/Profil';
-import Posts from './pages/Posts.tsx';
+import Home from './pages/Home.tsx';
 
 function AnimatedRoutes() {
     const location = useLocation();
@@ -14,7 +14,7 @@ function AnimatedRoutes() {
     return (
         <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<Posts />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/profil-register" element={<UserForm />} />

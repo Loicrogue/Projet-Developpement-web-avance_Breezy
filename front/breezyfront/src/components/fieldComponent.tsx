@@ -4,7 +4,7 @@ import type { FieldProps } from '../types/FieldProps';
 const Field: React.FC<FieldProps> = ({ name, label, type = 'text', value, required = false, placeholder = '', onChange }) => {
     return (
         <div className="mb-5">
-            <label className="block font-bold">{label} :</label>
+            <label className="block font-bold text-breezy">{label} :</label>
             {type === 'textarea' ? (
                 <textarea
                     id={name}
@@ -13,7 +13,7 @@ const Field: React.FC<FieldProps> = ({ name, label, type = 'text', value, requir
                     onChange={onChange}
                     placeholder={placeholder}
                     required={required}
-                    className="bg-white border border-green-breezy rounded-xl p-2 w-75 h-30"
+                    className="bg-child-container-breezy text-breezy border border-green-breezy rounded-xl w-full p-2 h-50 resize-none"
                 />
             ) : (
                 <input
@@ -24,7 +24,7 @@ const Field: React.FC<FieldProps> = ({ name, label, type = 'text', value, requir
                     onChange={onChange}
                     placeholder={placeholder}
                     required={required}
-                    className="bg-white border border-green-breezy rounded-xl p-2 w-75"
+                    className="bg-child-container-breezy text-breezy border border-green-breezy rounded-xl p-2 w-75"
                 />
             )}
         </div>

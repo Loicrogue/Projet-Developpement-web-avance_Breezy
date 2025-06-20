@@ -34,23 +34,21 @@ const UserForm = () => {
         setFormData((prev) => ({ ...prev, pp: dataUrl }));
     };
 
-  const handleSubmit = async(e: React.FormEvent) => {
-    try{
-        const accessToken: string | null = localStorage.getItem('accessToken');
-        if(!accessToken) return;
-        e.preventDefault();
-        const responseRegister = await saveUserInfos(formData, accessToken);
-        if(responseRegister.status === 200){
-          navigate('/');
+    const handleSubmit = async (e: React.FormEvent) => {
+        try {
+            const accessToken: string | null = localStorage.getItem('accessToken');
+            if (!accessToken) return;
+            e.preventDefault();
+            const responseRegister = await saveUserInfos(formData, accessToken);
+            if (responseRegister.status === 200) {
+                navigate('/');
+            }
+        } catch (error: any) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            console.log(error);
+            if (error.response) alert(error.response.data.error);
         }
-
-    }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    catch(error: any){
-        console.log(error)
-        if(error.response) alert(error.response.data.error);
-    }
-  };
+    };
 
     const fields: FieldProps[] = [
         {
@@ -104,7 +102,9 @@ const UserForm = () => {
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
-                <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                <div className="absolute bottom-0 left-0">
+                    <ParametersComponent onClick={() => setIsModalOpen(true)} />
+                </div>
                 <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />

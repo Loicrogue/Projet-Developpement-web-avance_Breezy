@@ -68,6 +68,21 @@ const isCorrectToken = async(req: any, res: any) => {
         return response.data.message;
     }
     catch(err: any){
+        return false;
+    }
+};
+
+const isCorrectTokenChecker = async(req: any, res: any) => {
+    try{
+        const response = await axios.get(`${process.env.LINK_AUTH_SERVICE}/auth/isCorrectToken`, {
+            headers: {
+                Authorization: req.headers.authorization,
+                'Content-Type': 'application/json'
+            }
+        });
+        res.status(response.status).json(response.data);
+    }
+    catch(err: any){
         res.status(500).json(err.response.data);
     }
 };
@@ -98,4 +113,4 @@ const logout = async (req: any, res: any) => {
     }
 };
 
-export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken}
+export default {refreshToken, register, login, logout, isCorrectToken, getDecodeUserByToken, isCorrectTokenChecker}

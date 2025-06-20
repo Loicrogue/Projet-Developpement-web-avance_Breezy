@@ -1,25 +1,66 @@
-import React, { useState } from "react";
-import { useSearch } from "../hooks/useSearch";
-import type {SearchBarProps} from "../types/SearchType"
+import React, { useState, useRef, useEffect } from 'react';
+import { useSearch } from '../hooks/useSearch';
+import type { SearchBarProps } from '../types/SearchType';
 
-export const SearchBar : React.FC<SearchBarProps> = ({ onSelect, searchUsers=true, searchTags=true, placeholderEntry="Rechercher...", classNameEntry="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded"}) => {
-  const [written, setWritten] = useState<string>("");
-  const searchResults = useSearch(written, { users: searchUsers, tags: searchTags });
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setWritten(e.target.value);
-  };
-  const handleClick = (id : number, type:string) => {
-      onSelect(id, type);
-  };
+export const SearchBar: React.FC<SearchBarProps> = ({
+    onSelect,
+    searchUsers = true,
+    searchTags = true,
+    placeholderEntry = 'Rechercher...',
+    classNameEntry = 'w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded px-4 py-2',
+}) => {
+    const [written, setWritten] = useState<string>('');
+    const [isFocused, setIsFocused] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const searchResults = useSearch(written, { users: searchUsers, tags: searchTags });
 
-  return (
-    <div>
-      <input type="text" onChange={handleChange} placeholder={placeholderEntry} className={classNameEntry} />
-      <ul>
-        {searchResults.map((result, index) => (
-          <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)}> {result.name} </li>
-        ))}
-      </ul>
-    </div>
-  );
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setWritten(e.target.value);
+    };
+
+    const handleClick = (postId: number, type: string) => {
+        setWritten('');
+        setIsFocused(false);
+        onSelect(postId, type);
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+                setIsFocused(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
+
+    return (
+        <div className="relative w-full" ref={containerRef}>
+            <input
+                type="text"
+                placeholder={placeholderEntry}
+                className={classNameEntry}
+                value={written}
+                onChange={handleChange}
+                onFocus={() => setIsFocused(true)}
+            />
+            {isFocused && (
+                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto">
+                    {written.length < 1 ? (
+                        <li className="px-4 py-2 text-gray-500 italic">Essayez de chercher des personnes</li>
+                    ) : searchResults.length > 0 ? (
+                        searchResults.map((result, index) => (
+                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                {result.name}
+                            </li>
+                        ))
+                    ) : (
+                        <li className="px-4 py-2 text-gray-500 italic">Aucun résultat pour "{written}"</li>
+                    )}
+                </ul>
+            )}
+        </div>
+    );
 };
