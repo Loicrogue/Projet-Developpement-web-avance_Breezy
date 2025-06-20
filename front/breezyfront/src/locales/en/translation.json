@@ -12,7 +12,8 @@
                 "light": "Light",
                 "dark": "Dark"
             },
-            "logOut": "log out"
+            "logOut": "Log out",
+            "logOutMessage": "You are going to leave the application! Do you want to continue?"
         },
         "notFound": {
             "title": "Page not found",
@@ -38,24 +39,25 @@
             "createAccountButton": "Sign up"
         },
         "profilRegister": {
-            "title": "Profil configuration",
+            "title": "Change profile informations",
             "picture": "Profil picture",
             "addPicture": "Add a picture",
             "nickname": "Nickname:",
             "arobase": "@At:",
             "required" : "(required)",
-            "placeholder": "I am ...",
             "description": "Description:",
-            "localion": "Location:",
-            "birthday": "Birthday :",
+            "placeholderDescription": "I am...",
+            "location": "Location:",
+            "placeholderLocation": "123 rue de la Paix, Paris",
+            "birthday": "Birthday:",
             "saveConfigButton": "Save configuration"
         },
         "home": {
             "leftSideBar": {
-                "title": "Home page",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Home page",
+                "profile": "Profile",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },
             "middleBar": {
                 "firstTopBox": {
@@ -74,8 +76,8 @@
             },
             "rightSideBar": {
                 "profilBox": {
-                    "following": "Following:",
-                    "followers": "Followers:",
+                    "following": "Following: ",
+                    "followers": "Followers: ",
                     "addAPost": "Add a post"
                 },
                 "profilesFollowedBox": {
@@ -86,7 +88,7 @@
                 "title": "Add a post",
                 "media": "Media:",
                 "addMediaButton": "Add a media",
-                "content": "Content :",
+                "content": "Content:",
                 "draftButton": "Draft",
                 "publishButton": "Publish"
             },
@@ -96,26 +98,26 @@
                 "commentButton": "Comment"
             },
             "addAPostModal": {
-                "subscribeButton": "subscribe",
-                "unsubscribeButton": "unsubscribe",
+                "subscribeButton": "Subscribe",
+                "unsubscribeButton": "Unsubscribe",
                 "media": "Media:",
                 "addMediaButton": "Add a media",
-                "content": "Content :",
+                "content": "Content:",
                 "draftButton": "Draft",
                 "publishButton": "Publish"
             }
         },
         "profil": {
             "leftSideBar": {
-                "title": "Home page",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Home page",
+                "profile": "Profile",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },
             "middleBar": {
                 "firstTopBox": {
-                    "following": "Following:",
-                    "followers": "Followers:",
+                    "following": "Following: ",
+                    "followers": "Followers: ",
                     "modifyProfil": "Modify profil"
                 },
                 "secondTopBox": {
@@ -124,9 +126,12 @@
                 },
                 "flowOfPosts": {
                     "post":{
-                        "subscribeButton": "subscribe",
-                        "unsubscribeButton": "unsubscribe"
+                        "subscribeButton": "Subscribe",
+                        "unsubscribeButton": "Unsubscribe"
                     }
+                },
+                "searchBar": {
+                    "searchBarPlaceholder": "Search..."
                 }
             },
             "rightSideBar": {
@@ -146,10 +151,10 @@
         },
         "messages": {
             "leftSideBar": {
-                "title": "Home page",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Home page",
+                "profile": "Profile",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },            
             "rightSideBar": {
                 "ago": "ago"

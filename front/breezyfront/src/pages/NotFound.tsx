@@ -22,10 +22,11 @@ function NotFound() {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.notFound.title')}</span>
-                            <span className="text-lg mb-8 select-none text-center w-full">{t('pages.notFound.message')}</span>
+                            <span className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.notFound.title')}</span>
+                            <span className="text-breezy text-lg mb-8 select-none text-center w-full">{t('pages.notFound.message')}</span>
                             <button
-                                className="px-6 py-2 border-2 bg-white text-green-breezy rounded hover:bg-green-breezy hover:text-white transition"
+                                className="cursor-pointer font-bold rounded-xl px-6 py-2 border-2 border-green-breezy bg-green-breezy text-white hover:bg-white hover:text-green-breezy transition duration-300"
+                                
                                 onClick={() => navigate("/")}
                             >
                                 {t('pages.notFound.backButton')}

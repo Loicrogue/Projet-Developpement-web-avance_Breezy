@@ -1,16 +1,18 @@
 ﻿import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import ParametersComponent from './parametersComponent';
 import React from 'react';
 
 const MenuComponent = ({ onParametersClick }: { onParametersClick: () => void }) => {
     const location = useLocation();
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
     const menuItems = [
-        { label: "Page d'accueil", path: '/' },
-        { label: 'Profil', path: '/profil' },
-        { label: 'Notifications', path: '/notifications' },
-        { label: 'Messages', path: '/messages' },
+        { label: t('pages.home.leftSideBar.home'), path: '/' },
+        { label: t('pages.home.leftSideBar.profile'), path: '/profil' },
+        { label: t('pages.home.leftSideBar.notifications'), path: '/notifications' },
+        { label: t('pages.home.leftSideBar.messages'), path: '/messages' },
     ];
 
     return (

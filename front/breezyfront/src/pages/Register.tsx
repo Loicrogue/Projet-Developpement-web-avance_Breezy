@@ -64,7 +64,7 @@ const Register = () => {
                 <div className="absolute bottom-0 left-0">
                     <ParametersComponent onClick={() => setIsModalOpen(true)} />
                 </div>
-                <ModalComponent isOpen={isModalOpen} height="50%" width="25%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="45%" width="25%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>
@@ -77,7 +77,7 @@ const Register = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full md:w-3/5 flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none">{t('pages.register.title')}</span>
+                            <span className="font-bold text-breezy text-3xl mb-10 select-none">{t('pages.register.title')}</span>
                             <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />
                         </div>
                         <div className="w-full md:w-2/5 bg-green-breezy rounded-tr-xl rounded-br-xl flex flex-col items-center justify-center p-8">

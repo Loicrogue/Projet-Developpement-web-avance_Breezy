@@ -12,7 +12,8 @@
                 "light": "Clair",
                 "dark": "Sombre"
             },
-            "logOut": "Se déconnecter"
+            "logOut": "Se déconnecter",
+            "logOutMessage": "Vous aller quitter l’application ! Voulez-vous continuer ?"
         },
         "notFound": {
             "title": "Page introuvable",
@@ -38,24 +39,25 @@
             "createAccountButton": "Créer un compte"
         },
         "profilRegister": {
-            "title": "Configuration du profil",
+            "title": "Changer les infos du profil",
             "picture": "Photo de profil",
             "addPicture": "Ajouter une photo",
             "nickname": "Pseudo :",
             "arobase": "@Arobase :",
             "required" : "(obligatoire)",
-            "placeholder": "Je suis ...",
             "description": "Description :",
+            "placeholderDescription": "Je suis ...",
             "location": "Adresse :",
+            "placeholderLocation": "123 rue de la Paix, Paris",
             "birthday": "Anniversaire :",
             "saveConfigButton": "Sauvegarder la configuration"
         },
         "home": {
             "leftSideBar": {
-                "title": "Page d'accueil",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Page d'accueil",
+                "profile": "Profil",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },
             "middleBar": {
                 "firstTopBox": {
@@ -67,15 +69,15 @@
                 },
                 "flowOfPosts": {
                     "post":{
-                        "subscribeButton": "s'abonner",
-                        "unsubscribeButton": "se désabonner"
+                        "subscribeButton": "S'abonner",
+                        "unsubscribeButton": "Se désabonner"
                     }
                 }
             },
             "rightSideBar": {
                 "profilBox": {
-                    "following": "Abonnements :",
-                    "followers": "Abonnés :",
+                    "following": "Abonnements : ",
+                    "followers": "Abonnés : ",
                     "addAPost": "Ajouter un post"
                 },
                 "profilesFollowedBox": {
@@ -107,10 +109,10 @@
         },
         "profil": {
             "leftSideBar": {
-                "title": "Page d'accueil",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Page d'accueil",
+                "profile": "Profil",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },
             "middleBar": {
                 "firstTopBox": {
@@ -127,6 +129,9 @@
                         "subscribeButton": "s'abonner",
                         "unsubscribeButton": "se désabonner"
                     }
+                },
+                "searchBar": {
+                    "searchBarPlaceholder": "Rechercher..."
                 }
             },
             "rightSideBar": {
@@ -146,10 +151,10 @@
         },
         "messages": {
             "leftSideBar": {
-                "title": "Page d'accueil",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
+                "home": "Page d'accueil",
+                "profile": "Profil",
+                "notifications": "Notifications",
+                "messages": "Messages"
             },            
             "rightSideBar": {
                 "ago": "Il y a"

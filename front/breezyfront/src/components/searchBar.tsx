@@ -1,14 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSearch } from '../hooks/useSearch';
 import type { SearchBarProps } from '../types/SearchType';
+import { useTranslation } from "react-i18next";
 
 export const SearchBar: React.FC<SearchBarProps> = ({
     onSelect,
     searchUsers = true,
     searchTags = true,
-    placeholderEntry = 'Rechercher...',
-    classNameEntry = 'w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded px-4 py-2',
+    classNameEntry = 'w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded px-4 py-2 text-breezy',
 }) => {
+    const { t } = useTranslation();
     const [written, setWritten] = useState<string>('');
     const [isFocused, setIsFocused] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -40,14 +41,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <div className="relative w-full" ref={containerRef}>
             <input
                 type="text"
-                placeholder={placeholderEntry}
+                placeholder={t('pages.profil.middleBar.searchBar.searchBarPlaceholder')}
                 className={classNameEntry}
                 value={written}
                 onChange={handleChange}
                 onFocus={() => setIsFocused(true)}
             />
             {isFocused && (
-                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto">
+                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
                     {written.length < 1 ? (
                         <li className="px-4 py-2 text-gray-500 italic">Essayez de chercher des personnes</li>
                     ) : searchResults.length > 0 ? (

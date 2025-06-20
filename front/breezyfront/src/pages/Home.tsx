@@ -20,11 +20,13 @@ import { createPost, findPostById } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
+import { useTranslation } from 'react-i18next';
 
 const Home = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
-
+    const { t } = useTranslation();
+    
     useEffect(() => {
         fetchData().catch((error) => {
             console.error(error);
@@ -235,10 +237,10 @@ const Home = () => {
                                     </div>
                                     <div className="flex justify-start space-x-10 text-md px-3">
                                         <div>
-                                            Followers : <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                            {t('pages.home.rightSideBar.profilBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                            Subscribers : <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                           {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
@@ -251,7 +253,7 @@ const Home = () => {
                                     className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
                                     onClick={() => setIsModalOpen2(true)}
                                 >
-                                    Ajouter un post
+                                     {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
@@ -265,7 +267,7 @@ const Home = () => {
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="50%" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
-                                <span className="text-2xl font-bold">Ajouter un post</span>
+                                <span className="text-2xl font-bold"> {t('pages.home.rightSideBar.profilBox.addAPost')}</span>
                             </div>
                             <CreatePostModal
                                 handleChange={handleChange}

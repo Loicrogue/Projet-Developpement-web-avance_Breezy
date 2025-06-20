@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { PostType } from '../types/PostType';
+import { useTranslation } from 'react-i18next';
 import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
@@ -33,6 +34,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
         datePostFormatted = datePostDayjs.format('DD/MM');
     }
 
+    const { t } = useTranslation();
     return (
         <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
@@ -48,7 +50,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                     <div className="flex items-center mt-1">
                         <span className="text-sm text-gray-500">@{creator.at}</span>
                         <button className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300">
-                            sub
+                            {t('pages.home.middleBar.flowOfPosts.post.subscribeButton')}
                         </button>
                     </div>
                     <div className="max-w-5xl">
