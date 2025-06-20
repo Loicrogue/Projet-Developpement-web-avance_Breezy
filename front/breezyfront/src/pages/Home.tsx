@@ -18,6 +18,7 @@ import ResponsePostModal from '../components/modals/responsePostModal';
 import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import { createPost, findPostById } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
+import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -45,10 +46,12 @@ const Home = () => {
     const [showAbonnes, setAbonnes] = useState(false); // toggle entre flux/abonnes
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
+    const [isModalOpen3, setIsModalOpen3] = useState(false);
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [formDataResponse, setFormDataResponse] = useState<{ [key: string]: string }>({});
+    const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
     const backChange = async () => {
         if (selectedPost) {
@@ -116,6 +119,13 @@ const Home = () => {
         setFormDataResponse({});
     };
 
+    const handleSearchSelect = (id: number, type: string) => {
+        if (type === 'user') {
+            setselectedResultSearchBar(id);
+            setIsModalOpen3(true);
+        }
+    };
+
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
@@ -143,7 +153,7 @@ const Home = () => {
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
                                     <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
-                                    <SearchBar />
+                                    <SearchBar searchUsers={true} searchTags={true} onSelect={handleSearchSelect} />
                                     <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                                         <ArrowPathIcon className="size-6 text-green-breezy" />
                                     </button>
@@ -253,6 +263,15 @@ const Home = () => {
                             handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                             handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
                         />
+                    )}
+
+                    {isModalOpen3 && selectedResultSearchBar && (
+                        <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                            <div className="flex justify-center">
+                                <span className="text-2xl font-bold"></span>
+                            </div>
+                            <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
+                        </ModalComponent>
                     )}
                 </motion.div>
             </div>
