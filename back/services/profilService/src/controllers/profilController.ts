@@ -66,6 +66,7 @@ const getProfilInfos = async(req: any, res: any) => {
             conversations: profil.conversations
         });
     }catch(err: any){
+        console.log(err);
         console.error("Error in getProfilInfos:", err);
         res.status(500).json(err);
     }

@@ -71,30 +71,10 @@ const Home = () => {
     });
     const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
-    const backChange = async () => {
-        if (selectedPost) {
-            if (!accessToken) return;
-            setSelectedPost(await findPostById(accessToken, selectedPost?.id_parent));
-        } else {
-            setIsDetailsModalOpen(false);
-        }
-    };
-
-    const openDetailsModal = (e: React.MouseEvent<HTMLElement>, post: PostType) => {
-        e.stopPropagation();
-        setSelectedPost(post);
-        setIsDetailsModalOpen(true);
-    };
-
-    const openResponseModal = () => {
-        setIsDetailsModalOpen(false);
-        setIsResponseModalOpen(true);
-    };
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
+    const contentFormat = (e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value : string) => {
+        
         if(value == ""){
-             setIsTagOrUserTrigger(false);
+            setIsTagOrUserTrigger(false);
         } else {
             //Take the cursor position
             const cursorPosition = e.target.selectionStart;
@@ -111,7 +91,6 @@ const Home = () => {
                     let j = cursorPosition;
                     //Check when the word end
                     while(j < value.length){
-                        console.log(i);
                         if (value[j-1] == " ") break;
                         j++;
                     }
@@ -127,7 +106,6 @@ const Home = () => {
                                 end: j,
                                 inputRef: e
                             }));
-                            console.log("la", resultsArray);
                             setSearchResults(resultsArray);
                         }
                         getResults();
@@ -151,21 +129,56 @@ const Home = () => {
                     }
                 } else { setIsTagOrUserTrigger(false); }
             }
-        } 
+        }
+    }
+
+    const backChange = async () => {
+        if (selectedPost) {
+            if (!accessToken) return;
+            setSelectedPost(await findPostById(accessToken, selectedPost?.id_parent));
+        } else {
+            setIsDetailsModalOpen(false);
+        }
+    };
+
+    const openDetailsModal = (e: React.MouseEvent<HTMLElement>, post: PostType) => {
+        e.stopPropagation();
+        setSelectedPost(post);
+        setIsDetailsModalOpen(true);
+    };
+
+    const openResponseModal = () => {
+        setIsDetailsModalOpen(false);
+        setIsResponseModalOpen(true);
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        contentFormat(e, value);
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
     const fillPreview = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value;
         const newValue = value.slice(0, start) + nameEntry + value.slice(end);
-
         setFormData((prev) => ({
             ...prev,
             [e.target.name]: newValue
         }));
-
         setIsTagOrUserTrigger(false);
     }
+
+     const fillPreviewResponse = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const value = e.target.value;
+        const newValue = value.slice(0, start) + nameEntry + value.slice(end);
+        setFormDataResponse((prev) => ({
+            ...prev,
+            [e.target.name]: newValue
+        }));
+        setIsTagOrUserTrigger(false);
+
+    }
+    
 
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
@@ -198,6 +211,7 @@ const Home = () => {
 
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
+        contentFormat(e, value);
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
     };
 
@@ -284,8 +298,7 @@ const Home = () => {
                                                 id_parent={post.id_parent}
                                                 id_user={post.id_user}
                                                 content={post.content}
-                                                tags={post.tags}
-                                                mentions={post.mentions}
+                                                isDetail={false}
                                                 nbLike={post.nbLike}
                                                 datePost={post.datePost}
                                                 dateLastModif={post.dateLastModif}
@@ -384,9 +397,12 @@ const Home = () => {
                             onClose={() => setIsResponseModalOpen(false)}
                             postType={selectedPost}
                             formData={formDataResponse}
-                            handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
-                            handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
-                            handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
+                            handleChange={handleChangeResponsePost}
+                            handleSubmit={handleSubmitResponsePost}
+                            handleChangeImg={handleChangeResponseImg}
+                            isTagOrUserTrigger={isTagOrUserTrigger}
+                            searchResults={searchResults}
+                            fillPreviewResponse={fillPreviewResponse}
                         />
                     )}
 

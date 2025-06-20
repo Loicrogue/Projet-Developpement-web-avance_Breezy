@@ -22,9 +22,8 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
         try {
             const response = await getProfilInfos(idUser);
             setresponseOtherProfilInfosRegister(response);
-
+            
             const responsePost = await getPostByUserId(idUser);
-            console.log('newpost', responsePost);
             setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);

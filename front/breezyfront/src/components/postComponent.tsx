@@ -1,12 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { PostType } from '../types/PostType';
 import { useTranslation } from 'react-i18next';
 import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
+import ModalComponent from './ModalComponent';
+import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
+import { searchUsers } from '../services/userService';
 
-const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, mentions, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
+const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, isDetail, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedUserId, setSelectedUserId] = useState<number>();
+    const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; isUser: boolean }[]>([]);
+    
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
             ...prev,
@@ -23,6 +30,39 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
     const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
 
     let datePostFormatted: string;
+
+    useEffect(() => {
+    const processContent = async () => {
+        const words = content.split(" ");
+        const results: { word: string; id?: number; isUser: boolean }[] = [];
+
+        for (const word of words) {
+            if (word.startsWith("@")) {
+                const users = await searchUsers(word.slice(1));
+                if (users.length == 1 ){
+                    const user = users[0];
+                    results.push({
+                    word,
+                    id: user.id, 
+                    isUser: true,
+                    });
+                } else {
+                    results.push({ word, isUser: false });
+                }
+            } else {
+                results.push({ word, isUser: false });
+            }
+        }
+        setParsedContent(results);
+    };
+
+    processContent();
+    }, [content]);
+
+    const displayUserProfil = (id : number) => {
+        setIsModalOpen(true);
+        setSelectedUserId(id);
+    }
 
     if (diffSec < 60) {
         datePostFormatted = `${diffSec}s`;
@@ -54,7 +94,31 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                         </button>
                     </div>
                     <div className="max-w-5xl">
-                        <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
+                        <span className="mt-2 text-base break-words whitespace-pre-wrap">
+                            {parsedContent.map((item, index) => {
+                                if (item.isUser && item.id != null) {
+                                return (
+                                    <a
+                                    key={index}
+                                    className="text-blue-600 hover:underline cursor-pointer"
+                                    onClick={() => displayUserProfil(item.id!)}
+                                    >
+                                    {item.word}&nbsp;
+                                    </a>
+                                );
+                                }
+
+                                return item.word + " ";
+                            })}
+                        </span>
+                        {isModalOpen && selectedUserId && isDetail && (
+                        <ModalComponent isOpen={isModalOpen} height="70%" width="50%" onClose={() => setIsModalOpen(false)}>
+                            <div className="flex justify-center">
+                                <span className="text-2xl font-bold"></span>
+                            </div>
+                            <ViewAnotherUserProfil idUser={selectedUserId} />
+                        </ModalComponent>
+                )}
                     </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">

@@ -196,8 +196,7 @@ const Profil = () => {
                                                 id_parent={post.id_parent}
                                                 id_user={post.id_user}
                                                 content={post.content}
-                                                tags={post.tags}
-                                                mentions={post.mentions}
+                                                isDetail={false}
                                                 nbLike={post.nbLike}
                                                 datePost={post.datePost}
                                                 dateLastModif={post.dateLastModif}

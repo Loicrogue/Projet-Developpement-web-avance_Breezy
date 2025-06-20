@@ -4,7 +4,6 @@ import type { getProfilInfosResponse } from "../api/profilApi";
 
 
 export async function getProfilInfos(id=-1) : Promise<getProfilInfosResponse | undefined> {
-
     const accessToken: string | null = localStorage.getItem('accessToken');
     if(!accessToken) return;
 

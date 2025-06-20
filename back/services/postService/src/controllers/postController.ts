@@ -3,7 +3,7 @@ import Post from "../models/postModel";
 const createPost = async(req: any, res: any) => {
     try{
 
-      const wordsTab : string[] =  req.body.content.split(" ");
+      const wordsTab : string[] = req.body.content.split(" ");
       let tags : string[] = [];
       let mentions : string[] = [];
       wordsTab.forEach(word => {

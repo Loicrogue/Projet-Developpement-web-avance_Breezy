@@ -20,6 +20,7 @@ export const getProfilInfosApi = (token : string | null, id: number) =>  client.
      }
 });
 
+
 export const updateProfilApi = (token : string | null, formData : { [key: string]: string }) =>  client.put<profilInfos>('/profil/updateProfil',
      {
           pseudo: formData.pseudo,
