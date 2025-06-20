@@ -4,7 +4,6 @@ import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 
-// @ts-ignore
 const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, mentions, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const toggleLike = (postId: string) => {

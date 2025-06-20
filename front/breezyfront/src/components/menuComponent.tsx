@@ -1,5 +1,6 @@
 ﻿import { useLocation, useNavigate } from 'react-router-dom';
 import ParametersComponent from './parametersComponent';
+import React from 'react';
 
 const MenuComponent = ({ onParametersClick }: { onParametersClick: () => void }) => {
     const location = useLocation();

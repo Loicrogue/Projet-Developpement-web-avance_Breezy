@@ -19,6 +19,7 @@ import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import { createPost, findPostById } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
+import type { FormDataPost } from '../types/FormDataPost.ts';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -47,10 +48,19 @@ const Home = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
     const [isModalOpen3, setIsModalOpen3] = useState(false);
+    
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
-    const [formDataResponse, setFormDataResponse] = useState<{ [key: string]: string }>({});
+
+    const [formData, setFormData] = useState<FormDataPost>({
+        content: '',
+        image: null
+    });
+    const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
+        content: '',
+        image: null
+    });
     const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
     const backChange = async () => {
@@ -73,26 +83,37 @@ const Home = () => {
         setIsResponseModalOpen(true);
     };
 
-    const [formData, setFormData] = useState<{ [key: string]: string }>({});
-
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        try {
+    const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+
+            setFormData(prev => ({
+                ...prev,
+                [name]: file,
+            }));
+        }
+    };
+
+    const handleSubmit = async(e: React.FormEvent) => {
+        try{
             e.preventDefault();
-            if (!accessToken) return;
-            await createPost(null, formData.content, accessToken);
+            if(!accessToken) return;
+            await createPost(null, formData.content, formData.image, accessToken);
             await refetch();
             setIsModalOpen2(false);
-        } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            console.log(error);
-            if (error.response) alert(error.response.data.error);
         }
-        setFormData({});
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        catch(error: any){
+            console.log(error)
+            if(error.response) alert(error.response.data.error);
+        }
+        setFormData({content: "", image: null});
     };
 
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -100,23 +121,36 @@ const Home = () => {
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmitResponsePost = async (e: React.FormEvent) => {
-        try {
+    const handleChangeResponseImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+
+            setFormDataResponse(prev => ({
+                ...prev,
+                [name]: file,
+            }));
+        }
+    };
+
+    const handleSubmitResponsePost = async(e: React.FormEvent) => {
+        try{
             e.preventDefault();
             const accessToken: string | null = localStorage.getItem('accessToken');
-            if (!accessToken) return;
-            if (selectedPost) {
-                await createPost(selectedPost._id, formDataResponse.content, accessToken);
+            if(!accessToken) return;
+            if(selectedPost){
+                await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
                 await refetch();
-                setIsResponseModalOpen(false);
-                setIsDetailsModalOpen(true);
+                setIsResponseModalOpen(false); 
+                setIsDetailsModalOpen(true); 
             }
-        } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            console.log(error);
-            if (error.response) alert(error.response.data.error);
         }
-        setFormDataResponse({});
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        catch(error: any){
+            console.log(error)
+            if(error.response) alert(error.response.data.error);
+        }
+        setFormDataResponse({content: "", image: null});
     };
 
     const handleSearchSelect = (id: number, type: string) => {
@@ -192,7 +226,7 @@ const Home = () => {
                                 <div className="flex flex-col gap-4 flex-grow">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
-                                            <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
+                                            <img src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
                                             <div className="flex flex-col ms-5 mt-5">
                                                 <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>
@@ -235,6 +269,7 @@ const Home = () => {
                             </div>
                             <CreatePostModal
                                 handleChange={handleChange}
+                                handleChangeImg={handleChangeImg}
                                 formData={formData}
                                 onPostCreated={(e: React.FormEvent) => {
                                     handleSubmit(e).then();
@@ -262,6 +297,7 @@ const Home = () => {
                             formData={formDataResponse}
                             handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                             handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
+                            handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
                         />
                     )}
 

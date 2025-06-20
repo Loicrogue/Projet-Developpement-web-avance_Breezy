@@ -1,5 +1,6 @@
 ﻿import logo_light from '../assets/logo_light.png';
 import logo_dark from '../assets/logo_dark.png';
+import React from 'react';
 
 const LogoComponent = () => {
     // Vérifie si la classe 'dark' est présente sur <html>
