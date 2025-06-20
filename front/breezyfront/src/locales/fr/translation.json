@@ -69,8 +69,8 @@
                 },
                 "flowOfPosts": {
                     "post":{
-                        "subscribeButton": "s'abonner",
-                        "unsubscribeButton": "se désabonner"
+                        "subscribeButton": "S'abonner",
+                        "unsubscribeButton": "Se désabonner"
                     }
                 }
             },
