@@ -27,9 +27,8 @@ const Login = () => {
             e.preventDefault();
             const responseRegister = await login(formData.mail, formData.password);
             if (responseRegister.status === 200) {
-
-                localStorage.setItem('accessToken', responseRegister.data.accessToken)
-                localStorage.setItem('refreshToken', responseRegister.data.refreshToken)
+                localStorage.setItem('accessToken', responseRegister.data.accessToken);
+                localStorage.setItem('refreshToken', responseRegister.data.refreshToken);
 
                 navigate('/');
             }

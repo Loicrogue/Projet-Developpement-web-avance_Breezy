@@ -26,7 +26,7 @@ const Home = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
     const { t } = useTranslation();
-    
+
     useEffect(() => {
         fetchData().catch((error) => {
             console.error(error);
@@ -50,18 +50,20 @@ const Home = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
     const [isModalOpen3, setIsModalOpen3] = useState(false);
-    
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+    const closeImageModal = () => setSelectedImage(null);
 
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
-        image: null
+        image: null,
     });
     const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
         content: '',
-        image: null
+        image: null,
     });
     const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
@@ -95,27 +97,26 @@ const Home = () => {
             const file = e.target.files[0];
             const { name } = e.target;
 
-            setFormData(prev => ({
+            setFormData((prev) => ({
                 ...prev,
                 [name]: file,
             }));
         }
     };
 
-    const handleSubmit = async(e: React.FormEvent) => {
-        try{
+    const handleSubmit = async (e: React.FormEvent) => {
+        try {
             e.preventDefault();
-            if(!accessToken) return;
+            if (!accessToken) return;
             await createPost(null, formData.content, formData.image, accessToken);
             await refetch();
             setIsModalOpen2(false);
+        } catch (error: any) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            console.log(error);
+            if (error.response) alert(error.response.data.error);
         }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        catch(error: any){
-            console.log(error)
-            if(error.response) alert(error.response.data.error);
-        }
-        setFormData({content: "", image: null});
+        setFormData({ content: '', image: null });
     };
 
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -128,31 +129,30 @@ const Home = () => {
             const file = e.target.files[0];
             const { name } = e.target;
 
-            setFormDataResponse(prev => ({
+            setFormDataResponse((prev) => ({
                 ...prev,
                 [name]: file,
             }));
         }
     };
 
-    const handleSubmitResponsePost = async(e: React.FormEvent) => {
-        try{
+    const handleSubmitResponsePost = async (e: React.FormEvent) => {
+        try {
             e.preventDefault();
             const accessToken: string | null = localStorage.getItem('accessToken');
-            if(!accessToken) return;
-            if(selectedPost){
+            if (!accessToken) return;
+            if (selectedPost) {
                 await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
                 await refetch();
-                setIsResponseModalOpen(false); 
-                setIsDetailsModalOpen(true); 
+                setIsResponseModalOpen(false);
+                setIsDetailsModalOpen(true);
             }
+        } catch (error: any) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            console.log(error);
+            if (error.response) alert(error.response.data.error);
         }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        catch(error: any){
-            console.log(error)
-            if(error.response) alert(error.response.data.error);
-        }
-        setFormDataResponse({content: "", image: null});
+        setFormDataResponse({ content: '', image: null });
     };
 
     const handleSearchSelect = (id: number, type: string) => {
@@ -218,6 +218,7 @@ const Home = () => {
                                                 onClick={(e: React.MouseEvent<HTMLElement>) => {
                                                     openDetailsModal(e, post);
                                                 }}
+                                                onImageClick={(imageUrl: string) => setSelectedImage(imageUrl)}
                                             />
                                         ))}
                                 </div>
@@ -228,7 +229,11 @@ const Home = () => {
                                 <div className="flex flex-col gap-4 flex-grow">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
-                                            <img src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
+                                            <img
+                                                src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
+                                                alt="Profile"
+                                                className="bg-green-breezy w-25 h-25 rounded-full object-cover"
+                                            />
                                             <div className="flex flex-col ms-5 mt-5">
                                                 <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>
@@ -240,7 +245,7 @@ const Home = () => {
                                             {t('pages.home.rightSideBar.profilBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                           {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
@@ -253,7 +258,7 @@ const Home = () => {
                                     className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
                                     onClick={() => setIsModalOpen2(true)}
                                 >
-                                     {t('pages.home.rightSideBar.profilBox.addAPost')}
+                                    {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
@@ -264,6 +269,7 @@ const Home = () => {
                         <TraductionComponent />
                         <ThemeComponent />
                     </ModalComponent>
+
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="50%" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
@@ -281,26 +287,30 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <DetailsPostModal
-                            isOpen={isDetailsModalOpen}
-                            onClose={() => setIsDetailsModalOpen(false)}
-                            postType={selectedPost}
-                            onOpenResponseModal={openResponseModal}
-                            setSelectedPost={setSelectedPost}
-                            backChange={backChange}
-                        />
+                        <ModalComponent isOpen={isDetailsModalOpen} height="75%" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
+                            <DetailsPostModal
+                                isOpen={isDetailsModalOpen}
+                                onClose={() => setIsDetailsModalOpen(false)}
+                                postType={selectedPost}
+                                onOpenResponseModal={openResponseModal}
+                                setSelectedPost={setSelectedPost}
+                                backChange={backChange}
+                            />
+                        </ModalComponent>
                     )}
 
                     {selectedPost && (
-                        <ResponsePostModal
-                            isOpen={isResponseModalOpen}
-                            onClose={() => setIsResponseModalOpen(false)}
-                            postType={selectedPost}
-                            formData={formDataResponse}
-                            handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
-                            handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
-                            handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
-                        />
+                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="75%" onClose={() => setIsResponseModalOpen(false)}>
+                            <ResponsePostModal
+                                isOpen={isResponseModalOpen}
+                                onClose={() => setIsResponseModalOpen(false)}
+                                postType={selectedPost}
+                                formData={formDataResponse}
+                                handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
+                                handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
+                                handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
+                            />
+                        </ModalComponent>
                     )}
 
                     {isModalOpen3 && selectedResultSearchBar && (
@@ -309,6 +319,14 @@ const Home = () => {
                                 <span className="text-2xl font-bold"></span>
                             </div>
                             <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
+                        </ModalComponent>
+                    )}
+
+                    {selectedImage && (
+                        <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
+                            <div className="flex justify-center items-center w-full h-full">
+                                <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
+                            </div>
                         </ModalComponent>
                     )}
                 </motion.div>

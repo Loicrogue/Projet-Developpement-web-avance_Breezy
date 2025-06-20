@@ -26,7 +26,7 @@ const UserForm = () => {
         bio: '',
         adress: '',
         birthday: null,
-        image: null
+        image: null,
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -35,16 +35,16 @@ const UserForm = () => {
     };
 
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-            if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
-                const file = e.target.files[0];
-                const { name } = e.target;
-    
-                setFormData(prev => ({
-                    ...prev,
-                    [name]: file,
-                }));
-            }
-        };
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+
+            setFormData((prev) => ({
+                ...prev,
+                [name]: file,
+            }));
+        }
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         try {
@@ -55,7 +55,7 @@ const UserForm = () => {
             if (responseRegister.status === 200) {
                 navigate('/');
             }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
@@ -116,7 +116,7 @@ const UserForm = () => {
             placeholder: 'image',
             value: '',
             onChange: handleChangeImg,
-        }
+        },
     ];
 
     return (
@@ -140,8 +140,17 @@ const UserForm = () => {
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
                             <span className="font-bold text-3xl mb-10 select-none text-breezy">{t('pages.configProfil.title')}</span>
-                            <div className="grid grid-cols-2 gap-8">
-                                <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
+                            <div>
+                                <FormComponent
+                                    title={t('pages.register.createButton')}
+                                    showTitle={false}
+                                    formData={formData}
+                                    fields={fields}
+                                    onChange={handleChange}
+                                    onChangeImg={handleChangeImg}
+                                    onSubmit={handleSubmit}
+                                    cols={2}
+                                />
                             </div>
                         </div>
                     </div>

@@ -1,7 +1,7 @@
-import type { LinkedUser } from "./LinkedUserType";
-import type { Media } from "./MediaType";
-import type { Report } from "./ReportType";
-import React from "react";
+import type { LinkedUser } from './LinkedUserType';
+import type { Media } from './MediaType';
+import type { Report } from './ReportType';
+import React from 'react';
 
 export type PostType = {
     _id: string;
@@ -18,5 +18,6 @@ export type PostType = {
     medias: Media[];
     reports: Report[];
     onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
-
+    onImageClick?: (imageUrl: string) => void;
+    onOpenResponseModal?: () => void;
 };
