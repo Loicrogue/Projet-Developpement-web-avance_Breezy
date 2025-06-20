@@ -66,6 +66,9 @@ const Home = () => {
     });
     const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
+
+    const [isIconGrowing, setIsIconGrowing] = useState(false);
+
     const backChange = async () => {
         if (selectedPost) {
             if (!accessToken) return;
@@ -178,20 +181,44 @@ const Home = () => {
                                         ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(false)}
                                     >
-                                        Flux
+                                        {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(true)}
                                     >
-                                        Abonnés
+                                        {t('pages.home.middleBar.firstTopBox.followers')}
                                     </button>
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
-                                    <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
+                                    <MagnifyingGlassIcon
+                                        className={`w-5 h-5 text-green-breezy rounded hover:bg-green-breezy/10 m-3 cursor-pointer transition-all duration-300 ${isIconGrowing ? 'scale-150' : ''}`}
+                                        onClick={() => {
+                                            setIsIconGrowing(true);
+                                            setTimeout(() => setIsIconGrowing(false), 300);
+                                        }}
+                                    />
                                     <SearchBar searchUsers={true} searchTags={true} onSelect={handleSearchSelect} />
-                                    <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
+                                    <button
+                                        type="button"
+                                        className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300"
+                                        onClick={e => {
+                                            const icon = (e.currentTarget.querySelector('svg') as unknown as HTMLElement);
+                                            if (icon) {
+                                                icon.animate(
+                                                    [
+                                                        { transform: 'rotate(0deg)' },
+                                                        { transform: 'rotate(360deg)' }
+                                                    ],
+                                                    {
+                                                        duration: 1000,
+                                                        easing: 'ease-in-out'
+                                                    }
+                                                );
+                                            }
+                                        }}
+                                    >
                                         <ArrowPathIcon className="size-6 text-green-breezy" />
                                     </button>
                                 </div>
