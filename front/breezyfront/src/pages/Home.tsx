@@ -21,6 +21,7 @@ import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
 import { useTranslation } from 'react-i18next';
+import SignOutComponent from '../components/signOutComponent.tsx';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -260,9 +261,10 @@ const Home = () => {
                         </div>
                     </div>
 
-                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="auto" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
+                        <SignOutComponent />
                     </ModalComponent>
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="50%" width="50%" onClose={() => setIsModalOpen2(false)}>

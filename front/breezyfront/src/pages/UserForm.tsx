@@ -126,7 +126,7 @@ const UserForm = () => {
                 <div className="absolute bottom-0 left-0">
                     <ParametersComponent onClick={() => setIsModalOpen(true)} />
                 </div>
-                <ModalComponent isOpen={isModalOpen} height="40%" width="35%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="50%" width="35%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>
@@ -139,7 +139,7 @@ const UserForm = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none text-breezy">{t('pages.configProfil.title')}</span>
+                            <span className="font-bold text-3xl mb-10 select-none text-breezy">{t('pages.profilRegister.title')}</span>
                             <div className="grid grid-cols-2 gap-8">
                                 <FormComponent title={t('pages.register.createButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
                             </div>
