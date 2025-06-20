@@ -1,7 +1,7 @@
 // hooks/useSearch.ts
 import { useEffect, useState } from 'react';
 import { searchUsers } from '../services/userService';
-import type { SearchResult } from '../types/SearchType';
+import type { SearchResult, SearchResultTags } from '../types/SearchType';
 import { searchTags } from '../services/postService';
 
 type Target = {
@@ -15,7 +15,7 @@ export function useSearch(written: string, target: Target) {
     useEffect(() => {
         const getResults = async () => {
             let resultsUsers: SearchResult[] = [];
-            let resultsTags: SearchResult[] = [];
+            let resultsTags: SearchResultTags = {tags : [], posts : [] };
 
             if (target.users) {
                 resultsUsers = await searchUsers(written);
@@ -24,8 +24,8 @@ export function useSearch(written: string, target: Target) {
             if (target.tags) {
                 resultsTags = await searchTags(written);
             }
-
-            setSearchResults([...resultsUsers, ...resultsTags].slice(0, 6));
+            console.log(resultsTags)
+            setSearchResults([...resultsUsers, ...resultsTags.tags].slice(0, 6));
         };
         if (written.trim() === '') {
             setSearchResults([]); // efface les résultats

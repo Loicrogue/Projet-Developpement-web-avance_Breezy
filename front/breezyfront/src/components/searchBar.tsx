@@ -19,10 +19,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         setWritten(e.target.value);
     };
 
-    const handleClick = (postId: number, type: string) => {
+    const handleClick = (postId: number, type: string, name: string) => {
         setWritten('');
         setIsFocused(false);
-        onSelect(postId, type);
+        onSelect(postId, type, name);
     };
 
     useEffect(() => {
@@ -53,7 +53,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                         <li className="px-4 py-2 text-gray-500 italic">Essayez de chercher des personnes</li>
                     ) : searchResults.length > 0 ? (
                         searchResults.map((result, index) => (
-                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type, result.name)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
                                 {result.name}
                             </li>
                         ))

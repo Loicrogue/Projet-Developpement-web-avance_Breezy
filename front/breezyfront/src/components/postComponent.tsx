@@ -7,12 +7,16 @@ import dayjs from 'dayjs';
 import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
 import { searchUsers } from '../services/userService';
+import { searchTags } from '../services/postService';
+import ViewPostsFromTag from './modals/viewPostsFromTag';
 
 const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, isDetail, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isModalOpenUser, setisModalOpenUser] = useState(false);
+    const [isModalOpenTag, setisModalOpenTag] = useState(false);
     const [selectedUserId, setSelectedUserId] = useState<number>();
-    const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; isUser: boolean }[]>([]);
+    const [selectedTag, setSelectedTag] = useState<string>();
+    const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; type: string }[]>([]);
     
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
@@ -33,24 +37,40 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, isDetail, 
 
     useEffect(() => {
     const processContent = async () => {
+        
         const words = content.split(" ");
-        const results: { word: string; id?: number; isUser: boolean }[] = [];
+        const results: { word: string; id?: number; type: string }[] = [];
 
         for (const word of words) {
             if (word.startsWith("@")) {
                 const users = await searchUsers(word.slice(1));
+                
                 if (users.length == 1 ){
                     const user = users[0];
                     results.push({
                     word,
                     id: user.id, 
-                    isUser: true,
+                    type: 'user',
                     });
                 } else {
-                    results.push({ word, isUser: false });
+                    results.push({ word, type: 'basic' });
                 }
-            } else {
-                results.push({ word, isUser: false });
+            }
+            else if (word.startsWith("#")) {
+                const result = await searchTags(word.slice(1));
+                const tags = result.tags;
+                
+                if (tags.length == 1 ){
+                    results.push({
+                    word,
+                    type: 'tag',
+                    });
+                } else {
+                    results.push({ word, type: 'basic' });
+                }
+            }
+            else {
+                results.push({ word, type: 'basic' });
             }
         }
         setParsedContent(results);
@@ -60,8 +80,12 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, isDetail, 
     }, [content]);
 
     const displayUserProfil = (id : number) => {
-        setIsModalOpen(true);
+        setisModalOpenUser(true);
         setSelectedUserId(id);
+    }
+    const displayPostsByTag = (name : string) => {
+        setisModalOpenTag(true);
+        setSelectedTag(name);
     }
 
     if (diffSec < 60) {
@@ -96,29 +120,47 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, isDetail, 
                     <div className="max-w-5xl">
                         <span className="mt-2 text-base break-words whitespace-pre-wrap">
                             {parsedContent.map((item, index) => {
-                                if (item.isUser && item.id != null) {
-                                return (
-                                    <a
-                                    key={index}
-                                    className="text-blue-600 hover:underline cursor-pointer"
-                                    onClick={() => displayUserProfil(item.id!)}
-                                    >
-                                    {item.word}&nbsp;
-                                    </a>
-                                );
+                                if (item.type == "user" && item.id != null) {
+                                    return (
+                                        <a
+                                        key={index}
+                                        className="text-blue-600 hover:underline cursor-pointer"
+                                        onClick={() => displayUserProfil(item.id!)}
+                                        >
+                                        {item.word}&nbsp;
+                                        </a>
+                                    );
                                 }
-
-                                return item.word + " ";
+                                if (item.type == "tag" ) {
+                                    return (
+                                        <a
+                                        key={index}
+                                        className="text-red-600 hover:underline cursor-pointer"
+                                        onClick={() => displayPostsByTag(item.word!)}
+                                        >
+                                        {item.word}&nbsp;
+                                        </a>
+                                    );
+                                }
+                                return <span key={index}>{item.word} </span>;
                             })}
                         </span>
-                        {isModalOpen && selectedUserId && isDetail && (
-                        <ModalComponent isOpen={isModalOpen} height="70%" width="50%" onClose={() => setIsModalOpen(false)}>
-                            <div className="flex justify-center">
-                                <span className="text-2xl font-bold"></span>
-                            </div>
-                            <ViewAnotherUserProfil idUser={selectedUserId} />
-                        </ModalComponent>
-                )}
+                        {isModalOpenUser && selectedUserId && isDetail && (
+                            <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setisModalOpenUser(false)}>
+                                <div className="flex justify-center">
+                                    <span className="text-2xl font-bold"></span>
+                                </div>
+                                <ViewAnotherUserProfil idUser={selectedUserId} />
+                            </ModalComponent>
+                        )}
+                        {isModalOpenTag && selectedTag && isDetail && (
+                            <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                                <div className="flex justify-center">
+                                    <span className="text-2xl font-bold"></span>
+                                </div>
+                                <ViewPostsFromTag name={selectedTag.slice(1)} />
+                            </ModalComponent>
+                        )}
                     </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">

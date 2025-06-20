@@ -7,21 +7,21 @@ import type { profilInfos } from '../../types/ProfilType';
 import type { PostType } from '../../types/PostType';
 import React from 'react';
 
-type CreatePostModalProps = {
+type ViewAnotherUserProfilProps = {
     idUser: number;
 };
 
-const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
+const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser }) => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
 
-    const [responseOtherProfilInfosRegister, setresponseOtherProfilInfosRegister] = useState<profilInfos>();
+    const [responsePostsFromTag, setresponsePostsFromTag] = useState<profilInfos>();
     const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
 
     const fetchData = async () => {
         try {
             const response = await getProfilInfos(idUser);
-            setresponseOtherProfilInfosRegister(response);
+            setresponsePostsFromTag(response);
             
             const responsePost = await getPostByUserId(idUser);
             setResponsePostRegister(responsePost);
@@ -38,8 +38,8 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
 
     return (
         <>
-            <div> user : {responseOtherProfilInfosRegister?.at}</div>
-            <div> user : {responseOtherProfilInfosRegister?.pseudo}</div>
+            <div> user : {responsePostsFromTag?.at}</div>
+            <div> user : {responsePostsFromTag?.pseudo}</div>
             <div>
                 post :{' '}
                 {responsePostRegister.map((post) => (

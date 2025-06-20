@@ -89,7 +89,7 @@ const searchTags = async(req: any, res: any) => {
             $options: "i" // insensible à la casse
           }
         }
-      }).select("creator.id_user tags")
+      })
         .limit(6);
 
       const tags = posts.flatMap(post =>
@@ -113,7 +113,7 @@ const searchTags = async(req: any, res: any) => {
         tag.name.toLowerCase().includes(search.toLowerCase())
       );
 
-      res.status(200).json({result : final});
+      res.status(200).json({tags : final, posts : posts});
     }
     catch(err: any){
         res.status(500).json(err);

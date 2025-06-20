@@ -1,5 +1,5 @@
 import type { PostType } from "../types/PostType";
-import type { SearchResult } from "../types/SearchType";
+import type { SearchResult, SearchResultTags } from "../types/SearchType";
 import client from "../utils/client";
 
 export const findAllPostApi = (accessToken: string) => client.get<PostType[]>('post/findAllPost', {
@@ -45,7 +45,7 @@ export const createPostApi = (id_parent: string | null, content: string, image: 
   });
 };
 
-export const searchTagsApi = (query : string) => client.get<SearchResult[]>('post/searchTags', {
+export const searchTagsApi = (query : string) => client.get<SearchResultTags>('post/searchTags', {
     params: { query : query},
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem("accessToken"),

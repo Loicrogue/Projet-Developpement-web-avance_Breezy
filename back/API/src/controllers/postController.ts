@@ -117,7 +117,7 @@ const searchTags = async(req: any, res: any) => {
         const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/searchTags`,
             {params : req.query}
         );
-        res.status(200).json(result.data.result);
+        res.status(200).json({tags : result.data.tags, posts : result.data.posts});
     }
     catch(err: any){
         res.status(500).json(err);

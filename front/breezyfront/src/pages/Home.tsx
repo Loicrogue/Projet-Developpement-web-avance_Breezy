@@ -19,6 +19,7 @@ import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import { createPost, findPostById, searchTags } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
+import ViewPostsFromTag from '../components/modals/viewPostsFromTag.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
 import { useTranslation } from 'react-i18next';
 import { useSearch } from '../hooks/useSearch.ts';
@@ -52,14 +53,17 @@ const Home = () => {
     const [showAbonnes, setAbonnes] = useState(false); // toggle entre flux/abonnes
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
-    const [isModalOpen3, setIsModalOpen3] = useState(false);
+    const [isModalOpenUser, setIsModalOpenUser] = useState(false);
+    const [isModalOpenTag, setIsModalOpenTag] = useState(false);
     
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
-    
+
+    const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>(); 
+    const [selectedResultSearchBarTag, setSelectedResultSearchBarTag] = useState<string>();
 
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
@@ -69,7 +73,7 @@ const Home = () => {
         content: '',
         image: null
     });
-    const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
+    
 
     const contentFormat = (e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value : string) => {
         
@@ -112,7 +116,8 @@ const Home = () => {
                     }
                     if ( value[i] == "#"){
                         const getResults = async () => {
-                            const result = await searchTags(word);
+                            const results = await searchTags(word);
+                            const result = results.tags;
                             if(result.length != 0) setIsTagOrUserTrigger(true);
                             const resultsArray = result.map((result) => ({
                                 name: result.name,
@@ -179,7 +184,6 @@ const Home = () => {
 
     }
     
-
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
@@ -247,10 +251,14 @@ const Home = () => {
         setFormDataResponse({content: "", image: null});
     };
 
-    const handleSearchSelect = (id: number, type: string) => {
+    const handleSearchSelect = (id: number, type: string, name: string) => {
         if (type === 'user') {
-            setselectedResultSearchBar(id);
-            setIsModalOpen3(true);
+            setIsModalOpenUser(true);
+            setSelectedResultSearchBarUser(id);
+        }
+        if (type === 'tag') {
+            setIsModalOpenTag(true);
+            setSelectedResultSearchBarTag(name.slice(1));
         }
     };
 
@@ -406,12 +414,21 @@ const Home = () => {
                         />
                     )}
 
-                    {isModalOpen3 && selectedResultSearchBar && (
-                        <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                    {isModalOpenUser && selectedResultSearchBar && (
+                        <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setIsModalOpenUser(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
                             <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
+                        </ModalComponent>
+                    )}
+
+                    {isModalOpenTag && selectedResultSearchBarTag && (
+                        <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setIsModalOpenTag(false)}>
+                            <div className="flex justify-center">
+                                <span className="text-2xl font-bold"></span>
+                            </div>
+                            <ViewPostsFromTag name={selectedResultSearchBarTag} />
                         </ModalComponent>
                     )}
                 </motion.div>
