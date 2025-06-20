@@ -94,13 +94,13 @@ const getUserById = async(req: any, res: any) => {
 }
 const searchUsers = async(req: any, res: any) => {
     try{
-
         const search = req.query.query;
-
+        
         const users = await userDB.findAll({
             attributes: [
                 ['id_user', 'id'],
-                [literal(`'@' + pseudo`), 'name'] 
+                [literal(`'@' + pseudo`), 'name'] ,
+                [literal(`'user'`), 'type']
             ],
             where: {
                 [Op.or]: [
@@ -111,6 +111,7 @@ const searchUsers = async(req: any, res: any) => {
             raw:true,
             limit: 6
         });
+
         res.status(200).json({result : users});
     }
     catch(err: any){

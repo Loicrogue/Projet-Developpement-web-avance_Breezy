@@ -21,7 +21,7 @@ const createPost = async(req: any, res: any) => {
             medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [],
             reports: [],
         });
-        const savedPost = await newPost.save();
+        await newPost.save();
         res.status(200).json("Post created");
     }
     catch(err: any){
@@ -55,9 +55,10 @@ const findAllChildrenPost = async(req: any, res: any) => {
     }
 }
 
-const findPostByUserId = async (req: any, res: any) => {
+const getPostByUserId = async (req: any, res: any) => {
   try {
-    res.status(200).json(await Post.find({ id_user: req.query.id_user }));
+    const users = await Post.find({ "creator.id_user": req.query.id_user });
+    res.status(200).json(users);
   } catch (err: any) {
     console.log(err);
     res.status(500).json(err);
@@ -75,13 +76,14 @@ const searchTags = async(req: any, res: any) => {
             $options: "i" // insensible à la casse
           }
         }
-      }).select("id_user tags")
+      }).select("creator.id_user tags")
         .limit(6);
 
       const tags = posts.flatMap(post =>
         post.tags.map((tag: string) => ({
           id: post.creator.id_user,
-          name: '#' + tag
+          name: '#' + tag,
+          type: 'tag'
         }))
       );
 
@@ -117,4 +119,4 @@ const findPostById = async(req: any, res: any) => {
     }
 };
 
-export default { createPost, findAllPost, findPostByUserId, findAllChildrenPost, searchTags, findPostById };
+export default { createPost, findAllPost, getPostByUserId, findAllChildrenPost, searchTags, findPostById };

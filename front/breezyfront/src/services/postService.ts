@@ -20,8 +20,8 @@ export async function findPostById(accessToken: string, id_user: string) {
     return response.data;
 }
 
-export async function getPostByUserId() {
-    const response = await getPostByUserIdApi();
+export async function getPostByUserId(id=-1) {
+    const response = await getPostByUserIdApi(id);
     return response.data;
 }
 

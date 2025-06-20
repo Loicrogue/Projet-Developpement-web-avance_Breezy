@@ -14,7 +14,7 @@ router.get('/findAllChildrenPost', isCorrectTokenMiddleWare(), postController.fi
 
 router.get('/findPostById', isCorrectTokenMiddleWare(), postController.findPostById);
 
-router.get('/findPostByUserId',decodeTokenMiddleware(), postController.findPostByUserId);
+router.get('/getPostByUserId',decodeTokenMiddleware(), postController.getPostByUserId);
 router.get('/searchTags', postController.searchTags);
 
 export default router;  
