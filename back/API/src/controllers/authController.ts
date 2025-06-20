@@ -30,16 +30,18 @@ const register = async (req: any, res: any) => {
     try {
 
         const responseAuth = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/register`, req.body);
-
+        
         const responseUser = await axios.post( `${process.env.LINK_USER_SERVICE}/user/createUser`,{
                 id_authentication: (responseAuth.data as any).id_authentication
             }
         );
+        console.log("...............2");
 
         const responseProfil = await axios.post( `${process.env.LINK_PROFIL_SERVICE}/profil/createProfil`,{
                 id_authentication: (responseAuth.data as any).id_authentication
             }
         );
+        console.log("...............3");
 
         res.status(200).json(responseAuth.data);
     } catch (err: any) {

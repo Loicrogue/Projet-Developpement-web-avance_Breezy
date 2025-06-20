@@ -63,7 +63,7 @@ const ProfilSchema = new mongoose.Schema({
         type: String,
         required: false
     },
-    description: {
+    descriptionU: {
         type: String,
         required: false
     },

@@ -63,6 +63,7 @@ const refreshToken = async (req: any, res: any) => {
 
 const register = async (req: any, res: any) => {
   try {
+    
     const salt = await bcrypt.genSalt();
     const hashedPassword = await bcrypt.hash(req.body.password, salt);
 
@@ -86,7 +87,7 @@ const register = async (req: any, res: any) => {
 
     const accessToken: string = generateAccessToken(user);
     const refreshToken: string = generateRefreshToken(user);
-
+    
     const newRefreshToken = await RefreshTokenDB.create({
       token: refreshToken,
     });

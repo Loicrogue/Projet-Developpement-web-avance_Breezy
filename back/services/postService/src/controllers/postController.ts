@@ -2,12 +2,25 @@ import Post from "../models/postModel";
 
 const createPost = async(req: any, res: any) => {
     try{
+
+      const wordsTab : string[] =  req.body.content.split(" ");
+      let tags : string[] = [];
+      let mentions : string[] = [];
+      wordsTab.forEach(word => {
+          if(word[0] == "#"){
+              tags.push(word.slice(1,word.length));
+          }
+          if(word[0] == "@"){
+              mentions.push(word.slice(1,word.length));
+          }
+      });
+
         const newPost = new Post({
             id_user: req.body.decodeJWT.id_authentication,
             id_parent: req.body.id_parent == '' || null ? null : req.body.id_parent,
             content: req.body.content,
-            tags: [],
-            mentions: [],
+            tags: tags,
+            mentions: mentions,
             nbLike: 0,
             datePost: Date.now(),
             dateLastModif: null,

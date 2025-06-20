@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 import { getProfilInfos } from '../services/profilService';
@@ -23,7 +23,7 @@ import type { FormDataPost } from '../types/FormDataPost.ts';
 import { useTranslation } from 'react-i18next';
 import { useSearch } from '../hooks/useSearch.ts';
 import { searchUsers } from '../services/userService.ts';
-import type { SearchResult } from '../types/SearchType.ts';
+import type { SearchResultFill } from '../types/SearchType.ts';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -58,7 +58,7 @@ const Home = () => {
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
-    const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+    const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
     
 
     const [formData, setFormData] = useState<FormDataPost>({
@@ -93,29 +93,79 @@ const Home = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        const wordsTab = value.split(" ");
-        const lastWord = wordsTab.length;
-        if(wordsTab[lastWord-1][0] == "#"){
-            setIsTagOrUserTrigger(true);
-            const word = wordsTab[lastWord-1].slice(1,wordsTab[lastWord-1].length);
-            const getResults = async () => {
-                const result = await searchTags(word);
-                return result;
+        if(value == ""){
+             setIsTagOrUserTrigger(false);
+        } else {
+            //Take the cursor position
+            const cursorPosition = e.target.selectionStart;
+            if( cursorPosition){
+                let i = cursorPosition;
+                //Get the first letter of the word beeing written
+                while(i > 0){
+                    if (value[i-1] == " ") break;
+                    i--;
+                }
+                //If the first letter refer to a tag or a mention 
+                if( value[i] == "@" || value[i] == "#"){
+
+                    let j = cursorPosition;
+                    //Check when the word end
+                    while(j < value.length){
+                        console.log(i);
+                        if (value[j-1] == " ") break;
+                        j++;
+                    }
+                    const word = value.slice(i+1, j);
+
+                    if ( value[i] == "@"){
+                        const getResults = async () => {
+                            const result = await searchUsers(word);
+                            if(result.length != 0) setIsTagOrUserTrigger(true);
+                            const resultsArray = result.map((result) => ({
+                                name: result.name,
+                                start: i,
+                                end: j,
+                                inputRef: e
+                            }));
+                            console.log("la", resultsArray);
+                            setSearchResults(resultsArray);
+                        }
+                        getResults();
+                    }
+                    if ( value[i] == "#"){
+                        const getResults = async () => {
+                            const result = await searchTags(word);
+                            if(result.length != 0) setIsTagOrUserTrigger(true);
+                            const resultsArray = result.map((result) => ({
+                                name: result.name,
+                                start: i,
+                                end: j,
+                                inputRef: e
+                            }));
+                            setSearchResults(resultsArray);
+                        }
+                        getResults();
+                    }
+                    else{
+                        setIsTagOrUserTrigger(false);
+                    }
+                } else { setIsTagOrUserTrigger(false); }
             }
-           console.log(getResults());
-        }
-        if(wordsTab[lastWord-1][0] == "@"){
-            setIsTagOrUserTrigger(true);
-            const word = wordsTab[lastWord-1].slice(1,wordsTab[lastWord-1].length);
-            const getResults = async () => {
-                const result = await searchUsers(word);
-                setSearchResults(result);
-                console.log("mention :", word, "res:", result);
-            }
-            getResults();
-        }
+        } 
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
+
+    const fillPreview = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const value = e.target.value;
+        const newValue = value.slice(0, start) + nameEntry + value.slice(end);
+
+        setFormData((prev) => ({
+            ...prev,
+            [e.target.name]: newValue
+        }));
+
+        setIsTagOrUserTrigger(false);
+    }
 
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
@@ -133,19 +183,6 @@ const Home = () => {
         try{
             e.preventDefault();
             if(!accessToken) return;
-
-            const wordsTab = formData.content.split(" ");
-            let tags : string[] = [];
-            let mentions : string[] = [];
-            wordsTab.forEach(word => {
-                if(word[0] == "#"){
-                    tags.push(word.slice(1,word.length));
-                }
-                if(word[0] == "@"){
-                    mentions.push(word.slice(1,word.length));
-                }
-            });
-            console.log("post :", tags, mentions);
 
             await createPost(null, formData.content, formData.image, accessToken);
             await refetch();
@@ -320,11 +357,11 @@ const Home = () => {
                             />
                             {isTagOrUserTrigger && (
                                 <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
-                                        searchResults.map((result, index) => (
-                                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                        {searchResults.map((result, index) => (
+                                            <li key={`${result.name}-${index}`} onClick={() => fillPreview(result.name, result.start, result.end, result.inputRef)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
                                                 {result.name}
                                             </li>
-                                        ))
+                                        ))}
                                 </ul>
                             )}
                         </ModalComponent>

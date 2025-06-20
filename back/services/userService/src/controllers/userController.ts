@@ -3,20 +3,23 @@ import { Op, literal } from "sequelize";
 
 const createUser = async(req: any, res: any) => {
     try{
+        console.log("...............1",req.body.id_authentication);
         await userDB.create({
             id_user: req.body.id_authentication,
             pathProfilPicture: null,
             pseudo: null,
             atPseudo: null,
-            description: null,
+            descriptionU: null,
             emplacement: null,
             birthday: null,
-            language: null,
-            theme: null
+            languageU: null,
+            theme: null,
         });
+        
         res.status(200).json("ok");
     }
     catch(err: any){
+        console.log(err);
         res.status(500).json(err);
     }
 }
@@ -27,7 +30,7 @@ const createUser = async(req: any, res: any) => {
                 {   pathProfilPicture: req.body.fileName,
                     pseudo: req.body.pseudo,
                     atPseudo: req.body.at,
-                    description: req.body.bio,
+                    descriptionU: req.body.bio,
                     emplacement: req.body.adress,
                     //birthday: birthdayFormatted, 
                     },                           // les champs à modifier
@@ -56,7 +59,7 @@ const checkIfFirstLogin = async(req: any, res: any) => {
             user.pathProfilPicture,
             user.pseudo,
             user.atPseudo,
-            user.description,
+            user.descriptionU,
             user.emplacement,
             user.birthday
         ];

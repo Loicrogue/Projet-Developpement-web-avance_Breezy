@@ -10,7 +10,7 @@ const createProfil = async(req: any, res: any) => {
             conversations: [],
             pseudo: '',
             atPseudo: '',
-            description: '',
+            descriptionU: '',
             pathProfilPicture: '',
             // birthday et tout useless
         });
@@ -29,7 +29,7 @@ const saveProfilInfos = async(req: any, res: any) => {
             pathProfilPicture: req.body.fileName,
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
-            description: req.body.bio,
+            descriptionU: req.body.bio,
         };
 
         const updatedProfil = await Profil.findOneAndUpdate(
@@ -58,7 +58,7 @@ const getProfilInfos = async(req: any, res: any) => {
         res.status(200).json({
             pseudo: profil.pseudo,
             at: profil.atPseudo,
-            bio: profil.description,
+            bio: profil.descriptionU,
             pp: profil.pathProfilPicture,
             nbSubcriber: profil.nbSubcriber,
             nbFollower: profil.nbFollower,
@@ -78,7 +78,7 @@ const updateProfil = async(req: any, res: any) => {
             pathProfilPicture: req.body.pp,
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
-            description: req.body.bio,
+            descriptionU: req.body.bio,
         };
 
         const profil : any = await Profil.findOneAndUpdate(
@@ -93,7 +93,7 @@ const updateProfil = async(req: any, res: any) => {
         res.status(200).json({
             pseudo: profil.pseudo,
             at: profil.atPseudo,
-            bio: profil.description,
+            bio: profil.descriptionU,
             pp: profil.pathProfilPicture,
         });
     }catch(err: any){
