@@ -9,7 +9,7 @@ const linkedUserSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    profilePicture: {
+    profilPicture: {
         type: String,
         required: false
     },
@@ -67,7 +67,7 @@ const ProfilSchema = new mongoose.Schema({
         type: String,
         required: false
     },
-    pathProfilePicture: {
+    pathProfilPicture: {
         type: String,
         required: false
     },

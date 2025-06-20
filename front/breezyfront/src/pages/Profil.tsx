@@ -3,6 +3,7 @@ import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 import React, { useState, useEffect } from 'react';
 import { getProfilInfos } from '../services/profilService';
 import type { profilInfos } from '../types/ProfilType';
+import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
 import LogoComponent from '../components/logoComponent';
 import ModalComponent from '../components/ModalComponent';
@@ -14,14 +15,15 @@ import Post from '../components/postComponent';
 import { useGetAllPost } from '../hooks/useGetAllPost.ts';
 import DetailsPostModal from '../components/modals/detailsPostModal.tsx';
 import ResponsePostModal from '../components/modals/responsePostModal.tsx';
-import type { PostType } from '../types/PostType.ts';
 import { createPost, findPostById } from '../services/postService.ts';
+import type { FormDataPost } from '../types/FormDataPost.ts';
 
 const Profil = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
 
     const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
+    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -31,7 +33,11 @@ const Profil = () => {
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
-    const [formDataResponse, setFormDataResponse] = useState<{ [key: string]: string }>({});
+    const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
+        content: '',
+        image: null
+    });
+    const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
 
     const backChange = async () => {
         if (selectedPost) {
@@ -58,13 +64,25 @@ const Profil = () => {
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
     };
 
+    const handleChangeResponseImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const { name } = e.target;
+    
+                setFormDataResponse(prev => ({
+                    ...prev,
+                    [name]: file,
+                }));
+            }
+        };
+
     const handleSubmitResponsePost = async (e: React.FormEvent) => {
         try {
             e.preventDefault();
             const accessToken: string | null = localStorage.getItem('accessToken');
             if (!accessToken) return;
             if (selectedPost) {
-                await createPost(selectedPost._id, formDataResponse.content, accessToken);
+                await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
                 await refetch();
                 setIsResponseModalOpen(false);
                 setIsDetailsModalOpen(true);
@@ -74,7 +92,7 @@ const Profil = () => {
             console.log(error);
             if (error.response) alert(error.response.data.error);
         }
-        setFormDataResponse({});
+        setFormDataResponse({content:'', image: null});
     };
 
     const fetchData = async () => {
@@ -111,7 +129,7 @@ const Profil = () => {
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
-                                            <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
+                                            <img src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
                                             <div className="flex flex-col ms-5 mt-5">
                                                 <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>
@@ -213,6 +231,7 @@ const Profil = () => {
                             formData={formDataResponse}
                             handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                             handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
+                            handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
                         />
                     )}
                 </motion.div>

@@ -3,10 +3,11 @@ import requiredFieldBody from "../middlewares/requiredFieldsMiddleware";
 import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
 import postController from "../controllers/postController"
 import isCorrectTokenMiddleWare from "../middlewares/isCorrectTokenMiddleWare";
+import { upload } from "../middlewares/multerMiddlewre";
 
 const router = express.Router();
 
-router.post('/createPost', isCorrectTokenMiddleWare(), decodeTokenMiddleware(), postController.createPost);
+router.post('/createPost', upload.single('file'), isCorrectTokenMiddleWare(), decodeTokenMiddleware(), postController.createPost);
 router.get('/findAllPost', isCorrectTokenMiddleWare(), postController.findAllPost);
 
 router.get('/findAllChildrenPost', isCorrectTokenMiddleWare(), postController.findAllChildrenPost);

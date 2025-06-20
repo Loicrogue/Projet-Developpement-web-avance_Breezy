@@ -29,33 +29,32 @@ export const findAllChildrenPostApi = (accessToken: string, id_user: string) => 
 }
 
 
-export const createPostApi = (id_parent: string | null, content: string, accessToken: string) => {
-    return client.post(
-    'post/createPost',
-    { 
-      id_parent: id_parent,
-      content: content },
-    {
-      headers: {
-        Authorization: 'Bearer ' + accessToken,
-        'Content-Type': 'application/json'
-      }
+export const createPostApi = (id_parent: string | null, content: string, image: File | null, accessToken: string) => {
+  const formData = new FormData();
+  formData.append('id_parent', id_parent ?? '');
+  formData.append('content', content);
+  if (image) {
+    formData.append('file', image);
+  }
+
+  return client.post('post/createPost', formData, {
+    headers: {
+      Authorization: 'Bearer ' + accessToken,
     }
-  );
-}
+  });
+};
+
+export const searchTagsApi = (query : string) => client.get<SearchResult[]>('post/searchTags', {
+    params: { query : query},
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
+      'Content-Type': 'application/json'
+    }
+});
 
 
-  export const searchTagsApi = (query : string) => client.get<SearchResult[]>('post/searchTags', {
-      params: { query : query},
-      headers: {
-        Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
-        'Content-Type': 'application/json'
-      }
-    });
 
-
-
-    export const findPostByIdApi = (accessToken:  string, id_user: string) => {
+export const findPostByIdApi = (accessToken:  string, id_user: string) => {
   return client.get<PostType>(`post/findPostById`, {
       params: {
           _id: id_user

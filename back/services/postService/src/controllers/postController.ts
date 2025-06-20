@@ -4,7 +4,7 @@ const createPost = async(req: any, res: any) => {
     try{
         const newPost = new Post({
             id_user: req.body.decodeJWT.id_authentication,
-            id_parent: req.body.id_parent,
+            id_parent: req.body.id_parent == '' || null ? null : req.body.id_parent,
             content: req.body.content,
             tags: [],
             mentions: [],
@@ -15,13 +15,13 @@ const createPost = async(req: any, res: any) => {
             creator: {
                 id_user: req.body.decodeJWT.id_authentication,
                 at: req.body.creator.at,
-                profilePicture: req.body.creator.pp,
+                profilPicture: req.body.creator.pp,
                 pseudo: req.body.creator.pseudo
             },
-            medias: [],
+            medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [],
             reports: [],
         });
-        await newPost.save();
+        const savedPost = await newPost.save();
         res.status(200).json("Post created");
     }
     catch(err: any){
@@ -32,9 +32,10 @@ const createPost = async(req: any, res: any) => {
 
 const findAllPost = async(req: any, res: any) => {
     try{
-        res.status(200).json(await Post.find({
+        const listPost = await Post.find({
             id_parent: null
-        }));
+        });
+        res.status(200).json(listPost);
     }
     catch(err: any){
         console.log(err);

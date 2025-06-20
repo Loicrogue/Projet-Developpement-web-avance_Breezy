@@ -4,8 +4,8 @@ dotenv.config();
 
 const saveUserInfos = async (req: any, res: any) => {
     try{
-        const responseUser = await axios.put(`${process.env.LINK_USER_SERVICE}/user/saveUserInfos`,{...req.body, id_authentication: req.decodeToken.id_authentication});
-        const responseProfil = await axios.put( `${process.env.LINK_PROFIL_SERVICE}/profil/saveProfilInfos`,{...req.body, id_authentication: req.decodeToken.id_authentication});
+        const responseUser = await axios.put(`${process.env.LINK_USER_SERVICE}/user/saveUserInfos`,{...req.body, fileName: req.savedFilename, id_authentication: req.decodeToken.id_authentication});
+        const responseProfil = await axios.put( `${process.env.LINK_PROFIL_SERVICE}/profil/saveProfilInfos`,{...req.body, fileName: req.savedFilename, id_authentication: req.decodeToken.id_authentication});
         if(responseUser.status === 200 && responseProfil.status === 200){
             res.status(200).json({message: "User and profile created successfully"});
         }

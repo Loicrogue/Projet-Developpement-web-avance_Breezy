@@ -2,11 +2,11 @@
 import { useTranslation } from 'react-i18next';
 
 type Props = {
-    value?: string; // Data URL venant du parent
+    value?: string;
     onChange: (dataUrl: string) => void; // callback vers le parent
 };
 
-export default function ProfilePictureComponent({ value, onChange }: Props) {
+export default function ProfilPictureComponent({ value, onChange }: Props) {
     const { t } = useTranslation();
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>(value || '');

@@ -46,7 +46,6 @@ services:
         - 27018:27017
       volumes:
         - mongoPost:/data/db
-
 volumes:
   mssql_auth:
   mssql_user:
