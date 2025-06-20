@@ -39,7 +39,7 @@
             "createAccountButton": "Créer un compte"
         },
         "profilRegister": {
-            "title": "Configuration du profil",
+            "title": "Changer les infos du profil",
             "picture": "Photo de profil",
             "addPicture": "Ajouter une photo",
             "nickname": "Pseudo :",
@@ -76,8 +76,8 @@
             },
             "rightSideBar": {
                 "profilBox": {
-                    "following": "Abonnements :",
-                    "followers": "Abonnés :",
+                    "following": "Abonnements : ",
+                    "followers": "Abonnés : ",
                     "addAPost": "Ajouter un post"
                 },
                 "profilesFollowedBox": {

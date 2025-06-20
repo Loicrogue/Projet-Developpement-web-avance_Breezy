@@ -19,6 +19,7 @@ import { EllipsisHorizontalIcon } from '@heroicons/react/24/solid';
 import { motion } from 'framer-motion';
 import MenuComponent from '../components/menuComponent.tsx';
 import { SearchBar } from '../components/searchBar.tsx';
+import SignOutComponent from '../components/signOutComponent.tsx';
 
 const Profil = () => {
     useCheckValidateJWT();
@@ -71,11 +72,12 @@ const Profil = () => {
                 <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
+                    <SignOutComponent />
                 </ModalComponent>
                 {isModalOpen2 && responseProfilInfosRegister && (
                     <ModalComponent isOpen={isModalOpen2} height="75%" width="50%" onClose={() => setIsModalOpen2(false)}>
                         <div className="flex justify-center">
-                            <span className="text-2xl font-bold">Changer les infos du profil</span>
+                            <span className="text-2xl text-breezy font-bold">{t('pages.profilRegister.title')}</span>
                         </div>
                         <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
                     </ModalComponent>
@@ -91,7 +93,7 @@ const Profil = () => {
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
                             <SearchBar></SearchBar>
                             <div className="flex gap-4 flex-1  max-h-[35%]">
-                                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
+                                <div className="flex-1 rounded-xl text-breezy shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
                                             <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />

@@ -39,7 +39,7 @@
             "createAccountButton": "Sign up"
         },
         "profilRegister": {
-            "title": "Profil configuration",
+            "title": "Change profile informations",
             "picture": "Profil picture",
             "addPicture": "Add a picture",
             "nickname": "Nickname:",
@@ -47,9 +47,9 @@
             "required" : "(required)",
             "description": "Description:",
             "placeholderDescription": "I am...",
-            "localion": "Location:",
+            "location": "Location:",
             "placeholderLocation": "123 rue de la Paix, Paris",
-            "birthday": "Birthday :",
+            "birthday": "Birthday:",
             "saveConfigButton": "Save configuration"
         },
         "home": {
@@ -76,8 +76,8 @@
             },
             "rightSideBar": {
                 "profilBox": {
-                    "following": "Following:",
-                    "followers": "Followers:",
+                    "following": "Following: ",
+                    "followers": "Followers: ",
                     "addAPost": "Add a post"
                 },
                 "profilesFollowedBox": {
@@ -88,7 +88,7 @@
                 "title": "Add a post",
                 "media": "Media:",
                 "addMediaButton": "Add a media",
-                "content": "Content :",
+                "content": "Content:",
                 "draftButton": "Draft",
                 "publishButton": "Publish"
             },
@@ -98,11 +98,11 @@
                 "commentButton": "Comment"
             },
             "addAPostModal": {
-                "subscribeButton": "subscribe",
-                "unsubscribeButton": "unsubscribe",
+                "subscribeButton": "Subscribe",
+                "unsubscribeButton": "Unsubscribe",
                 "media": "Media:",
                 "addMediaButton": "Add a media",
-                "content": "Content :",
+                "content": "Content:",
                 "draftButton": "Draft",
                 "publishButton": "Publish"
             }
@@ -116,8 +116,8 @@
             },
             "middleBar": {
                 "firstTopBox": {
-                    "following": "Following:",
-                    "followers": "Followers:",
+                    "following": "Following: ",
+                    "followers": "Followers: ",
                     "modifyProfil": "Modify profil"
                 },
                 "secondTopBox": {
@@ -126,8 +126,8 @@
                 },
                 "flowOfPosts": {
                     "post":{
-                        "subscribeButton": "subscribe",
-                        "unsubscribeButton": "unsubscribe"
+                        "subscribeButton": "Subscribe",
+                        "unsubscribeButton": "Unsubscribe"
                     }
                 },
                 "searchBar": {

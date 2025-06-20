@@ -161,7 +161,7 @@ const Posts = () => {
                                             setTimeout(() => setIsIconGrowing(false), 300);
                                         }}
                                     />
-                                    <input type="text" placeholder={t('pages.home.middleBar.secondTopBox.searchBarPlaceholder')} className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded" />
+                                    <input type="text" placeholder={t('pages.home.middleBar.secondTopBox.searchBarPlaceholder')} className="w-full bg-transparent text-breezy outline-none placeholder-gray-400 rounded" />
                                     <button
                                         type="button"
                                         className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300"
@@ -219,7 +219,7 @@ const Posts = () => {
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
                                             <img src={responseProfilInfosRegister?.pp} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
-                                            <div className="flex flex-col ms-5 mt-5">
+                                            <div className="flex flex-col text-breezy ms-5 mt-5">
                                                 <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
                                                 <span>@{responseProfilInfosRegister?.at}</span>
                                             </div>
@@ -233,7 +233,7 @@ const Posts = () => {
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
-                                    <div className="whitespace-pre-wrap break-words px-3 w-full">
+                                    <div className="whitespace-pre-wrap text-breezy break-words px-3 w-full">
                                         {responseProfilInfosRegister?.bio && responseProfilInfosRegister.bio.length > 150
                                             ? responseProfilInfosRegister.bio.slice(0, 150) + '...'
                                             : responseProfilInfosRegister?.bio}
@@ -252,7 +252,7 @@ const Posts = () => {
                         </div>
                     </div>
 
-                    <ModalComponent isOpen={isModalOpen} height="45%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
                         <SignOutComponent />
@@ -260,7 +260,7 @@ const Posts = () => {
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="70%" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
-                                <span className="text-2xl font-bold">Ajouter un post</span>
+                                <span className="text-2xl text-breezy font-bold">{t('pages.home.rightSideBar.profilBox.addAPost')}</span>
                             </div>
                             <CreatePostModal
                                 handleChange={handleChange}

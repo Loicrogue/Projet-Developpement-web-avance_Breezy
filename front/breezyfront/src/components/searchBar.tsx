@@ -18,7 +18,7 @@ export const SearchBar = () => {
   return (
     <div>
       <input className="text-breezy" type="text" onChange={handleChange} placeholder={t('pages.profil.middleBar.searchBar.searchBarPlaceholder')} />
-      <ul>
+      <ul className="text-breezy ">
         {searchResults.map((result, index) => (
           <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id)}>{result.name}</li>
         ))}
