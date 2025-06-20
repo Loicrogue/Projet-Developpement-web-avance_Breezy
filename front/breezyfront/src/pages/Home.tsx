@@ -16,11 +16,14 @@ import Post from '../components/postComponent';
 import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
 import { useGetAllPost } from '../hooks/useGetAllPost.ts';
-import { createPost, findPostById } from '../services/postService.ts';
+import { createPost, findPostById, searchTags } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
 import { useTranslation } from 'react-i18next';
+import { useSearch } from '../hooks/useSearch.ts';
+import { searchUsers } from '../services/userService.ts';
+import type { SearchResult } from '../types/SearchType.ts';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -54,6 +57,9 @@ const Home = () => {
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
+    const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
+    const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+    
 
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
@@ -87,6 +93,27 @@ const Home = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
+        const wordsTab = value.split(" ");
+        const lastWord = wordsTab.length;
+        if(wordsTab[lastWord-1][0] == "#"){
+            setIsTagOrUserTrigger(true);
+            const word = wordsTab[lastWord-1].slice(1,wordsTab[lastWord-1].length);
+            const getResults = async () => {
+                const result = await searchTags(word);
+                return result;
+            }
+           console.log(getResults());
+        }
+        if(wordsTab[lastWord-1][0] == "@"){
+            setIsTagOrUserTrigger(true);
+            const word = wordsTab[lastWord-1].slice(1,wordsTab[lastWord-1].length);
+            const getResults = async () => {
+                const result = await searchUsers(word);
+                setSearchResults(result);
+                console.log("mention :", word, "res:", result);
+            }
+            getResults();
+        }
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
@@ -106,6 +133,20 @@ const Home = () => {
         try{
             e.preventDefault();
             if(!accessToken) return;
+
+            const wordsTab = formData.content.split(" ");
+            let tags : string[] = [];
+            let mentions : string[] = [];
+            wordsTab.forEach(word => {
+                if(word[0] == "#"){
+                    tags.push(word.slice(1,word.length));
+                }
+                if(word[0] == "@"){
+                    mentions.push(word.slice(1,word.length));
+                }
+            });
+            console.log("post :", tags, mentions);
+
             await createPost(null, formData.content, formData.image, accessToken);
             await refetch();
             setIsModalOpen2(false);
@@ -253,7 +294,7 @@ const Home = () => {
                                     className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
                                     onClick={() => setIsModalOpen2(true)}
                                 >
-                                     {t('pages.home.rightSideBar.profilBox.addAPost')}
+                                    Ajouter un post
                                 </button>
                             </div>
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
@@ -277,6 +318,15 @@ const Home = () => {
                                     handleSubmit(e).then();
                                 }}
                             />
+                            {isTagOrUserTrigger && (
+                                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
+                                        searchResults.map((result, index) => (
+                                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                                                {result.name}
+                                            </li>
+                                        ))
+                                </ul>
+                            )}
                         </ModalComponent>
                     )}
 

@@ -33,7 +33,6 @@ const CreatePostModal: React.FC<CreatePostModalProps> = ({ onPostCreated, handle
             placeholder: 'content',
             value: '',
             onChange: handleChange,
-            
         },
         {
             name: 'image',

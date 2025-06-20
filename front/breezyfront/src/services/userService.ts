@@ -13,7 +13,9 @@ export async function checkIfFirstLogin(){
 }
 
 export async function searchUsers(query: string) {
+    console.log("query:", query);
     const token = localStorage.getItem('accessToken');
     const response = await searchUsersApi(query, token);
+    console.log("response", response.data);
     return response.data;
 }
