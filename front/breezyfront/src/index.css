@@ -6,6 +6,7 @@
     --color-container-breezy: #F4F2E8;
     --color-child-container-breezy: #FBFAF2;
     --color-breezy: #222222;
+    --color-bg-scroll : #FBFAF2;
 }
 
 .dark {
@@ -14,6 +15,7 @@
     --color-container-breezy: #2A2B28;
     --color-child-container-breezy: #353632;
     --color-breezy: #FFFFFF;
+    --color-bg-scroll : #353632;
 }
 
 .scrollbar-child-container-breezy::-webkit-scrollbar {
@@ -21,14 +23,14 @@
 }
 
 .scrollbar-child-container-breezy::-webkit-scrollbar-track {
-    background: #FBFAF2;
+    background: var(--color-bg-scroll);
     border-radius: 20px;
 }
 
 .scrollbar-child-container-breezy::-webkit-scrollbar-thumb {
-    background: #65EAA1;
+    background: var(--color-green-breezy);
     border-radius: 20px;
-    border: 5px solid #FBFAF2;
+    border: 5px solid var(--color-bg-scroll);
 }
 
 .containerDesc {

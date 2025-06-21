@@ -59,7 +59,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">
                             <button>
-                                <ChatBubbleOvalLeftEllipsisIcon className="text-black hover:text-green-breezy size-6 cursor-pointer" />
+                                <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
                             <span className="ms-1">TODO</span>
                         </div>
@@ -68,7 +68,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                                 {likedPosts[_id] ? (
                                     <HeartIconSolid className="text-green-breezy size-6 cursor-pointer" />
                                 ) : (
-                                    <HeartIcon className="size-6 cursor-pointer text-black hover:text-green-breezy" />
+                                    <HeartIcon className="size-6 cursor-pointer text-breezy hover:text-green-breezy" />
                                 )}
                             </button>
                             <span className="ms-1">{nbLike}</span>

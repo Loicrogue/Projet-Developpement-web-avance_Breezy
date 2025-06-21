@@ -177,14 +177,14 @@ const Home = () => {
                             <div className="flex gap-4 flex-1">
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between">
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(false)}
                                     >
                                         {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(true)}
                                     >
@@ -253,7 +253,7 @@ const Home = () => {
                         </div>
                         <div className="flex flex-col gap-4 h-full w-[20%]">
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
-                                <div className="flex flex-col gap-4 flex-grow">
+                                <div className="flex flex-col gap-4 flex-grow text-breezy">
                                     <div className="flex justify-between items-center">
                                         <div className="flex">
                                             <img src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />

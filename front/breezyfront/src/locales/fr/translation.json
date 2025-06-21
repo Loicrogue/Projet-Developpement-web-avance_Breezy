@@ -65,7 +65,9 @@
                     "followers": "Abonnés"
                 },
                 "secondTopBox": {
-                    "searchBarPlaceholder": "Rechercher..."
+                    "searchBarPlaceholder": "Rechercher...",
+                    "messageBase": "Essayez de chercher des personnes",
+                    "noResult": "Aucun résultat pour "
                 },
                 "flowOfPosts": {
                     "post":{

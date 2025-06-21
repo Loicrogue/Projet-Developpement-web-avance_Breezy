@@ -65,7 +65,9 @@
                     "followers": "Followers"
                 },
                 "secondTopBox": {
-                    "searchBarPlaceholder": "Search..."
+                    "searchBarPlaceholder": "Search...",
+                    "messageBase": "Try to look for people",
+                    "noResult": "No result for "
                 },
                 "flowOfPosts": {
                     "post":{

@@ -7,7 +7,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     onSelect,
     searchUsers = true,
     searchTags = true,
-    classNameEntry = 'w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 rounded px-4 py-2 text-breezy',
+    classNameEntry = 'w-full bg-transparent outline-none text-breezy placeholder-gray-400 rounded px-4 py-2 text-breezy',
 }) => {
     const { t } = useTranslation();
     const [written, setWritten] = useState<string>('');
@@ -50,7 +50,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             {isFocused && (
                 <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
                     {written.length < 1 ? (
-                        <li className="px-4 py-2 text-gray-500 italic">Essayez de chercher des personnes</li>
+                        <li className="px-4 py-2 text-gray-500 italic">{t('pages.home.middleBar.secondTopBox.messageBase')}</li>
                     ) : searchResults.length > 0 ? (
                         searchResults.map((result, index) => (
                             <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
@@ -58,7 +58,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                             </li>
                         ))
                     ) : (
-                        <li className="px-4 py-2 text-gray-500 italic">Aucun résultat pour "{written}"</li>
+                        <li className="px-4 py-2 text-gray-500 italic">{t('pages.home.middleBar.secondTopBox.noResult')}&quot;{written}&quot;</li>
                     )}
                 </ul>
             )}
