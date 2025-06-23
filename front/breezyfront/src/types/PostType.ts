@@ -19,5 +19,5 @@ export type PostType = {
     reports: Report[];
     onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
     onImageClick?: (imageUrl: string) => void;
-    onOpenResponseModal?: () => void;
+    onOpenResponse?: () => void;
 };

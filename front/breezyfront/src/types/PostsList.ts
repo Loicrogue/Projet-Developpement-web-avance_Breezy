@@ -6,4 +6,5 @@ export type PostsListProps = {
     filterCondition?: boolean;
     onOpenDetails: (e: React.MouseEvent<HTMLElement>, post: PostType) => void;
     onImageClick: (imageUrl: string) => void;
+    onOpenResponse: (post: PostType) => void;
 }

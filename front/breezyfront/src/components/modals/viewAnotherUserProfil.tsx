@@ -123,7 +123,7 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
             </div>
             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                 <div id="listPost">
-                    <PostsList posts={responsePostRegister} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} />
+                    <PostsList posts={responsePostRegister} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
                 </div>
             </div>
             {selectedPost && (

@@ -64,7 +64,7 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, setSelectedPo
                 reports={postType.reports}
                 onClick={() => {}}
                 onImageClick={openImageModal}
-                onOpenResponseModal={onOpenResponseModal}
+                onOpenResponse={onOpenResponseModal}
             />
 
             <div id="listPostResponse" className="mt-4">

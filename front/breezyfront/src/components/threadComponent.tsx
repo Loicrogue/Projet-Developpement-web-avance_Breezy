@@ -10,7 +10,7 @@ function ThreadComponent({ post, allPosts, setSelectedPost, onOpenResponseModal,
             <Post
                 {...post}
                 onClick={() => setSelectedPost(post)}
-                onOpenResponseModal={() => {
+                onOpenResponse={() => {
                     setSelectedPost(post);
                     onOpenResponseModal();
                 }}

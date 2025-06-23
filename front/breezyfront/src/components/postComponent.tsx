@@ -5,7 +5,7 @@ import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 
-const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, datePost, creator, medias, onClick, onImageClick, onOpenResponseModal }) => {
+const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, datePost, creator, medias, onClick, onImageClick, onOpenResponse }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
@@ -35,6 +35,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
     }
 
     const { t } = useTranslation();
+
     return (
         <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
@@ -44,7 +45,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
                     className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover"
                     onClick={(e) => e.stopPropagation()}
                 />
-                <div className="flex flex-col w-full max-w-4xl relative">
+                <div className="flex flex-col w-full relative">
                     <button
                         className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300"
                         onClick={(e) => {
@@ -68,7 +69,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
                             {t('pages.home.middleBar.flowOfPosts.post.subscribeButton')}
                         </button>
                     </div>
-                    <div className="max-w-5xl">
+                    <div className="max-w-[90%]">
                         <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
                     </div>
                     <div
@@ -102,8 +103,9 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    onOpenResponseModal?.();
+                                    onOpenResponse?.();
                                 }}
+                                aria-label="Répondre"
                             >
                                 <ChatBubbleOvalLeftEllipsisIcon className="text-black hover:text-green-breezy size-6 cursor-pointer" />
                             </button>

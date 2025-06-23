@@ -23,10 +23,14 @@ export const usePostModals = (accessToken: string | null) => {
         setIsDetailsModalOpen(true);
     };
 
-    const openResponseModal = () => {
+    const openResponseModal = (post?: PostType) => {
+        if (post) {
+            setSelectedPost(post);
+        }
         setIsDetailsModalOpen(false);
         setIsResponseModalOpen(true);
     };
+
 
     return {
         selectedPost,

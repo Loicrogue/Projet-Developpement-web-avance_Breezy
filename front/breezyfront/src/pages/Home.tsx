@@ -177,7 +177,7 @@ const Home = () => {
                             </div>
                             <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    <PostsList posts={posts} filterCondition={showAbonnes} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} />
+                                    <PostsList posts={posts} filterCondition={showAbonnes} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
                                     {loading && <div className="text-center p-4">Chargement...</div>}
                                 </div>
                             </div>
