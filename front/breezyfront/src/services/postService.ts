@@ -1,4 +1,4 @@
-import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi } from "../api/postAPI";
+import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi, getPaginatedPostsApi } from '../api/postAPI';
 
 export async function findAllPost(accessToken: string) {
     const response = await findAllPostApi(accessToken);
@@ -12,7 +12,7 @@ export async function findAllChildrenPost(accessToken: string, id_user: string) 
 
 export async function createPost(id_parent: string | null, content: string, image: File | null, accessToken: string) {
     const response = await createPostApi(id_parent, content, image, accessToken);
-    return response;
+    return response.data;
 }
 
 export async function findPostById(accessToken: string, id_user: string) {
@@ -20,12 +20,17 @@ export async function findPostById(accessToken: string, id_user: string) {
     return response.data;
 }
 
-export async function getPostByUserId(id=-1) {
+export async function getPostByUserId(id = -1) {
     const response = await getPostByUserIdApi(id);
     return response.data;
 }
 
-export async function searchTags(query : string) {
+export async function searchTags(query: string) {
     const response = await searchTagsApi(query);
+    return response.data;
+}
+
+export async function getPaginatedPosts(limit = 20, before: string | null = null, lastId: string | null = null) {
+    const response = await getPaginatedPostsApi(limit, before, lastId);
     return response.data;
 }

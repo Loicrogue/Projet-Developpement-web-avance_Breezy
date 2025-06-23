@@ -17,4 +17,10 @@ router.get('/findPostById', isCorrectTokenMiddleWare(), postController.findPostB
 router.get('/getPostByUserId',decodeTokenMiddleware(), postController.getPostByUserId);
 router.get('/searchTags', postController.searchTags);
 
+router.get(
+  "/getPaginatedPosts",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPosts
+);
+
 export default router;  

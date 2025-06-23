@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import axios from "axios"
-dotenv.config(); 
+dotenv.config();
 
 const createPost = async (req: any, res: any) => {
     try {
@@ -124,4 +124,24 @@ const searchTags = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById}
+const getPaginatedPosts = async (req: any, res: any) => {
+  try {
+    const { limit, before, lastId } = req.query;
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPaginatedPosts`,
+      { params: { limit, before, lastId } }
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error("Erreur dans getPaginatedPosts:", err?.response?.data || err);
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la récupération paginée des posts",
+    });
+  }
+};
+
+export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById, getPaginatedPosts}

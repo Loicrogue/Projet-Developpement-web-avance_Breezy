@@ -1,62 +1,71 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
+
+// Types
+import type { profilInfos } from '../types/ProfilType';
+import type { PostType } from '../types/PostType';
+import type { FormDataPost } from '../types/FormDataPost';
+
+// Hooks custom
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
+
+// Services
 import { getProfilInfos } from '../services/profilService';
-import type { profilInfos } from '../types/ProfilType';
-import LogoComponent from '../components/logoComponent.tsx';
-import ModalComponent from '../components/ModalComponent.tsx';
-import TraductionComponent from '../components/traductionComponent.tsx';
-import ThemeComponent from '../components/themeComponent.tsx';
-import { motion } from 'framer-motion';
-import MenuComponent from '../components/menuComponent.tsx';
-import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
-import type { PostType } from '../types/PostType.ts';
-import CreatePostModal from '../components/modals/createPostModal.tsx';
+import { createPost, findPostById, getPaginatedPosts } from '../services/postService';
+
+// Components
+import LogoComponent from '../components/logoComponent';
+import ModalComponent from '../components/ModalComponent';
+import TraductionComponent from '../components/traductionComponent';
+import ThemeComponent from '../components/themeComponent';
+import MenuComponent from '../components/menuComponent';
+import CreatePostModal from '../components/modals/createPostModal';
 import Post from '../components/postComponent';
 import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
-import { useGetAllPost } from '../hooks/useGetAllPost.ts';
-import { createPost, findPostById } from '../services/postService.ts';
+import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil';
 import { SearchBar } from '../components/searchBar';
-import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
-import type { FormDataPost } from '../types/FormDataPost.ts';
-import { useTranslation } from 'react-i18next';
 
 const Home = () => {
+    // Validation et premiers accès
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+
+    // Traduction
     const { t } = useTranslation();
 
-    useEffect(() => {
-        fetchData().catch((error) => {
-            console.error(error);
-        });
-    }, []);
+    // States principaux
+    const [responseProfilInfosRegister, setResponseProfilInfosRegister] = useState<profilInfos>();
+    const [showAbonnes, setAbonnes] = useState(false);
 
-    const fetchData = async () => {
-        try {
-            const response = await getProfilInfos();
-            setresponseProfilInfosRegister(response);
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
-        }
-    };
-
-    const accessToken: string | null = localStorage.getItem('accessToken');
-    const { posts, refetch } = useGetAllPost();
-
-    const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-    const [showAbonnes, setAbonnes] = useState(false); // toggle entre flux/abonnes
+    // États modaux
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
     const [isModalOpen3, setIsModalOpen3] = useState(false);
+
+    // Post sélectionné et modaux associés
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
+    // Image sélectionnée (modal image)
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const closeImageModal = () => setSelectedImage(null);
 
+    // Token
+    const accessToken: string | null = localStorage.getItem('accessToken');
+
+    // Posts
+    const [posts, setPosts] = useState<PostType[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [before, setBefore] = useState<string | null>(null);
+    const [hasMore, setHasMore] = useState(true);
+    const [lastId, setLastId] = useState<string | null>(null);
+
+    // Formulaires
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
         image: null,
@@ -65,8 +74,85 @@ const Home = () => {
         content: '',
         image: null,
     });
-    const [selectedResultSearchBar, setselectedResultSearchBar] = useState<number>();
 
+    // Recherche
+    const [selectedResultSearchBar, setSelectedResultSearchBar] = useState<number>();
+
+    // Effet pour récupérer les infos profil au chargement
+    useEffect(() => {
+        fetchData().catch((error) => {
+            console.error(error);
+        });
+    }, []);
+
+    // Fonction de récupération des infos profil
+    const fetchData = async () => {
+        try {
+            const response = await getProfilInfos();
+            setResponseProfilInfosRegister(response);
+        } catch (error) {
+            console.error("Erreur lors de l'enregistrement :", error);
+        }
+    };
+
+    // Chargement des posts
+    const loadPosts = async () => {
+        if (loading || !hasMore) return;
+        setLoading(true);
+        try {
+            const newPosts = await getPaginatedPosts(5, before, lastId);
+
+            if (newPosts.length < 5) {
+                setHasMore(false); // plus rien à charger
+            }
+
+            if (newPosts.length > 0) {
+                const lastPost = newPosts[newPosts.length - 1];
+
+                setBefore(new Date(lastPost.datePost).toISOString());
+                setLastId(lastPost._id);
+            }
+
+            setPosts((prevPosts) => {
+                const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
+                return [...prevPosts, ...newUniquePosts];
+            });
+        } catch (error) {
+            console.error('Erreur lors du chargement des posts paginés :', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const scrollableDivRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        loadPosts();
+    }, []);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (!scrollableDivRef.current || loading || !hasMore) return;
+
+            const { scrollTop, scrollHeight, clientHeight } = scrollableDivRef.current;
+            if (scrollHeight - scrollTop <= clientHeight + 100) {
+                // 100px du bas, tu peux ajuster
+                loadPosts();
+            }
+        };
+
+        const currentDiv = scrollableDivRef.current;
+        if (currentDiv) {
+            currentDiv.addEventListener('scroll', handleScroll);
+        }
+        return () => {
+            if (currentDiv) {
+                currentDiv.removeEventListener('scroll', handleScroll);
+            }
+        };
+    }, [loading, hasMore, before]);
+
+    // Handlers pour modals et navigation post
     const backChange = async () => {
         if (selectedPost) {
             if (!accessToken) return;
@@ -87,20 +173,17 @@ const Home = () => {
         setIsResponseModalOpen(true);
     };
 
+    // Handlers formulaire création post
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
+        setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
             const { name } = e.target;
-
-            setFormData((prev) => ({
-                ...prev,
-                [name]: file,
-            }));
+            setFormData((prev) => ({ ...prev, [name]: file }));
         }
     };
 
@@ -108,17 +191,22 @@ const Home = () => {
         try {
             e.preventDefault();
             if (!accessToken) return;
-            await createPost(null, formData.content, formData.image, accessToken);
-            await refetch();
+
+            const response = await createPost(null, formData.content, formData.image, accessToken);
+            const newPost = (response as { post: PostType }).post;
+
+            setPosts((prevPosts) => [newPost, ...prevPosts]);
+
             setIsModalOpen2(false);
         } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             console.log(error);
             if (error.response) alert(error.response.data.error);
+            else alert(error.message || 'Une erreur inconnue est survenue');
         }
         setFormData({ content: '', image: null });
     };
 
+    // Handlers formulaire réponse post
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
@@ -128,36 +216,30 @@ const Home = () => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
             const { name } = e.target;
-
-            setFormDataResponse((prev) => ({
-                ...prev,
-                [name]: file,
-            }));
+            setFormDataResponse((prev) => ({ ...prev, [name]: file }));
         }
     };
 
     const handleSubmitResponsePost = async (e: React.FormEvent) => {
         try {
             e.preventDefault();
-            const accessToken: string | null = localStorage.getItem('accessToken');
             if (!accessToken) return;
             if (selectedPost) {
                 await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
-                await refetch();
                 setIsResponseModalOpen(false);
                 setIsDetailsModalOpen(true);
             }
         } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             console.log(error);
             if (error.response) alert(error.response.data.error);
         }
         setFormDataResponse({ content: '', image: null });
     };
 
+    // Handler pour la sélection dans la barre de recherche
     const handleSearchSelect = (id: number, type: string) => {
         if (type === 'user') {
-            setselectedResultSearchBar(id);
+            setSelectedResultSearchBar(id);
             setIsModalOpen3(true);
         }
     };
@@ -195,7 +277,7 @@ const Home = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto">
+                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     {posts
                                         .filter((post) => post.isPublished !== showAbonnes) // filtre en fonction de l'état
@@ -221,6 +303,7 @@ const Home = () => {
                                                 onImageClick={(imageUrl: string) => setSelectedImage(imageUrl)}
                                             />
                                         ))}
+                                    {loading && <div className="text-center p-4">Chargement...</div>}
                                 </div>
                             </div>
                         </div>

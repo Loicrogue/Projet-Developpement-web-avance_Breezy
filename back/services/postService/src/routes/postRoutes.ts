@@ -10,5 +10,6 @@ router.get('/findAllChildrenPost', postController.findAllChildrenPost);
 router.get('/findPostById', postController.findPostById);
 router.get('/getPostByUserId', postController.getPostByUserId);
 router.get('/searchTags', postController.searchTags);
+router.get('/getPaginatedPosts', postController.getPaginatedPosts);
 
 export default router;
