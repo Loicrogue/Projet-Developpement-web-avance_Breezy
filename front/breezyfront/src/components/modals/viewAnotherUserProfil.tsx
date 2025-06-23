@@ -2,9 +2,7 @@
 import { useCheckIfFirstLogin } from '../../hooks/useCheckIfFirstLogin';
 import { useState, useEffect } from 'react';
 import { getProfilInfos } from '../../services/profilService';
-import { getPostByUserId } from '../../services/postService';
 import type { profilInfos } from '../../types/ProfilType';
-import type { PostType } from '../../types/PostType';
 import React from 'react';
 import PostsList from '../PostsList.tsx';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +22,6 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
     const { t } = useTranslation();
 
     const [responseOtherProfilInfosRegister, setresponseOtherProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
 
     const {
         selectedPost,
@@ -43,16 +40,13 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
         formDataResponse,
         setFormDataResponse,
         handleSubmitResponsePost,
+        posts,
     } = usePostsLogic({ userId: idUser });
 
     const fetchData = async () => {
         try {
             const response = await getProfilInfos(idUser);
             setresponseOtherProfilInfosRegister(response);
-
-            const responsePost = await getPostByUserId(idUser);
-            console.log('newpost', responsePost);
-            setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
         }
@@ -79,16 +73,6 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
     }, []);
 
     return (
-        // <>
-        //     <div> user : {responseOtherProfilInfosRegister?.at}</div>
-        //     <div> user : {responseOtherProfilInfosRegister?.pseudo}</div>
-        //     <div>
-        //         post :{' '}
-        //         {responsePostRegister.map((post) => (
-        //             <div key={post._id}>{post.content}</div>
-        //         ))}
-        //     </div>
-        // </>
         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
             <div className="flex gap-4 flex-1  max-h-[35%]">
                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy">
@@ -121,9 +105,9 @@ const ViewAnotherUserProfil: React.FC<CreatePostModalProps> = ({ idUser }) => {
                     <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full min-w-0">{responseOtherProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
                 </div>
             </div>
-            <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
+            <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy max-h-[50vh] overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                 <div id="listPost">
-                    <PostsList posts={responsePostRegister} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
+                    <PostsList posts={posts} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
                 </div>
             </div>
             {selectedPost && (

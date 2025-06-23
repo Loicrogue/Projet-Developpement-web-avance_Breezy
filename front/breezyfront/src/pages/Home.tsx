@@ -185,19 +185,20 @@ const Home = () => {
                         <div className="flex flex-col gap-4 h-full w-[20%]">
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                 <div className="flex flex-col gap-4 flex-grow">
-                                    <div className="flex justify-between items-center">
-                                        <div className="flex">
-                                            <img
-                                                src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
-                                                alt="Profile"
-                                                className="bg-green-breezy w-25 h-25 rounded-full object-cover"
-                                            />
-                                            <div className="flex flex-col ms-5 mt-5">
-                                                <span className="text-3xl">{responseProfilInfosRegister?.pseudo}</span>
-                                                <span>@{responseProfilInfosRegister?.at}</span>
-                                            </div>
-                                        </div>
+                                    <div className="flex flex-col items-start mt-2 px-3">
+                                        <img
+                                            src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
+                                            alt="Profile"
+                                            className="bg-green-breezy w-24 h-24 rounded-full object-cover"
+                                        />
+                                        <span className="text-xl font-semibold mt-3 max-w-full" title={responseProfilInfosRegister?.pseudo}>
+                                            {responseProfilInfosRegister?.pseudo}
+                                        </span>
+                                        <span className="text-sm text-gray-500 max-w-full" title={responseProfilInfosRegister?.at}>
+                                            @{responseProfilInfosRegister?.at}
+                                        </span>
                                     </div>
+
                                     <div className="flex justify-start space-x-10 text-md px-3">
                                         <div>
                                             {t('pages.home.rightSideBar.profilBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
@@ -207,8 +208,8 @@ const Home = () => {
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
-                                        {responseProfilInfosRegister?.bio && responseProfilInfosRegister.bio.length > 150
-                                            ? responseProfilInfosRegister.bio.slice(0, 150) + '...'
+                                        {responseProfilInfosRegister?.bio && responseProfilInfosRegister.bio.length > 75
+                                            ? responseProfilInfosRegister.bio.slice(0, 75) + '...'
                                             : responseProfilInfosRegister?.bio}
                                     </div>
                                 </div>
@@ -279,7 +280,7 @@ const Home = () => {
                     )}
 
                     {isModalOpen3 && selectedResultSearchBar && (
-                        <ModalComponent isOpen={isModalOpen3} height="75%" width="75%" onClose={() => setIsModalOpen3(false)}>
+                        <ModalComponent isOpen={isModalOpen3} height="90%" width="90%" onClose={() => setIsModalOpen3(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>

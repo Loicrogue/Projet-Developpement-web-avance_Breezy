@@ -95,56 +95,56 @@ const Profil = () => {
                     <div className="flex h-full">
                         <MenuComponent onParametersClick={() => setIsModalOpen(true)} />
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
-                            <div className="flex gap-4 flex-1  max-h-[35%]">
-                                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy">
-                                    <div className="flex justify-between items-center">
-                                        <div className="flex">
-                                            <img
-                                                src={responseProfilInfosRegister && responseProfilInfosRegister.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
-                                                alt="Profile"
-                                                className="bg-green-breezy w-25 h-25 rounded-full object-cover"
-                                            />
-                                            <div className="flex flex-col ms-5 mt-5">
-                                                <span className="text-3xl ">{responseProfilInfosRegister?.pseudo}</span>
-                                                <span>@{responseProfilInfosRegister?.at}</span>
-                                            </div>
-                                        </div>
-                                        <button
-                                            className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-start text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300"
-                                            onClick={() => setIsModalOpen2(true)}
-                                        >
-                                            {t('pages.profil.middleBar.firstTopBox.modifyProfil')}
-                                        </button>
-                                    </div>
-                                    <div className="flex justify-start text-breezy space-x-10 text-md px-3">
-                                        <div>
-                                            {t('pages.profil.middleBar.firstTopBox.following')}
-                                            <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
-                                        </div>
-                                        <div>
-                                            {t('pages.profil.middleBar.firstTopBox.followers')}
-                                            <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy max-h-[35%]">
+                                <div className="flex justify-between items-center">
+                                    <div className="flex">
+                                        <img
+                                            src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
+                                            alt="Profile"
+                                            className="bg-green-breezy size-22 rounded-full object-cover"
+                                        />
+                                        <div className="flex flex-col ms-5 mt-5">
+                                            <span className="text-2xl font-bold">{responseProfilInfosRegister?.pseudo}</span>
+                                            <span className="text-sm text-gray-500 max-w-full">@{responseProfilInfosRegister?.at}</span>
                                         </div>
                                     </div>
-                                    <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
-                                </div>
-                                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between overflow-hidden">
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-start text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300"
+                                        onClick={() => setIsModalOpen2(true)}
+                                    >
+                                        {t('pages.profil.middleBar.firstTopBox.modifyProfil')}
+                                    </button>
+                                </div>
+
+                                <div className="flex justify-start text-breezy space-x-10 text-sm px-3">
+                                    <div>
+                                        {t('pages.profil.middleBar.firstTopBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                    </div>
+                                    <div>
+                                        {t('pages.profil.middleBar.firstTopBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                    </div>
+                                </div>
+                                <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full text-sm min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
+                                <div className="flex justify-end px-3 gap-3">
+                                    <button
+                                        className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
+      ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(false)}
+                                        style={{ minWidth: '110px' }}
                                     >
                                         {t('pages.profil.middleBar.secondTopBox.postedStateButton')}
                                     </button>
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
-                                        ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
+      ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(true)}
+                                        style={{ minWidth: '110px' }}
                                     >
                                         {t('pages.profil.middleBar.secondTopBox.draftStateButton')}
                                     </button>
                                 </div>
                             </div>
+
                             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     <PostsList posts={posts} filterCondition={showBrouillon} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />

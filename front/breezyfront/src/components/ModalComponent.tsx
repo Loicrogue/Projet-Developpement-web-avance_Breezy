@@ -7,9 +7,10 @@ interface ModalProps {
     width?: string;
     onClose: () => void;
     children: React.ReactNode;
+    canScroll?: boolean;
 }
 
-const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = '95%', onClose, children }) => {
+const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = '95%', onClose, children, canScroll = true }) => {
     const modalRef = useRef<HTMLDivElement>(null);
     const [mouseDownOutside, setMouseDownOutside] = useState(false);
 
@@ -37,7 +38,7 @@ const ModalComponent: React.FC<ModalProps> = ({ isOpen, height = '90%', width = 
                         <XMarkIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:bg-green-breezy hover:text-child-container-breezy bg-child-container-breezy transition duration-300" />
                     </button>
                 </div>
-                <div className="p-4 overflow-y-auto flex-1 ml-4 mr-4">
+                <div className={`p-4 ${canScroll ? 'overflow-y-auto' : ''} flex-1 ml-4 mr-4`}>
                     <div className="space-y-4">{children}</div>
                 </div>
             </div>

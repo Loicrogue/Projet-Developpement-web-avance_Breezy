@@ -37,7 +37,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
     const { t } = useTranslation();
 
     return (
-        <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
+        <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl" onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
                 <img
                     src={creator && creator.profilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.profilPicture : ''}
@@ -58,7 +58,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
                         <span className="text-xl font-semibold">{creator.pseudo}</span>
                         <span className="text-sm text-gray-500">{datePostFormatted}</span>
                     </div>
-                    <div className="flex items-center mt-1">
+                    <div className="flex items-center">
                         <span className="text-sm text-gray-500">@{creator.at}</span>
                         <button
                             className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300"
@@ -69,8 +69,8 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, nbLike, da
                             {t('pages.home.middleBar.flowOfPosts.post.subscribeButton')}
                         </button>
                     </div>
-                    <div className="max-w-[90%]">
-                        <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
+                    <div className="max-w-[90%] mt-1">
+                        <span className="text-base break-words whitespace-pre-wrap">{content}</span>
                     </div>
                     <div
                         className="mt-3 grid gap-2"
