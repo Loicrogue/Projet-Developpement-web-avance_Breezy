@@ -24,7 +24,7 @@ export function useSearch(written: string, target: Target) {
             if (target.tags) {
                 resultsTags = await searchTags(written);
             }
-            console.log(resultsTags)
+
             setSearchResults([...resultsUsers, ...resultsTags.tags].slice(0, 6));
         };
         if (written.trim() === '') {

@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 
 echo.
 echo === Recherche des processus utilisant les ports 8070, 8080, 8081, 8082 ===
-set PORTS=8071 8080 8082 8083 8086
+set PORTS=8071 8080 8082 8083 8086 8087
 
 for %%P in (%PORTS%) do (
     echo.
@@ -30,6 +30,8 @@ timeout /t 1 >nul
 start cmd /k "cd .\back\services\userService && npm start"
 timeout /t 1 >nul
 start cmd /k "cd .\back\services\profilService && npm start"
+timeout /t 1 >nul
+start cmd /k "cd .\back\services\messageService && npm start"
 timeout /t 1 >nul
 start cmd /k "cd .\back\API && npm start"
 timeout /t 1 >nul

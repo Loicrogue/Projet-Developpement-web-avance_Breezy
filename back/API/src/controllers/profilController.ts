@@ -30,4 +30,49 @@ const updateProfil = async (req: any, res: any) => {
     }
 };
 
-export default {getProfilInfos, updateProfil};
+const createConv = async (req: any, res: any) => {
+    try {
+
+        const targetUserId = req.body.targetUser;
+        const currentUserId =  req.decodeToken.id_authentication;
+        const targetUserInfos = await axios.get(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
+            {params: {id_authentication : targetUserId}});
+            
+        const currentUserInfos = await axios.get(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
+            {params: {id_authentication : currentUserId}});
+        
+        const bodyToSend: any = {
+            ...{targetUser: {
+                id_user: targetUserId,
+                at: targetUserInfos.data.at,
+                profilPicture: targetUserInfos.data.pp,
+                pseudo: targetUserInfos.data.pseudo,
+            },
+            currentUser: {
+                id_user: currentUserId,
+                at: currentUserInfos.data.at,
+                profilPicture: currentUserInfos.data.pp,
+                pseudo: currentUserInfos.data.pseudo,
+            }}
+        };
+
+        const result = await axios.post(
+            `${process.env.LINK_PROFIL_SERVICE}/profil/createConv`,
+            bodyToSend,
+            {
+                headers: {
+                    Authorization: req.headers.authorization,
+                    'Content-Type': 'application/json',
+                },
+            }
+        );
+        res.status(200).json(result.data.conv);
+    } catch (err: any) {
+        console.error("Erreur dans createMessage:", err?.response?.data || err.message || err);
+        res.status(500).json({
+            error: err?.response?.data?.error || "Erreur serveur lors de la création de la conversation",
+        });
+    }
+};
+
+export default {getProfilInfos, updateProfil, createConv};

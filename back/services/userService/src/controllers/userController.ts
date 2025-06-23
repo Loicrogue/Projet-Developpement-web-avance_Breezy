@@ -3,6 +3,7 @@ import { Op, literal } from "sequelize";
 
 const createUser = async(req: any, res: any) => {
     try{
+
         await userDB.create({
             id_user: req.body.id_authentication,
             pathProfilPicture: null,

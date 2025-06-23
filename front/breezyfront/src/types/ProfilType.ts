@@ -1,3 +1,14 @@
+import type { LinkedUser } from "./LinkedUserType";
+import React from "react";
+
+export interface convType {
+    _id: string;
+    lastMessage: string;
+    seen: boolean;
+    targetUser: LinkedUser;
+    onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+}
+
 export interface profilInfos {
     pseudo: string;
     at: string;
@@ -6,5 +17,5 @@ export interface profilInfos {
     nbSubcriber: number;
     nbFollower: number;
     followers: string[];
-    conversations: string[];
+    conversations: convType[];
 }

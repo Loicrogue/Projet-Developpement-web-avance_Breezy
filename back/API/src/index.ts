@@ -4,11 +4,12 @@ import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import compression from "compression";
 import cors from "cors";
-import authRoutes from "./routes/authRoutes"
-import userRoutes from "./routes/userRoutes"
-import postRoutes from "./routes/postRoutes"
-import profilRoutes from "./routes/profilRoutes"
-import morgan from "morgan"
+import authRoutes from "./routes/authRoutes";
+import userRoutes from "./routes/userRoutes";
+import postRoutes from "./routes/postRoutes";
+import profilRoutes from "./routes/profilRoutes";
+import messageRoutes from "./routes/messageRoutes";
+import morgan from "morgan";
 import path from "path";
 
 const app = express();
@@ -27,6 +28,7 @@ app.use('/auth', authRoutes);
 app.use('/user', userRoutes);
 app.use('/post', postRoutes);
 app.use('/profil', profilRoutes);
+app.use('/message', messageRoutes);
 
 const server = http.createServer(app);
 server.listen(8071, () => {

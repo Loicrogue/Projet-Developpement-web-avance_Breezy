@@ -1,14 +1,10 @@
-import { getProfilInfosApi, updateProfilApi } from "../api/profilApi";
+import { getProfilInfosApi, updateProfilApi, createConvApi } from "../api/profilApi";
 import type { profilInfos } from "../types/ProfilType";
-import type { getProfilInfosResponse } from "../api/profilApi";
 
-
-export async function getProfilInfos(id=-1) : Promise<getProfilInfosResponse | undefined> {
+export async function getProfilInfos(id=-1) : Promise<profilInfos> {
     const accessToken: string | null = localStorage.getItem('accessToken');
-    if(!accessToken) return;
-
     const response = await getProfilInfosApi(accessToken, id);
-    const data: getProfilInfosResponse = response.data;
+    const data: profilInfos = response.data;
     return data;
 }
 
@@ -19,4 +15,7 @@ export async function updateProfil(formData: { [key: string]: string }): Promise
     return {profilInfos: data,status: response.status};
 }
 
-
+export async function createConv(targerUser : number) { 
+    const response = await createConvApi(targerUser);
+    return response.data;
+}

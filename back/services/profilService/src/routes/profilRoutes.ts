@@ -8,5 +8,6 @@ router.post('/createProfil', requiredFieldBody(["id_authentication"]), profilCon
 router.put('/saveProfilInfos', requiredFieldBody(["id_authentication", "pseudo", "at", "bio", "adress", "birthday"]), profilController.saveProfilInfos);
 router.get('/getProfilInfos', profilController.getProfilInfos);
 router.put('/updateProfil', profilController.updateProfil);
+router.post('/createConv', requiredFieldBody(["currentUser", "targetUser"]), profilController.createConv);
 
 export default router;

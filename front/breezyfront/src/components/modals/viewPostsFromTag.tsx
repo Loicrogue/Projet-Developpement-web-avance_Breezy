@@ -26,7 +26,7 @@ const ViewPostsFromTag: React.FC<ViewPostsFromTagProps> = ({ name }) => {
                 setresponsePostsFromTag(response.posts);
             }
             getResults();
-            console.log("name:", responsePostsFromTag);
+
 
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);

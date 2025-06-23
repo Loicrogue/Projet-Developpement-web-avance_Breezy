@@ -19,7 +19,7 @@ const linkedUserSchema = new mongoose.Schema({
     },
 }); 
 
-const conversationSchema = new mongoose.Schema({
+const MessageSchema = new mongoose.Schema({
     lastMessage: {
         type: String,
         required: false
@@ -28,7 +28,7 @@ const conversationSchema = new mongoose.Schema({
         type: Boolean,
         required: false
     },
-    Messager: {
+    targetUser: {
         type: linkedUserSchema,
         required: false
     },
@@ -52,7 +52,7 @@ const ProfilSchema = new mongoose.Schema({
         required: true
     },
     conversations: {
-        type: [conversationSchema],
+        type: [MessageSchema],
         required: true
     },
     pseudo: {
