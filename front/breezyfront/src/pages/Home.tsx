@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
 
 // Types
-import type { profilInfos } from '../types/ProfilType';
 import type { PostType } from '../types/PostType';
 import type { FormDataPost } from '../types/FormDataPost';
 
@@ -13,8 +12,7 @@ import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 
 // Services
-import { getProfilInfos } from '../services/profilService';
-import { createPost, findPostById, getPaginatedPosts } from '../services/postService';
+import { createPost } from '../services/postService';
 
 // Components
 import LogoComponent from '../components/logoComponent';
@@ -23,11 +21,12 @@ import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
 import MenuComponent from '../components/menuComponent';
 import CreatePostModal from '../components/modals/createPostModal';
-import Post from '../components/postComponent';
 import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil';
 import { SearchBar } from '../components/searchBar';
+import PostsList from '../components/PostsList.tsx';
+import { usePostsLogic } from '../hooks/usePostsLogic.ts';
 
 const Home = () => {
     // Validation et premiers accès
@@ -37,141 +36,44 @@ const Home = () => {
     // Traduction
     const { t } = useTranslation();
 
+    const {
+        isModalOpen,
+        setIsModalOpen,
+        isModalOpen2,
+        setIsModalOpen2,
+        selectedImage,
+        setSelectedImage,
+        closeImageModal,
+        accessToken,
+        selectedPost,
+        setSelectedPost,
+        isDetailsModalOpen,
+        setIsDetailsModalOpen,
+        isResponseModalOpen,
+        setIsResponseModalOpen,
+        backChange,
+        openDetailsModal,
+        openResponseModal,
+        posts,
+        setPosts,
+        loading,
+        formDataResponse,
+        setFormDataResponse,
+        scrollableDivRef,
+        handleSubmitResponsePost,
+        fetchData,
+        responseProfilInfosRegister
+    } = usePostsLogic();
+
     // States principaux
-    const [responseProfilInfosRegister, setResponseProfilInfosRegister] = useState<profilInfos>();
     const [showAbonnes, setAbonnes] = useState(false);
 
-    // États modaux
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isModalOpen2, setIsModalOpen2] = useState(false);
     const [isModalOpen3, setIsModalOpen3] = useState(false);
 
-    // Post sélectionné et modaux associés
-    const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
-    const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
-    const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
-
-    // Image sélectionnée (modal image)
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
-    const closeImageModal = () => setSelectedImage(null);
-
-    // Token
-    const accessToken: string | null = localStorage.getItem('accessToken');
-
-    // Posts
-    const [posts, setPosts] = useState<PostType[]>([]);
-    const [loading, setLoading] = useState(false);
-    const [before, setBefore] = useState<string | null>(null);
-    const [hasMore, setHasMore] = useState(true);
-    const [lastId, setLastId] = useState<string | null>(null);
-
-    // Formulaires
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
         image: null,
     });
-    const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
-        content: '',
-        image: null,
-    });
-
-    // Recherche
-    const [selectedResultSearchBar, setSelectedResultSearchBar] = useState<number>();
-
-    // Effet pour récupérer les infos profil au chargement
-    useEffect(() => {
-        fetchData().catch((error) => {
-            console.error(error);
-        });
-    }, []);
-
-    // Fonction de récupération des infos profil
-    const fetchData = async () => {
-        try {
-            const response = await getProfilInfos();
-            setResponseProfilInfosRegister(response);
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
-        }
-    };
-
-    // Chargement des posts
-    const loadPosts = async () => {
-        if (loading || !hasMore) return;
-        setLoading(true);
-        try {
-            const newPosts = await getPaginatedPosts(5, before, lastId);
-
-            if (newPosts.length < 5) {
-                setHasMore(false); // plus rien à charger
-            }
-
-            if (newPosts.length > 0) {
-                const lastPost = newPosts[newPosts.length - 1];
-
-                setBefore(new Date(lastPost.datePost).toISOString());
-                setLastId(lastPost._id);
-            }
-
-            setPosts((prevPosts) => {
-                const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
-                return [...prevPosts, ...newUniquePosts];
-            });
-        } catch (error) {
-            console.error('Erreur lors du chargement des posts paginés :', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const scrollableDivRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        loadPosts();
-    }, []);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (!scrollableDivRef.current || loading || !hasMore) return;
-
-            const { scrollTop, scrollHeight, clientHeight } = scrollableDivRef.current;
-            if (scrollHeight - scrollTop <= clientHeight + 100) {
-                // 100px du bas, tu peux ajuster
-                loadPosts();
-            }
-        };
-
-        const currentDiv = scrollableDivRef.current;
-        if (currentDiv) {
-            currentDiv.addEventListener('scroll', handleScroll);
-        }
-        return () => {
-            if (currentDiv) {
-                currentDiv.removeEventListener('scroll', handleScroll);
-            }
-        };
-    }, [loading, hasMore, before]);
-
-    // Handlers pour modals et navigation post
-    const backChange = async () => {
-        if (selectedPost) {
-            if (!accessToken) return;
-            setSelectedPost(await findPostById(accessToken, selectedPost?.id_parent));
-        } else {
-            setIsDetailsModalOpen(false);
-        }
-    };
-
-    const openDetailsModal = (e: React.MouseEvent<HTMLElement>, post: PostType) => {
-        e.stopPropagation();
-        setSelectedPost(post);
-        setIsDetailsModalOpen(true);
-    };
-
-    const openResponseModal = () => {
-        setIsDetailsModalOpen(false);
-        setIsResponseModalOpen(true);
-    };
 
     // Handlers formulaire création post
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -186,6 +88,18 @@ const Home = () => {
             setFormData((prev) => ({ ...prev, [name]: file }));
         }
     };
+
+    // Recherche
+    const [selectedResultSearchBar, setSelectedResultSearchBar] = useState<number>();
+
+    // Effet pour récupérer les infos profil au chargement
+    useEffect(() => {
+        fetchData().catch((error) => {
+            console.error(error);
+        });
+    }, []);
+
+    // Fonction de récupération des infos profil
 
     const handleSubmit = async (e: React.FormEvent) => {
         try {
@@ -218,22 +132,6 @@ const Home = () => {
             const { name } = e.target;
             setFormDataResponse((prev) => ({ ...prev, [name]: file }));
         }
-    };
-
-    const handleSubmitResponsePost = async (e: React.FormEvent) => {
-        try {
-            e.preventDefault();
-            if (!accessToken) return;
-            if (selectedPost) {
-                await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
-                setIsResponseModalOpen(false);
-                setIsDetailsModalOpen(true);
-            }
-        } catch (error: any) {
-            console.log(error);
-            if (error.response) alert(error.response.data.error);
-        }
-        setFormDataResponse({ content: '', image: null });
     };
 
     // Handler pour la sélection dans la barre de recherche
@@ -279,30 +177,7 @@ const Home = () => {
                             </div>
                             <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    {posts
-                                        .filter((post) => post.isPublished !== showAbonnes) // filtre en fonction de l'état
-                                        .map((post) => (
-                                            <Post
-                                                key={post._id}
-                                                _id={post._id}
-                                                id_parent={post.id_parent}
-                                                id_user={post.id_user}
-                                                content={post.content}
-                                                tags={post.tags}
-                                                mentions={post.mentions}
-                                                nbLike={post.nbLike}
-                                                datePost={post.datePost}
-                                                dateLastModif={post.dateLastModif}
-                                                isPublished={post.isPublished}
-                                                creator={post.creator}
-                                                medias={post.medias}
-                                                reports={post.reports}
-                                                onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                                    openDetailsModal(e, post);
-                                                }}
-                                                onImageClick={(imageUrl: string) => setSelectedImage(imageUrl)}
-                                            />
-                                        ))}
+                                    <PostsList posts={posts} filterCondition={showAbonnes} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} />
                                     {loading && <div className="text-center p-4">Chargement...</div>}
                                 </div>
                             </div>
@@ -347,7 +222,6 @@ const Home = () => {
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
                         </div>
                     </div>
-
                     <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
@@ -396,20 +270,20 @@ const Home = () => {
                         </ModalComponent>
                     )}
 
+                    {selectedImage && (
+                        <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
+                            <div className="flex justify-center items-center w-full h-full">
+                                <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
+                            </div>
+                        </ModalComponent>
+                    )}
+
                     {isModalOpen3 && selectedResultSearchBar && (
                         <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
                             <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
-                        </ModalComponent>
-                    )}
-
-                    {selectedImage && (
-                        <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
-                            <div className="flex justify-center items-center w-full h-full">
-                                <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
-                            </div>
                         </ModalComponent>
                     )}
                 </motion.div>
