@@ -279,7 +279,7 @@ const Home = () => {
                     )}
 
                     {isModalOpen3 && selectedResultSearchBar && (
-                        <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                        <ModalComponent isOpen={isModalOpen3} height="75%" width="75%" onClose={() => setIsModalOpen3(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>

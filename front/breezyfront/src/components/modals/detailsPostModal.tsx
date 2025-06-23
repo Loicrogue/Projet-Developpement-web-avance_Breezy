@@ -2,7 +2,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { PostType } from '../../types/PostType';
 import Post from '../postComponent';
 import { useGetAllChildrenPost } from '../../hooks/useGetAllChildrenPost';
-import { ArrowUturnLeftIcon } from '@heroicons/react/24/solid';
+import { ArrowUpIcon } from '@heroicons/react/24/solid';
 import ModalComponent from '../ModalComponent'; // Assure-toi que le chemin est bon
 import ThreadComponent from '../threadComponent';
 
@@ -42,7 +42,7 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, setSelectedPo
             {postType.id_parent && (
                 <div className="absolute top-2 left-2 ms-10 text-gray-500 hover:text-black">
                     <button onClick={backChange}>
-                        <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:bg-green-breezy hover:text-child-container-breezy bg-child-container-breezy transition duration-300" />
+                        <ArrowUpIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:bg-green-breezy hover:text-child-container-breezy bg-child-container-breezy transition duration-300" />
                     </button>
                 </div>
             )}

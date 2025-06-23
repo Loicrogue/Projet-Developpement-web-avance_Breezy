@@ -1,11 +1,11 @@
-﻿import type { PostsListProps } from '../types/PostsList';
-import Post from './postComponent';
+﻿import Post from './postComponent.tsx';
+import type { PostsListProps } from '../types/PostsList.ts';
 
 export default function PostsList({ posts, filterCondition, onOpenDetails, onImageClick }: PostsListProps) {
     return (
         <>
             {posts
-                .filter((post) => post.isPublished !== filterCondition)
+                .filter((post) => filterCondition === undefined || post.isPublished !== filterCondition)
                 .map((post) => (
                     <Post key={post._id} {...post} onClick={(e) => onOpenDetails(e, post)} onImageClick={onImageClick} />
                 ))}

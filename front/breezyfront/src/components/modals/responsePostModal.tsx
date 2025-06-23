@@ -15,7 +15,7 @@ type ModalProps = {
     handleChangeImg: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 };
 
-function ResponsePostModal({ isOpen, onClose, postType, formData, handleChange, handleSubmit, handleChangeImg }: ModalProps) {
+function ResponsePostModal({ isOpen, postType, formData, handleChange, handleSubmit, handleChangeImg }: ModalProps) {
     if (!isOpen) return null;
 
     const fields: FieldProps[] = [
@@ -60,11 +60,6 @@ function ResponsePostModal({ isOpen, onClose, postType, formData, handleChange, 
             />
             <div id="formPost">
                 <FormComponent showTitle={false} title="Post" formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
-            </div>
-            <div id="buttons">
-                <div id="buttonClose">
-                    <button onClick={onClose}>close</button>
-                </div>
             </div>
         </div>
     );
