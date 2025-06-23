@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 // Hooks custom
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
+import { useDecodeToken } from '../hooks/useGetDecodeToken';
 
 // Components
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
@@ -22,6 +23,7 @@ const Profil = () => {
     // Validation et premiers accès
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+    const user = useDecodeToken();
 
     // Traduction
     const { t } = useTranslation();
@@ -49,8 +51,8 @@ const Profil = () => {
         scrollableDivRef,
         handleSubmitResponsePost,
         fetchData,
-        responseProfilInfosRegister
-    } = usePostsLogic();
+        responseProfilInfosRegister,
+    } = usePostsLogic({ userId: user.connectedUser?.id_authentication });
 
     // States principaux
     const [showBrouillon, setShowBrouillon] = useState(false);

@@ -1,18 +1,19 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { getProfilInfos } from '../services/profilService';
-import { createPost, getPaginatedPosts } from '../services/postService';
+import { createPost, getPaginatedPosts, getPaginatedPostsByUser } from '../services/postService';
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
 import type { FormDataPost } from '../types/FormDataPost';
 import type { profilInfos } from '../types/ProfilType.ts';
 
-export function usePostsLogic() {
-    // États modaux
+export function usePostsLogic(options?: { userId?: number }) {
+    // ID utilisateur pour filtrer (profil)
+    const userId = options?.userId ?? 0;
+
+    // Modals
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
-
-    // Image sélectionnée (modal image)
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const closeImageModal = () => setSelectedImage(null);
 
@@ -22,37 +23,54 @@ export function usePostsLogic() {
     const { selectedPost, setSelectedPost, isDetailsModalOpen, setIsDetailsModalOpen, isResponseModalOpen, setIsResponseModalOpen, backChange, openDetailsModal, openResponseModal } =
         usePostModals(accessToken);
 
+    // Profil infos
     const [responseProfilInfosRegister, setProfilInfos] = useState<profilInfos | null>(null);
 
-    // Posts
+    // Posts & pagination
     const [posts, setPosts] = useState<PostType[]>([]);
     const [loading, setLoading] = useState(false);
     const [before, setBefore] = useState<string | null>(null);
-    const [hasMore, setHasMore] = useState(true);
     const [lastId, setLastId] = useState<string | null>(null);
+    const [hasMore, setHasMore] = useState(true);
 
+    // Formulaire réponse
     const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
         content: '',
         image: null,
     });
 
-    // Référence pour le scroll infini
+    // Scroll infini
     const scrollableDivRef = useRef<HTMLDivElement>(null);
 
-    // Chargement des posts
-    const loadPosts = async () => {
-        if (loading || !hasMore) return;
-        setLoading(true);
-        try {
-            const newPosts = await getPaginatedPosts(5, before, lastId);
+    // Réinitialiser pagination si userId change
+    useEffect(() => {
+        setPosts([]);
+        setBefore(null);
+        setLastId(null);
+        setHasMore(true);
+    }, [userId]);
 
-            if (newPosts.length < 5) {
-                setHasMore(false);
-            }
+    // Choix dynamique de la méthode d’API
+    const fetchPage = async () => {
+        if (userId === 0) {
+            return getPaginatedPosts(5, before, lastId);
+        } else {
+            return getPaginatedPostsByUser(userId, 5, before, lastId);
+        }
+    };
+
+    // Chargement paginé des posts
+    const loadPosts = async () => {
+        if (loading || !hasMore || userId === undefined) return;
+        setLoading(true);
+
+        try {
+            const newPosts = await fetchPage();
+
+            if (newPosts.length < 5) setHasMore(false);
 
             if (newPosts.length > 0) {
                 const lastPost = newPosts[newPosts.length - 1];
-
                 setBefore(new Date(lastPost.datePost).toISOString());
                 setLastId(lastPost._id);
             }
@@ -69,13 +87,15 @@ export function usePostsLogic() {
     };
 
     useEffect(() => {
-        loadPosts().catch(console.error);
-    }, []);
+        if (userId !== undefined) {
+            loadPosts().catch(console.error);
+        }
+    }, [userId]);
 
+    // Scroll infini
     useEffect(() => {
         const handleScroll = () => {
             if (!scrollableDivRef.current || loading || !hasMore) return;
-
             const { scrollTop, scrollHeight, clientHeight } = scrollableDivRef.current;
             if (scrollHeight - scrollTop <= clientHeight + 100) {
                 loadPosts().catch(console.error);
@@ -86,6 +106,7 @@ export function usePostsLogic() {
         if (currentDiv) {
             currentDiv.addEventListener('scroll', handleScroll);
         }
+
         return () => {
             if (currentDiv) {
                 currentDiv.removeEventListener('scroll', handleScroll);
@@ -93,23 +114,25 @@ export function usePostsLogic() {
         };
     }, [loading, hasMore, before]);
 
+    // Soumission réponse
     const handleSubmitResponsePost = async (e: React.FormEvent) => {
         try {
             e.preventDefault();
-            if (!accessToken) return;
-            if (selectedPost) {
-                await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
-                setIsResponseModalOpen(false);
-                setIsDetailsModalOpen(true);
-            }
+            if (!accessToken || !selectedPost) return;
+
+            await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
+
+            setIsResponseModalOpen(false);
+            setIsDetailsModalOpen(true);
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
         }
+
         setFormDataResponse({ content: '', image: null });
     };
 
-    // Exemple fetchData qui peut être utilisé côté Profil
+    // Récupération des infos profil (profil page)
     const fetchData = async () => {
         try {
             const data = await getProfilInfos();
@@ -156,6 +179,6 @@ export function usePostsLogic() {
         scrollableDivRef,
         handleSubmitResponsePost,
         fetchData,
-        responseProfilInfosRegister
+        responseProfilInfosRegister,
     };
 }

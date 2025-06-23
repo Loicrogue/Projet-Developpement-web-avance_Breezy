@@ -39,4 +39,13 @@ const searchUsers = async (req: any, res: any) => {
     }
 };
 
-export default {saveUserInfos, checkIfFirstLogin, searchUsers};
+const decodeToken = async (req: any, res: any) => {
+  try{
+    res.status(200).json(req.decodeToken);
+  }
+  catch(err: any){
+    res.status(500).json(err.response.data);
+  }
+};
+
+export default {saveUserInfos, checkIfFirstLogin, searchUsers, decodeToken};

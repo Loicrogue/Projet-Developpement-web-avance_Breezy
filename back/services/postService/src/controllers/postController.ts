@@ -150,6 +150,44 @@ const getPaginatedPosts = async (req: any, res: any) => {
   }
 };
 
+const getPaginatedPostsByUser = async (req: any, res: any) => {
+  console.log("Entrée dans getPaginatedPostsByUser");
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const before = req.query.before;
+    const lastId = req.query.lastId;
+    const id_user = req.query.id_user;
+
+    if (!id_user) {
+      return res.status(400).json({ message: "Paramètre 'id_user' requis" });
+    }
+
+    // Construire la requête avec $and
+    const query: any = {
+      $and: [{ id_parent: null }, { "creator.id_user": id_user }],
+    };
+
+    if (before && lastId) {
+      const beforeDate = new Date(before);
+      query.$and.push({
+        $or: [
+          { datePost: { $lt: beforeDate } },
+          { datePost: beforeDate, _id: { $lt: lastId } },
+        ],
+      });
+    }
+
+    const posts = await Post.find(query)
+      .sort({ datePost: -1, _id: -1 })
+      .limit(limit);
+
+    res.status(200).json(posts);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -158,4 +196,5 @@ export default {
   searchTags,
   findPostById,
   getPaginatedPosts,
+  getPaginatedPostsByUser,
 };

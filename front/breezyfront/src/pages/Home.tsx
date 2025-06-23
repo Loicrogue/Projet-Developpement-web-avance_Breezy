@@ -62,8 +62,8 @@ const Home = () => {
         scrollableDivRef,
         handleSubmitResponsePost,
         fetchData,
-        responseProfilInfosRegister
-    } = usePostsLogic();
+        responseProfilInfosRegister,
+    } = usePostsLogic({ userId: 0 });
 
     // States principaux
     const [showAbonnes, setAbonnes] = useState(false);
