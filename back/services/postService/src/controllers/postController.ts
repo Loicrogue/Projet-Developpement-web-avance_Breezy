@@ -1,4 +1,5 @@
 import Post from "../models/postModel";
+import LikesPost from "../models/likesPostModel";
 
 const createPost = async (req: any, res: any) => {
   try {
@@ -123,18 +124,18 @@ const findPostById = async (req: any, res: any) => {
 };
 
 const toggleLike = async (req: any, res: any) => {
-  const { postId, increment } = req.body;
-  const post = await Post.findById(postId);
-  if (!post) return res.status(404).json({ message: "Post not found" });
+    const { postId, increment } = req.body;
+    const post = await Post.findById(postId);
+    if (!post) return res.status(404).json({ message: "Post not found" });
 
-  if (increment) {
-    post.nbLike += 1;
-  } else {
-    post.nbLike -= 1;
-  }
+    if (increment) {
+        post.nbLike += 1;
+    } else {
+        post.nbLike -= 1;
+    }
 
-  await post.save();
-  res.json({ nbLike: post.nbLike });
+    await post.save();
+    res.json({ nbLike: post.nbLike });
 };
 
 export default {
