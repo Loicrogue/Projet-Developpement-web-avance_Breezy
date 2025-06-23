@@ -11,4 +11,6 @@ router.get('/findPostById', postController.findPostById);
 router.get('/getPostByUserId', postController.getPostByUserId);
 router.get('/searchTags', postController.searchTags);
 
+router.post('/post/likePost', postController.toggleLike);
+
 export default router;

@@ -66,3 +66,17 @@ export const findPostByIdApi = (accessToken:  string, id_user: string) => {
       }
   });
 }
+
+export const likePostApi = (postId: string, increment: boolean, accessToken: string) => {
+    return client.get('post/likePost', {
+        params: {
+            _id: postId,
+            increment: increment,
+            accessToken: accessToken
+        },
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+        }
+    });
+};

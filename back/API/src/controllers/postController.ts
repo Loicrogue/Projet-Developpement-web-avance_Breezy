@@ -124,4 +124,18 @@ const searchTags = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById}
+const toggleLike = async(req: any, res: any) => {
+    try {
+        const result = await axios.post(
+            `${process.env.LINK_POST_SERVICE}/post/likePost`,
+            req.body,
+            { headers: req.headers }
+        );
+        res.status(200).json(result.data);
+    } catch (err) {
+        res.status(500).json(err?.response?.data || err.message || err);
+    }
+};
+
+
+export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById, toggleLike}

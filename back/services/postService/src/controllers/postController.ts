@@ -119,4 +119,21 @@ const findPostById = async(req: any, res: any) => {
     }
 };
 
-export default { createPost, findAllPost, getPostByUserId, findAllChildrenPost, searchTags, findPostById };
+const toggleLike = async (req: any, res: any) => {
+  const { postId } = req.params;
+  const userId = req.body.userId;
+
+  const post = await Post.findById(postId);
+  if (!post) return res.status(404).json({ message: 'Post not found' });
+    const increment = req.body.increment;
+    if (increment) {
+        post.nbLike += 1;
+    } else if (post.nbLike > 0) {
+        post.nbLike -= 1;
+    }
+    await post.save();
+    res.json({ nbLike: post.nbLike });
+};
+
+
+export default { createPost, findAllPost, getPostByUserId, findAllChildrenPost, searchTags, findPostById, toggleLike };

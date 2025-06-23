@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 import { getProfilInfos } from '../services/profilService';
@@ -27,6 +28,7 @@ const Home = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
     const { t } = useTranslation();
+    const navigate = useNavigate();
     
     useEffect(() => {
         fetchData().catch((error) => {
@@ -217,6 +219,7 @@ const Home = () => {
                                                     }
                                                 );
                                             }
+                                            setTimeout(() => navigate(0), 1000);
                                         }}
                                     >
                                         <ArrowPathIcon className="size-6 text-green-breezy" />

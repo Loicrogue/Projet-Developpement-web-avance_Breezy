@@ -5,14 +5,44 @@ import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 
+import { likePost } from '../services/postService'
+
 const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, mentions, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-    const toggleLike = (postId: string) => {
-        setLikedPosts((prev) => ({
+    const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
+
+    React.useEffect(() => {
+        setLikesCount((prev) => ({
             ...prev,
-            [postId]: !prev[postId],
+            [_id]: nbLike,
         }));
+    }, [nbLike, _id]);
+
+    const toggleLike = async (postId: string) => {
+        const wasLiked = likedPosts[postId] || false;
+        const accessToken = localStorage.getItem('accessToken') || '';
+        const increment = !wasLiked;
+
+        setLikedPosts((prev) => ({ ...prev, [postId]: increment }));
+        setLikesCount((prev) => ({
+            ...prev,
+            [postId]: (prev[postId] || 0) + (increment ? 1 : -1),
+        }));
+
+        try {
+            const result = await likePost(postId, increment, accessToken) as { nbLike: number };
+            setLikesCount((prev) => ({ ...prev, [postId]: result.nbLike }));
+        } catch (error) {
+            // rollback en cas d’erreur
+            setLikedPosts((prev) => ({ ...prev, [postId]: wasLiked }));
+            setLikesCount((prev) => ({
+                ...prev,
+                [postId]: (prev[postId] || 0) + (increment ? -1 : 1),
+            }));
+            console.error('Erreur lors du like/unlike :', error);
+        }
     };
+
 
     const datePostDayjs = dayjs(datePost);
     const now = dayjs();
@@ -36,7 +66,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
 
     const { t } = useTranslation();
     return (
-        <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
+        <div id={_id} data-id_parent={id_parent} data-id_user={id_user} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={() => {}}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
                 <img src={creator && creator.profilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.profilPicture : ''} alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
                 <div className="flex flex-col w-full max-w-4xl relative">
@@ -71,7 +101,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
                                     <HeartIcon className="size-6 cursor-pointer text-breezy hover:text-green-breezy" />
                                 )}
                             </button>
-                            <span className="ms-1">{nbLike}</span>
+                            <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
                         </div>
                         <div>
                             {medias.map((media) => (

@@ -17,4 +17,6 @@ router.get('/findPostById', isCorrectTokenMiddleWare(), postController.findPostB
 router.get('/getPostByUserId',decodeTokenMiddleware(), postController.getPostByUserId);
 router.get('/searchTags', postController.searchTags);
 
-export default router;  
+router.get('/likePost', postController.toggleLike);
+
+export default router;
