@@ -69,13 +69,13 @@ const findAllChildrenPost = async(req: any, res: any) => {
 
 const getPostByUserId = async(req: any, res: any) => {
     try{
-        let id_user = req.query.id;
-        if (id_user == -1){
-            id_user = req.decodeToken.id_authentication
+        let id_authentication = req.query.id;
+        if (id_authentication == -1){
+            id_authentication = req.decodeToken.id_authentication
         }
         const result = await axios.get(
         `${process.env.LINK_POST_SERVICE}/post/getPostByUserId`,
-        { params : { id_user: id_user } },
+        { params : { id_authentication: id_authentication } },
         );
         return res.status(200).json(result.data);
     }

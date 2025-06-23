@@ -1,7 +1,7 @@
 import { DataTypes, Model, Sequelize } from 'sequelize';
 
 class T_user extends Model {
-  public id_user!: number;
+  public id_authentication!: number;
   public pathProfilPicture?: string;
   public pseudo!: string;
   public atPseudo!: string;
@@ -14,7 +14,7 @@ class T_user extends Model {
   static initialize(sequelize: Sequelize) {
     T_user.init(
       {
-        id_user: {
+        id_authentication: {
           type: DataTypes.INTEGER,
           primaryKey: true,
           allowNull: false,

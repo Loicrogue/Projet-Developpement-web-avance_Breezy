@@ -1,7 +1,7 @@
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 import React, { useState, useEffect } from 'react';
-import { getProfilInfos } from '../services/profilService';
+import { getProfilInfos, subscribe } from '../services/profilService';
 import type { profilInfos } from '../types/ProfilType';
 import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
@@ -19,14 +19,28 @@ import ResponsePostModal from '../components/modals/responsePostModal.tsx';
 import { createPost, findPostById } from '../services/postService.ts';
 import type { FormDataPost } from '../types/FormDataPost.ts';
 import SignOutComponent from '../components/signOutComponent.tsx';
+import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
+import type { UserType } from '../types/UserType.ts';
+import type { LinkedUser } from '../types/LinkedUserType.ts';
+import { useGetListSubscriber } from '../hooks/useGetListSubscriber.ts';
+import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
 
 const Profil = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+    const { connectedUser } = useDecodeToken();
 
+    const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
+    
+    if(connectedUser && responseProfilInfosRegister){
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
+        
+    const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
+    
     const { t } = useTranslation();
-    const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
-    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
     const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -90,35 +104,28 @@ const Profil = () => {
                 setIsResponseModalOpen(false);
                 setIsDetailsModalOpen(true);
             }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             console.log(error);
             if (error.response) alert(error.response.data.error);
         }
         setFormDataResponse({content:'', image: null});
     };
 
-    const fetchData = async () => {
-        try {
-            const response = await getProfilInfos();
-            setresponseProfilInfosRegister(response);
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
-        }
-    };
-
-    const handleFormSubmit = () => {
+    const handleFormSubmit = async () => {
         setIsModalOpen2(false); // Fermer le modal
-        fetchData().catch((error) => {
-            console.error(error);
-        });
+        await refetchDataProfile()
     };
 
-    useEffect(() => {
-        fetchData().catch((error) => {
-            console.error(error);
-        });
-    }, []);
+    const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser | undefined) => {
+        e.stopPropagation();
+        console.log(connectedUser)
+        console.log(creator)
+
+        await subscribe(connectedUser, creator);
+        await refetchDataProfile();
+        await refetchListSubscribers();
+    }
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
@@ -160,10 +167,10 @@ const Profil = () => {
                                     </div>
                                     <div className="flex justify-start text-breezy space-x-10 text-md px-3">
                                         <div>
-                                            {t('pages.profil.middleBar.firstTopBox.following')}<span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                            {t('pages.profil.middleBar.firstTopBox.followers')}<span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                            {t('pages.profil.middleBar.firstTopBox.followers')}<span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.profil.middleBar.firstTopBox.subscribers')}<span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
@@ -194,7 +201,7 @@ const Profil = () => {
                                                 key={post._id}
                                                 _id={post._id}
                                                 id_parent={post.id_parent}
-                                                id_user={post.id_user}
+                                                id_authentication={post.id_authentication}
                                                 content={post.content}
                                                 tags={post.tags}
                                                 mentions={post.mentions}
@@ -205,9 +212,12 @@ const Profil = () => {
                                                 creator={post.creator}
                                                 medias={post.medias}
                                                 reports={post.reports}
+                                                connectedUser={connectedUser}
+                                                isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
                                                 onClick={(e: React.MouseEvent<HTMLElement>) => {
                                                     openDetailsModal(e, post);
                                                 }}
+                                                handleSubscribe={handleSubscribe}
                                             />
                                         ))}
                                 </div>
@@ -236,6 +246,9 @@ const Profil = () => {
                             onOpenResponseModal={openResponseModal}
                             setSelectedPost={setSelectedPost}
                             backChange={backChange}
+                            listSubscribers={listSubscribers}
+                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                            handleSubscribe={handleSubscribe}
                         />
                     )}
 
@@ -245,9 +258,11 @@ const Profil = () => {
                             onClose={() => setIsResponseModalOpen(false)}
                             postType={selectedPost}
                             formData={formDataResponse}
+                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
                             handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                             handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
                             handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
+                            handleSubscribe={handleSubscribe}
                         />
                     )}
                 </motion.div>

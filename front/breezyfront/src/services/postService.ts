@@ -5,8 +5,8 @@ export async function findAllPost(accessToken: string) {
     return response.data;
 }
 
-export async function findAllChildrenPost(accessToken: string, id_user: string) {
-    const response = await findAllChildrenPostApi(accessToken, id_user);
+export async function findAllChildrenPost(accessToken: string, id_authentication: string) {
+    const response = await findAllChildrenPostApi(accessToken, id_authentication);
     return response.data;
 }
 
@@ -15,8 +15,8 @@ export async function createPost(id_parent: string | null, content: string, imag
     return response;
 }
 
-export async function findPostById(accessToken: string, id_user: string) {
-    const response = await findPostByIdApi(accessToken, id_user);
+export async function findPostById(accessToken: string, id_authentication: string) {
+    const response = await findPostByIdApi(accessToken, id_authentication);
     return response.data;
 }
 

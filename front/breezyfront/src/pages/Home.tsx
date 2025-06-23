@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
-import { getProfilInfos } from '../services/profilService';
+import { getProfilInfos, subscribe } from '../services/profilService';
 import type { profilInfos } from '../types/ProfilType';
 import LogoComponent from '../components/logoComponent.tsx';
 import ModalComponent from '../components/ModalComponent.tsx';
@@ -21,31 +21,31 @@ import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
 import { useTranslation } from 'react-i18next';
+import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
+import type { UserType } from '../types/UserType.ts';
+import type { LinkedUser } from '../types/LinkedUserType.ts';
+import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
+import { useGetListSubscriber } from '../hooks/useGetListSubscriber.ts';
 
 const Home = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
+    const { connectedUser } = useDecodeToken();
     const { t } = useTranslation();
+    const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
     
-    useEffect(() => {
-        fetchData().catch((error) => {
-            console.error(error);
-        });
-    }, []);
+    const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
 
-    const fetchData = async () => {
-        try {
-            const response = await getProfilInfos();
-            setresponseProfilInfosRegister(response);
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
-        }
-    };
+    if(connectedUser && responseProfilInfosRegister){
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
+    
 
     const accessToken: string | null = localStorage.getItem('accessToken');
     const { posts, refetch } = useGetAllPost();
 
-    const [responseProfilInfosRegister, setresponseProfilInfosRegister] = useState<profilInfos>();
     const [showAbonnes, setAbonnes] = useState(false); // toggle entre flux/abonnes
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -162,6 +162,15 @@ const Home = () => {
         }
     };
 
+    const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => {
+        e.stopPropagation();
+        console.log("connectedUser", connectedUser)
+        console.log("creator", creator)
+        await subscribe(connectedUser, creator);
+        await refetchDataProfile();
+        await refetchListSubscribers();
+    }
+
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
@@ -204,7 +213,7 @@ const Home = () => {
                                                 key={post._id}
                                                 _id={post._id}
                                                 id_parent={post.id_parent}
-                                                id_user={post.id_user}
+                                                id_authentication={post.id_authentication}
                                                 content={post.content}
                                                 tags={post.tags}
                                                 mentions={post.mentions}
@@ -215,9 +224,12 @@ const Home = () => {
                                                 creator={post.creator}
                                                 medias={post.medias}
                                                 reports={post.reports}
+                                                connectedUser={connectedUser}
+                                                isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
                                                 onClick={(e: React.MouseEvent<HTMLElement>) => {
                                                     openDetailsModal(e, post);
                                                 }}
+                                                handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, post.creator)}}
                                             />
                                         ))}
                                 </div>
@@ -237,10 +249,10 @@ const Home = () => {
                                     </div>
                                     <div className="flex justify-start space-x-10 text-md px-3">
                                         <div>
-                                            {t('pages.home.rightSideBar.profilBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                            {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                           {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.home.rightSideBar.profilBox.subscribers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
@@ -288,6 +300,9 @@ const Home = () => {
                             onOpenResponseModal={openResponseModal}
                             setSelectedPost={setSelectedPost}
                             backChange={backChange}
+                            listSubscribers={listSubscribers}
+                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                            handleSubscribe={handleSubscribe}
                         />
                     )}
 
@@ -297,9 +312,11 @@ const Home = () => {
                             onClose={() => setIsResponseModalOpen(false)}
                             postType={selectedPost}
                             formData={formDataResponse}
+                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
                             handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                             handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
                             handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
+                            handleSubscribe={handleSubscribe}
                         />
                     )}
 

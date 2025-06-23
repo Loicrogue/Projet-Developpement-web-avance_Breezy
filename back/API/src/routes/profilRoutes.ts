@@ -7,5 +7,7 @@ const router = express.Router();
 
 router.get('/getProfilInfos', isCorrectTokenMiddleWare(), decodeTokenMiddleware(), profilController.getProfilInfos);
 router.put('/updateProfil', isCorrectTokenMiddleWare(), decodeTokenMiddleware() , profilController.updateProfil);
+router.post('/subscribe', isCorrectTokenMiddleWare(), requiredFieldBody(["connectedUser", "creator"]), profilController.subscribe)
+router.get('/getListSubscribers', isCorrectTokenMiddleWare(), profilController.getListSubscribers);
 
 export default router;

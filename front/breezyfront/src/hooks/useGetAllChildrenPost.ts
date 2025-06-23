@@ -6,9 +6,9 @@ export function useGetAllChildrenPost() {
   const [posts, setPosts] = useState<PostType[]>([]);
   const accessToken: string | null = localStorage.getItem('accessToken');
 
-  const fetchPosts = async (id_user: string) => {
+  const fetchPosts = async (id_authentication: string) => {
     if(!accessToken) return;
-    const data = await findAllChildrenPost(accessToken, id_user);
+    const data = await findAllChildrenPost(accessToken, id_authentication);
     setPosts(data);
   };
 

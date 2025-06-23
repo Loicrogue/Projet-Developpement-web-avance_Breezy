@@ -1,5 +1,7 @@
 import client from '../utils/client';
 import type { profilInfos } from '../types/ProfilType';
+import type { UserType } from '../types/UserType';
+import type { LinkedUser } from '../types/LinkedUserType';
 
 export interface getProfilInfosResponse {
     pseudo: string;
@@ -34,4 +36,25 @@ export const updateProfilApi = (token : string | null, formData : { [key: string
      headers: {
           Authorization: `Bearer ${token}`
      }
+});
+
+export const subscribeApi = (connectedUser: UserType | undefined, creator: LinkedUser | undefined, token: string | null) => client.post<UserType>(`/profil/subscribe`,
+  {
+    connectedUser: connectedUser,
+    creator: creator,
+  },
+  {
+  headers: {
+          Authorization: `Bearer ${token}`
+    }
+  }
+);
+
+export const getListSubscribersApi = (id_authentication: number, token: string | null) => client.get<UserType[]>(`/profil/getListSubscribers`, {
+  params: {
+     id_authentication: id_authentication
+  }, 
+  headers: {
+     Authorization: `Bearer ${token}`
+  }
 });

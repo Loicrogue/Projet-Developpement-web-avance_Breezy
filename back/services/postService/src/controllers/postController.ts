@@ -3,7 +3,7 @@ import Post from "../models/postModel";
 const createPost = async(req: any, res: any) => {
     try{
         const newPost = new Post({
-            id_user: req.body.decodeJWT.id_authentication,
+            id_authentication: req.body.decodeJWT.id_authentication,
             id_parent: req.body.id_parent == '' || null ? null : req.body.id_parent,
             content: req.body.content,
             tags: [],
@@ -13,7 +13,7 @@ const createPost = async(req: any, res: any) => {
             dateLastModif: null,
             isPublished: true,
             creator: {
-                id_user: req.body.decodeJWT.id_authentication,
+                id_authentication: req.body.decodeJWT.id_authentication,
                 at: req.body.creator.at,
                 profilPicture: req.body.creator.pp,
                 pseudo: req.body.creator.pseudo
@@ -57,7 +57,7 @@ const findAllChildrenPost = async(req: any, res: any) => {
 
 const getPostByUserId = async (req: any, res: any) => {
   try {
-    const users = await Post.find({ "creator.id_user": req.query.id_user });
+    const users = await Post.find({ "creator.id_authentication": req.query.id_authentication });
     res.status(200).json(users);
   } catch (err: any) {
     console.log(err);
@@ -76,12 +76,12 @@ const searchTags = async(req: any, res: any) => {
             $options: "i" // insensible à la casse
           }
         }
-      }).select("creator.id_user tags")
+      }).select("creator.id_authentication tags")
         .limit(6);
 
       const tags = posts.flatMap(post =>
         post.tags.map((tag: string) => ({
-          id: post.creator.id_user,
+          id: post.creator.id_authentication,
           name: '#' + tag,
           type: 'tag'
         }))

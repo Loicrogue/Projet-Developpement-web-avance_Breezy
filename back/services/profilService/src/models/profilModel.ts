@@ -1,23 +1,5 @@
 import mongoose from "mongoose";
-
-const linkedUserSchema = new mongoose.Schema({
-    id_user: {
-        type: Number,
-        required: true
-    },
-    at: {
-        type: String,
-        required: true
-    },
-    profilPicture: {
-        type: String,
-        required: false
-    },
-    pseudo: {
-        type: String,
-        required: true
-    },
-}); 
+import {linkedUserSchema} from "./linkedUserSchema"
 
 const conversationSchema = new mongoose.Schema({
     lastMessage: {
@@ -35,7 +17,7 @@ const conversationSchema = new mongoose.Schema({
 }); 
 
 const ProfilSchema = new mongoose.Schema({
-    id_user: {
+    id_authentication: {
         type: Number,
         required: true
     },

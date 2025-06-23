@@ -4,7 +4,7 @@ import { Op, literal } from "sequelize";
 const createUser = async(req: any, res: any) => {
     try{
         await userDB.create({
-            id_user: req.body.id_authentication,
+            id_authentication: req.body.id_authentication,
             pathProfilPicture: null,
             pseudo: null,
             atPseudo: null,
@@ -31,7 +31,7 @@ const createUser = async(req: any, res: any) => {
                     emplacement: req.body.adress,
                     //birthday: birthdayFormatted, 
                     },                           // les champs à modifier
-                { where: { id_user: req.body.id_authentication } }           // la condition (id ou autre)
+                { where: { id_authentication: req.body.id_authentication } }           // la condition (id ou autre)
                 );
 
             res.status(200).json("ok");
@@ -45,7 +45,7 @@ const createUser = async(req: any, res: any) => {
 const checkIfFirstLogin = async(req: any, res: any) => {
     try{
         const user = await userDB.findOne({
-            where: { id_user: req.query.id_authentication }
+            where: { id_authentication: req.query.id_authentication }
         });
         
         if (!user) {
@@ -76,7 +76,7 @@ const checkIfFirstLogin = async(req: any, res: any) => {
 const getUserById = async(req: any, res: any) => {
     try{
         const profil : any =  await userDB.findOne({
-            where: { id_user: req.query.id_authentication }
+            where: { id_authentication: req.query.id_authentication }
         });
 
         if (!profil) {
@@ -98,7 +98,7 @@ const searchUsers = async(req: any, res: any) => {
         
         const users = await userDB.findAll({
             attributes: [
-                ['id_user', 'id'],
+                ['id_authentication', 'id'],
                 [literal(`'@' + pseudo`), 'name'] ,
                 [literal(`'user'`), 'type']
             ],
