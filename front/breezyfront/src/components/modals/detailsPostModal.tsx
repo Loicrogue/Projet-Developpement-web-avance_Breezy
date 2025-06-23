@@ -4,6 +4,7 @@ import Post from '../postComponent';
 import { useGetAllChildrenPost } from '../../hooks/useGetAllChildrenPost';
 import { ArrowUturnLeftIcon } from '@heroicons/react/24/solid';
 import ModalComponent from '../ModalComponent'; // Assure-toi que le chemin est bon
+import ThreadComponent from '../threadComponent';
 
 type ModalProps = {
     isOpen: boolean;
@@ -38,11 +39,13 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, setSelectedPo
 
     return (
         <div>
-            <div className="absolute top-2 left-2 ms-10 text-gray-500 hover:text-black">
-                <button onClick={backChange}>
-                    <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:bg-green-breezy hover:text-child-container-breezy bg-child-container-breezy transition duration-300" />
-                </button>
-            </div>
+            {postType.id_parent && (
+                <div className="absolute top-2 left-2 ms-10 text-gray-500 hover:text-black">
+                    <button onClick={backChange}>
+                        <ArrowUturnLeftIcon className="size-8 border-2 rounded-full border-green-breezy cursor-pointer text-green-breezy hover:bg-green-breezy hover:text-child-container-breezy bg-child-container-breezy transition duration-300" />
+                    </button>
+                </div>
+            )}
 
             <Post
                 key={postType._id}
@@ -64,34 +67,12 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, setSelectedPo
                 onOpenResponseModal={onOpenResponseModal}
             />
 
-            <div id="listPostResponse">
-                {posts.map((post: PostType) => (
-                    <div key={post._id} className="mb-4">
-                        <Post
-                            _id={post._id}
-                            id_parent={post.id_parent}
-                            id_user={post.id_user}
-                            content={post.content}
-                            tags={post.tags}
-                            mentions={post.mentions}
-                            nbLike={post.nbLike}
-                            datePost={post.datePost}
-                            dateLastModif={post.dateLastModif}
-                            isPublished={post.isPublished}
-                            creator={post.creator}
-                            medias={post.medias}
-                            reports={post.reports}
-                            onClick={() => {
-                                setSelectedPost(post);
-                            }}
-                            onImageClick={openImageModal}
-                            onOpenResponseModal={() => {
-                                setSelectedPost(post);
-                                onOpenResponseModal();
-                            }}
-                        />
-                    </div>
-                ))}
+            <div id="listPostResponse" className="mt-4">
+                {posts
+                    .filter((post) => post.id_parent === postType._id)
+                    .map((post) => (
+                        <ThreadComponent key={post._id} post={post} allPosts={posts} setSelectedPost={setSelectedPost} onOpenResponseModal={onOpenResponseModal} openImageModal={openImageModal} />
+                    ))}
             </div>
 
             {/* Modale image fullscreen avec ModalComponent comme dans Home */}
