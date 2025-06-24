@@ -9,7 +9,7 @@ import type { profilInfos } from '../types/ProfilType.ts';
 
 export function usePostsLogic(options?: { userId?: number }) {
     // ID utilisateur pour filtrer (profil)
-    const userId = options?.userId ?? 0;
+    const userId = options?.userId;
 
     // Modals
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -52,6 +52,10 @@ export function usePostsLogic(options?: { userId?: number }) {
 
     // Choix dynamique de la méthode d’API
     const fetchPage = async () => {
+        if (userId === undefined || userId === null) {
+            return [];
+        }
+
         if (userId === 0) {
             return getPaginatedPosts(5, before, lastId);
         } else {

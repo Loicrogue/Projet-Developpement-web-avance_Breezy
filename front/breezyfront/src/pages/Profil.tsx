@@ -28,6 +28,8 @@ const Profil = () => {
     // Traduction
     const { t } = useTranslation();
 
+    console.log(user.connectedUser?.id_authentication);
+
     const {
         isModalOpen,
         setIsModalOpen,
@@ -115,7 +117,6 @@ const Profil = () => {
                                         {t('pages.profil.middleBar.firstTopBox.modifyProfil')}
                                     </button>
                                 </div>
-
                                 <div className="flex justify-start text-breezy space-x-10 text-sm px-3">
                                     <div>
                                         {t('pages.profil.middleBar.firstTopBox.following')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
@@ -144,7 +145,6 @@ const Profil = () => {
                                     </button>
                                 </div>
                             </div>
-
                             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     <PostsList posts={posts} filterCondition={showBrouillon} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
