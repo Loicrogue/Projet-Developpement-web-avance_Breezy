@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 import type { PostType } from '../types/PostType';
 import { useTranslation } from 'react-i18next';
 import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
@@ -14,13 +14,13 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
 
     const user = useDecodeToken();
 
-    // const { responseProfilInfosRegister } = useGetDataProfile();
+    const { responseProfilInfosRegister } = useGetDataProfile();
 
-    // if(connectedUser && responseProfilInfosRegister){
-    //     connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
-    //     connectedUser.pseudo = responseProfilInfosRegister.pseudo;
-    //     connectedUser.at = responseProfilInfosRegister.at;
-    // }
+    if(connectedUser && responseProfilInfosRegister){
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
 
     const userId = String(user.connectedUser?.id_authentication);
     const at = String(user.connectedUser?.at);
@@ -29,7 +29,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
 
     console.log(userId, at, pseudo, profilePicture);
 
-    React.useEffect(() => {
+    useEffect(() => {
         setLikesCount((prev) => ({
             ...prev,
             [_id]: nbLike,
