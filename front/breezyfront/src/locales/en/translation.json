@@ -1,164 +1,170 @@
 {
-    "pages": {
-        "settings": {
-            "title": "Settings",
-            "language": "Language:",
-            "languageOptions": {
-                "fr": "French",
-                "en": "English"
-            },
-            "theme": "Theme:",
-            "themeOptions": {
-                "light": "Light",
-                "dark": "Dark"
-            },
-            "logOut": "Log out",
-            "logOutMessage": "You are going to leave the application! Do you want to continue?"
+  "pages": {
+    "settings": {
+      "title": "Settings",
+      "language": "Language:",
+      "languageOptions": {
+        "fr": "French",
+        "en": "English"
+      },
+      "theme": "Theme:",
+      "themeOptions": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "logOut": "Log out",
+      "logOutMessage": "You are going to leave the application! Do you want to continue?"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "The page you are looking for does not exist yet, but don’t worry, your favorite engineers are working hard on its implementation ;)",
+      "backButton": "Go back to home"
+    },
+    "register": {
+      "title": "Create an account",
+      "mailAddress": "Email adress",
+      "password": "Password",
+      "createButton": "Create",
+      "welcomeTitle": "Welcome",
+      "yesAccount": "Already have an account?",
+      "connectButton": "Sign in"
+    },
+    "login": {
+      "title": "Sign in",
+      "mailAddress": "Email adress",
+      "password": "Password",
+      "loginButton": "Sign in",
+      "welcomeTitle": "Welcome back",
+      "noAccount": "No account yet?",
+      "createAccountButton": "Sign up"
+    },
+    "profilRegister": {
+      "title": "Change profile informations",
+      "titleCreateProfile": "Create your profile",
+      "picture": "Profil picture",
+      "addPicture": "Add a picture",
+      "nickname": "Nickname",
+      "arobase": "@At",
+      "required": "(required)",
+      "description": "Description",
+      "placeholderDescription": "I am...",
+      "location": "Location:",
+      "placeholderLocation": "123 rue de la Paix, Paris",
+      "birthday": "Birthday:",
+      "saveConfigButton": "Save configuration",
+      "alertMessage": "Profil updated successfully!"
+    },
+    "home": {
+      "leftSideBar": {
+        "home": "Home page",
+        "profile": "Profile",
+        "notifications": "Notifications",
+        "messages": "Messages"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "flux": "Flux",
+          "followers": "Followers"
         },
-        "notFound": {
-            "title": "Page not found",
-            "message": "The page you are looking for does not exist yet, but don’t worry, your favorite engineers are working hard on its implementation ;)",
-            "backButton": "Go back to home"
+        "secondTopBox": {
+          "searchBarPlaceholder": "Search...",
+          "messageBase": "Try to look for people",
+          "noResult": "No result for "
         },
-        "register": {
-            "title": "Create an account",
-            "mailAddress": "Email adress",
-            "password": "Password",
-            "createButton": "Create",
-            "welcomeTitle": "Welcome",
-            "yesAccount": "Already have an account?",
-            "connectButton": "Sign in"
-        },
-        "login": {
-            "title": "Sign in",
-            "mailAddress": "Email adress",
-            "password": "Password",
-            "loginButton": "Sign in",
-            "welcomeTitle": "Welcome back",
-            "noAccount": "No account yet?",
-            "createAccountButton": "Sign up"
-        },
-        "profilRegister": {
-            "title": "Change profile informations",
-            "picture": "Profil picture",
-            "addPicture": "Add a picture",
-            "nickname": "Nickname:",
-            "arobase": "@At:",
-            "required" : "(required)",
-            "description": "Description:",
-            "placeholderDescription": "I am...",
-            "location": "Location:",
-            "placeholderLocation": "123 rue de la Paix, Paris",
-            "birthday": "Birthday:",
-            "saveConfigButton": "Save configuration"
-        },
-        "home": {
-            "leftSideBar": {
-                "home": "Home page",
-                "profile": "Profile",
-                "notifications": "Notifications",
-                "messages": "Messages"
-            },
-            "middleBar": {
-                "firstTopBox": {
-                    "flux": "Flux",
-                    "followers": "Followers"
-                },
-                "secondTopBox": {
-                    "searchBarPlaceholder": "Search..."
-                },
-                "flowOfPosts": {
-                    "post":{
-                        "subscribeButton": "subscribe",
-                        "unsubscribeButton": "unsubscribe"
-                    }
-                }
-            },
-            "rightSideBar": {
-                "profilBox": {
-                    "followers": "followers :",
-                    "subscribers": "subscribers :",
-                    "addAPost": "Add a post"
-                },
-                "profilesFollowedBox": {
-                    "title": "Profiles followed"
-                }
-            },
-            "addAPost": {
-                "title": "Add a post",
-                "media": "Media:",
-                "addMediaButton": "Add a media",
-                "content": "Content:",
-                "draftButton": "Draft",
-                "publishButton": "Publish"
-            },
-            "flowOfPostsModal": {
-                "subscribeButton": "subscribe",
-                "unsubscribeButton": "unsubscribe",
-                "commentButton": "Comment"
-            },
-            "addAPostModal": {
-                "subscribeButton": "Subscribe",
-                "unsubscribeButton": "Unsubscribe",
-                "media": "Media:",
-                "addMediaButton": "Add a media",
-                "content": "Content:",
-                "draftButton": "Draft",
-                "publishButton": "Publish"
-            }
-        },
-        "profil": {
-            "leftSideBar": {
-                "home": "Home page",
-                "profile": "Profile",
-                "notifications": "Notifications",
-                "messages": "Messages"
-            },
-            "middleBar": {
-                "firstTopBox": {
-                    "followers": "followers :",
-                    "subscribers": "subscribers :",
-                    "modifyProfil": "Modify profil"
-                },
-                "secondTopBox": {
-                    "postedStateButton": "Posted",
-                    "draftStateButton": "Drafts"
-                },
-                "flowOfPosts": {
-                    "post":{
-                        "subscribeButton": "Subscribe",
-                        "unsubscribeButton": "Unsubscribe"
-                    }
-                },
-                "searchBar": {
-                    "searchBarPlaceholder": "Search..."
-                }
-            },
-            "rightSideBar": {
-                "ago": "ago"
-            }
-        },
-        "notifications": {
-            "leftSideBar": {
-                "title": "Home page",
-                "Profile": "Profil",
-                "Notifications": "Notifications",
-                "Messages": "Messages"
-            },
-            "middleBar": {
-                "ago": "ago"
-            }            
-        },
-        "messages": {
-            "leftSideBar": {
-                "home": "Home page",
-                "profile": "Profile",
-                "notifications": "Notifications",
-                "messages": "Messages"
-            },            
-            "rightSideBar": {
-                "ago": "ago"
-            }
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "subscribe",
+            "unsubscribeButton": "unsubscribe"
+          }
         }
+      },
+      "rightSideBar": {
+        "profilBox": {
+          "following": "Following: ",
+          "followers": "Followers: ",
+          "addAPost": "Add a post"
+        },
+        "profilesFollowedBox": {
+          "title": "Profiles followed"
+        }
+      },
+      "addAPost": {
+        "title": "Add a post",
+        "media": "Media",
+        "addMediaButton": "Add a media",
+        "selectionnedMedia": "Selected file: ",
+        "content": "Content",
+        "contentPlaceHolder": "Add a content...",
+        "draftButton": "Draft",
+        "publishButton": "Publish"
+      },
+      "flowOfPostsModal": {
+        "subscribeButton": "subscribe",
+        "unsubscribeButton": "unsubscribe",
+        "commentButton": "Comment"
+      },
+      "addAPostModal": {
+        "subscribeButton": "Subscribe",
+        "unsubscribeButton": "Unsubscribe",
+        "media": "Media:",
+        "addMediaButton": "Add a media",
+        "content": "Content:",
+        "draftButton": "Draft",
+        "publishButton": "Publish"
+      }
+    },
+    "profil": {
+      "leftSideBar": {
+        "home": "Home page",
+        "profile": "Profile",
+        "notifications": "Notifications",
+        "messages": "Messages"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "following": "Following: ",
+          "followers": "Followers: ",
+          "modifyProfil": "Modify profil"
+        },
+        "secondTopBox": {
+          "postedStateButton": "Posted",
+          "draftStateButton": "Drafts"
+        },
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "Subscribe",
+            "unsubscribeButton": "Unsubscribe"
+          }
+        },
+        "searchBar": {
+          "searchBarPlaceholder": "Search..."
+        }
+      },
+      "rightSideBar": {
+        "ago": "ago"
+      }
+    },
+    "notifications": {
+      "leftSideBar": {
+        "title": "Home page",
+        "Profile": "Profil",
+        "Notifications": "Notifications",
+        "Messages": "Messages"
+      },
+      "middleBar": {
+        "ago": "ago"
+      }
+    },
+    "messages": {
+      "leftSideBar": {
+        "home": "Home page",
+        "profile": "Profile",
+        "notifications": "Notifications",
+        "messages": "Messages"
+      },
+      "rightSideBar": {
+        "ago": "ago"
+      }
     }
+  }
 }

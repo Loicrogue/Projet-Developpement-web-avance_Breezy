@@ -18,5 +18,6 @@ router.get("/searchTags", postController.searchTags);
 router.get("/getPaginatedPosts", postController.getPaginatedPosts);
 router.get("/getPaginatedPostsByUser", postController.getPaginatedPostsByUser);
 router.post('/likePost', postController.toggleLike);
+router.get("/likeStatus", postController.getLikeStatus);
 
 export default router;

@@ -100,9 +100,23 @@ export const likePostApi = (postId: string, userId: string, increment: boolean, 
         },
         {
             headers: {
-                Authorization: 'Bearer' + localStorage.getItem('accessToken'),
+                Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
                 'Content-Type': 'application/json',
             },
         },
     );
+};
+
+type LikeStatusResponse = {
+    liked: boolean;
+};
+
+export const getLikeStatusApi = (postId: string, userId: string) => {
+    return client.get<LikeStatusResponse>('post/likeStatus', {
+        params: { postId, userId },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+            'Content-Type': 'application/json',
+        },
+    });
 };

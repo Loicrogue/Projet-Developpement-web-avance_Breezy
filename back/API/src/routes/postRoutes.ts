@@ -50,6 +50,11 @@ router.get(
   postController.getPaginatedPostsByUser,
 );
 
-router.post('/likePost', postController.toggleLike);
+router.post("/likePost", isCorrectTokenMiddleWare(), postController.toggleLike);
+router.get(
+  "/likeStatus",
+  isCorrectTokenMiddleWare(),
+  postController.getLikeStatus,
+);
 
 export default router;

@@ -139,7 +139,7 @@ const UserForm = () => {
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">
-                            <span className="font-bold text-3xl mb-10 select-none text-breezy">{t('pages.configProfil.title')}</span>
+                            <span className="font-bold text-3xl mb-10 select-none text-breezy">{t('pages.profilRegister.titleCreateProfile')}</span>
                             <div>
                                 <FormComponent
                                     title={t('pages.register.createButton')}

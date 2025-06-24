@@ -34,6 +34,7 @@ import UserFolSub from '../components/UserFolSub.tsx';
 import ViewPostsFromTag from '../components/modals/viewPostsFromTag.tsx';
 import PostsList from '../components/PostsList.tsx';
 import { useNavigate } from 'react-router-dom';
+import SignOutComponent from '../components/signOutComponent.tsx';
 
 const Home = () => {
     // Validation et premiers accès
@@ -368,6 +369,7 @@ const Home = () => {
                     <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
+                        <SignOutComponent />
                     </ModalComponent>
 
                     {isModalOpen2 && responseProfilInfosRegister && (

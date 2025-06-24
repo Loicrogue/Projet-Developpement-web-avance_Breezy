@@ -224,7 +224,6 @@ const toggleLike = async (req: any, res: any) => {
 
     if (increment) {
       if (alreadyLikedIndex === -1) {
-        // Ajouter le like
         likesDoc.likedBy.push({
           id_authentication: userId,
           pseudo,
@@ -235,7 +234,6 @@ const toggleLike = async (req: any, res: any) => {
       }
     } else {
       if (alreadyLikedIndex !== -1) {
-        // Retirer le like
         likesDoc.likedBy.splice(alreadyLikedIndex, 1);
         post.nbLike = Math.max(0, post.nbLike - 1);
       }
@@ -255,6 +253,32 @@ const toggleLike = async (req: any, res: any) => {
   }
 };
 
+const getLikeStatus = async (req: any, res: any) => {
+  try {
+    const { postId, userId } = req.query;
+
+    if (!postId || !userId) {
+      return res
+        .status(400)
+        .json({ message: "postId and userId are required" });
+    }
+
+    const likesDoc = await LikesPost.findOne({ id_post: postId });
+    if (!likesDoc) return res.json({ liked: false });
+
+    const liked = likesDoc.likedBy.some(
+      (u) => u.id_authentication.toString() === userId.toString(),
+    );
+
+    return res.json({ liked });
+  } catch (err) {
+    console.error("err", err);
+    return res
+      .status(500)
+      .json({ message: "Server error", error: err.message });
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -265,4 +289,5 @@ export default {
   getPaginatedPosts,
   getPaginatedPostsByUser,
   toggleLike,
+  getLikeStatus,
 };

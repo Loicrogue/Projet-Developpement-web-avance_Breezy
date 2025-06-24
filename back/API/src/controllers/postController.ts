@@ -195,6 +195,29 @@ const toggleLike = async (req: any, res: any) => {
   }
 };
 
+const getLikeStatus = async (req: any, res: any) => {
+  try {
+    const { postId, userId } = req.query;
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/likeStatus`,
+      {
+        params: { postId, userId },
+        headers: {
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+        },
+      },
+    );
+
+    res.status(200).json(result.data);
+  } catch (err) {
+    console.error("err", err);
+    res.status(500).json(err?.response?.data || err.message || err);
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -206,4 +229,5 @@ export default {
   getPaginatedPosts,
   getPaginatedPostsByUser,
   toggleLike,
+  getLikeStatus,
 };

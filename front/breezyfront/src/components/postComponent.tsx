@@ -11,6 +11,7 @@ import ViewPostsFromTag from './modals/viewPostsFromTag';
 import { likePost } from '../services/postService.ts';
 import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
 import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
+import { getLikeStatus } from '../services/postService.ts';
 
 const Post: React.FC<PostType> = ({
     _id,
@@ -86,6 +87,25 @@ const Post: React.FC<PostType> = ({
             console.error('Erreur lors du like/unlike :', error);
         }
     };
+
+    const fetchLikeStatus = async () => {
+        if (!userId || userId === 'undefined') {
+            console.warn('UserId non défini, on skip la récupération du like status');
+            return;
+        }
+
+        try {
+            const liked = await getLikeStatus(_id, userId);
+            setLikedPosts((prev) => ({ ...prev, [_id]: liked }));
+            setLikesCount((prev) => ({ ...prev, [_id]: nbLike }));
+        } catch (error) {
+            console.error('Erreur récupération like status:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchLikeStatus();
+    }, [_id, nbLike, userId]);
 
     const { parsedContent, processContent, displayUserProfil, displayPostsByTag, isModalOpenUser, isModalOpenTag, setisModalOpenUser, setisModalOpenTag, selectedUserId, selectedTag } = usePostsLogic({
         userId: 0,

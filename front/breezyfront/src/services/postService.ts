@@ -8,6 +8,7 @@ import {
     getPaginatedPostsApi,
     getPaginatedPostsByUserApi,
     likePostApi,
+    getLikeStatusApi,
 } from '../api/postAPI';
 
 export async function findAllPost(accessToken: string) {
@@ -53,4 +54,9 @@ export async function getPaginatedPostsByUser(id_authentication: number, limit =
 export async function likePost(_id: string, userId: string, increment: boolean, at: string, pseudo: string, profilePicture: string) {
     const response = await likePostApi(_id, userId, increment, at, pseudo, profilePicture);
     return response.data;
+}
+
+export async function getLikeStatus(postId: string, userId: string): Promise<boolean> {
+    const response = await getLikeStatusApi(postId, userId);
+    return response.data.liked;
 }
