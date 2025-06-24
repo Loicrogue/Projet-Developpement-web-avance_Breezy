@@ -61,79 +61,15 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
             setresponsePostsFromTag(response);
 
             const responsePost = await getPostByUserId(idUser);
-            console.log('newpost', responsePost);
             setResponsePostRegister(responsePost);
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
         }
     };
-
-    const contentFormat = (e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value : string) => {
-        
-        if(value == ""){
-            setIsTagOrUserTrigger(false);
-        } else {
-            //Take the cursor position
-            const cursorPosition = e.target.selectionStart;
-            if( cursorPosition){
-                let i = cursorPosition;
-                //Get the first letter of the word beeing written
-                while(i > 0){
-                    if (value[i-1] == " ") break;
-                    i--;
-                }
-                //If the first letter refer to a tag or a mention 
-                if( value[i] == "@" || value[i] == "#"){
-
-                    let j = cursorPosition;
-                    //Check when the word end
-                    while(j < value.length){
-                        if (value[j-1] == " ") break;
-                        j++;
-                    }
-                    const word = value.slice(i+1, j);
-
-                    if ( value[i] == "@"){
-                        const getResults = async () => {
-                            const result = await searchUsers(word);
-                            if(result.length != 0) setIsTagOrUserTrigger(true);
-                            const resultsArray = result.map((result) => ({
-                                name: result.name,
-                                start: i,
-                                end: j,
-                                inputRef: e
-                            }));
-                            setSearchResults(resultsArray);
-                        }
-                        getResults();
-                    }
-                    if ( value[i] == "#"){
-                        const getResults = async () => {
-                            const results = await searchTags(word);
-                            const result = results.tags;
-                            if(result.length != 0) setIsTagOrUserTrigger(true);
-                            const resultsArray = result.map((result) => ({
-                                name: result.name,
-                                start: i,
-                                end: j,
-                                inputRef: e
-                            }));
-                            setSearchResults(resultsArray);
-                        }
-                        getResults();
-                    }
-                    else{
-                        setIsTagOrUserTrigger(false);
-                    }
-                } else { setIsTagOrUserTrigger(false); }
-            }
-        }
-    }
     
     // Handlers formulaire réponse post
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        contentFormat(e, value);
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
     };
 
@@ -190,11 +126,11 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
                     </div>
                     <div className="flex justify-start text-breezy space-x-10 text-md px-3">
                         <div>
-                            {t('pages.profil.middleBar.firstTopBox.following')}
+                            {t('pages.profil.middleBar.firstTopBox.followers')}
                             <span className="font-bold">{responsePostsFromTag?.nbFollower}</span>
                         </div>
                         <div>
-                            {t('pages.profil.middleBar.firstTopBox.followers')}
+                            {t('pages.profil.middleBar.firstTopBox.subscribers')}
                             <span className="font-bold">{responsePostsFromTag?.nbSubcriber}</span>
                         </div>
                     </div>
@@ -203,7 +139,14 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
             </div>
             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy max-h-[50vh] overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                 <div id="listPost">
-                    <PostsList posts={posts} onOpenDetails={openDetailsModal} onImageClick={setSelectedImage} onOpenResponse={openResponseModal} />
+                    <PostsList posts={posts}
+                                onOpenDetails={openDetailsModal} 
+                                onImageClick={setSelectedImage} 
+                                onOpenResponse={openResponseModal} 
+                                listSubscribers={listSubscribers} 
+                                connectedUser={connectedUser} 
+                                handleSubscribe={handleSubscribe}>
+                    </PostsList>
                 </div>
             </div>
             {selectedPost && (
@@ -212,6 +155,7 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
                         isOpen={isDetailsModalOpen}
                         onClose={() => setIsDetailsModalOpen(false)}
                         postType={selectedPost}
+                        onOpenDetailsModal={openDetailsModal}
                         onOpenResponseModal={openResponseModal}
                         setSelectedPost={setSelectedPost}
                         backChange={backChange}

@@ -154,16 +154,16 @@ const getPaginatedPosts = async (req: any, res: any) => {
 
 const getPaginatedPostsByUser = async (req: any, res: any) => {
   try {
-    const { limit, before, lastId, id_user } = req.query;
+    const { limit, before, lastId, id_authentication } = req.query;
 
-    if (!id_user) {
-      return res.status(400).json({ error: "Paramètre 'id_user' requis" });
+    if (!id_authentication) {
+      return res.status(400).json({ error: "Paramètre 'id_authentication' requis" });
     }
 
     const result = await axios.get(
       `${process.env.LINK_POST_SERVICE}/post/getPaginatedPostsByUser`,
       {
-        params: { limit, before, lastId, id_user },
+        params: { limit, before, lastId, id_authentication },
       },
     );
 

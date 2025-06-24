@@ -65,7 +65,8 @@ const Profil = () => {
         handleSubmitResponsePost,
         refetchDataProfile,
         responseProfilInfosRegister,
-        handleSubscribe
+        handleSubscribe,
+        listSubscribers
     } = usePostsLogic({ userId: user.connectedUser?.id_authentication });
 
 
@@ -75,7 +76,6 @@ const Profil = () => {
         connectedUser.at = responseProfilInfosRegister.at;
     }
         
-    const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
 
     const accessToken: string | null = localStorage.getItem('accessToken');
 
@@ -169,7 +169,6 @@ const Profil = () => {
                                                 id_parent={post.id_parent}
                                                 id_authentication={post.id_authentication}
                                                 content={post.content}
-                                                isDetail={false}
                                                 nbLike={post.nbLike}
                                                 datePost={post.datePost}
                                                 dateLastModif={post.dateLastModif}
@@ -210,6 +209,7 @@ const Profil = () => {
                                 isOpen={isDetailsModalOpen}
                                 onClose={() => setIsDetailsModalOpen(false)}
                                 postType={selectedPost}
+                                onOpenDetailsModal={openDetailsModal}
                                 onOpenResponseModal={openResponseModal}
                                 setSelectedPost={setSelectedPost}
                                 backChange={backChange}

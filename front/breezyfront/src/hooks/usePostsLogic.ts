@@ -1,30 +1,38 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
-import { getProfilInfos } from '../services/profilService';
-import { createPost, getPaginatedPosts, getPaginatedPostsByUser } from '../services/postService';
+import { getProfilInfos, subscribe } from '../services/profilService';
+import { createPost, getPaginatedPosts, getPaginatedPostsByUser, searchTags } from '../services/postService';
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
 import type { FormDataPost } from '../types/FormDataPost';
 import type { profilInfos } from '../types/ProfilType.ts';
+import { searchUsers } from '../services/userService.ts';
+import { useGetDataProfile } from './useGetDataProfile.ts';
+import type { UserType } from '../types/UserType.ts';
+import type { LinkedUser } from '../types/LinkedUserType.ts';
+import { useGetListSubscriber } from './useGetListSubscriber.ts';
+import { useDecodeToken } from './useGetDecodeToken.ts';
 
 export function usePostsLogic(options?: { userId?: number }) {
     // ID utilisateur pour filtrer (profil)
     const userId = options?.userId;
-
+    const { connectedUser } = useDecodeToken(); 
     // Modals
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const closeImageModal = () => setSelectedImage(null);
-
+    const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; type: string }[]>([]);
     // Token
     const accessToken: string | null = localStorage.getItem('accessToken');
-
-    const { selectedPost, setSelectedPost, isDetailsModalOpen, setIsDetailsModalOpen, isResponseModalOpen, setIsResponseModalOpen, backChange, openDetailsModal, openResponseModal } =
+    const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
+    const { selectedPost, setSelectedPost, isDetailsModalOpen, setIsDetailsModalOpen, isResponseModalOpen, setIsResponseModalOpen, backChange, 
+        openDetailsModal, openResponseModal, isModalOpenUser, isModalOpenTag, selectedUserId, selectedTag,setisModalOpenUser, setisModalOpenTag, 
+        setSelectedUserId, setSelectedTag, displayUserProfil, displayPostsByTag } =
         usePostModals(accessToken);
 
     // Profil infos
-    const [responseProfilInfosRegister, setProfilInfos] = useState<profilInfos | null>(null);
+    const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
 
     // Posts & pagination
     const [posts, setPosts] = useState<PostType[]>([]);
@@ -63,6 +71,13 @@ export function usePostsLogic(options?: { userId?: number }) {
         }
     };
 
+    const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser | undefined) => {
+        e.stopPropagation();
+        await subscribe(connectedUser, creator);
+        await refetchDataProfile();
+        await refetchListSubscribers();
+    }
+
     // Chargement paginé des posts
     const loadPosts = async () => {
         if (loading || !hasMore || userId === undefined) return;
@@ -78,6 +93,8 @@ export function usePostsLogic(options?: { userId?: number }) {
                 setBefore(new Date(lastPost.datePost).toISOString());
                 setLastId(lastPost._id);
             }
+
+
 
             setPosts((prevPosts) => {
                 const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
@@ -128,6 +145,7 @@ export function usePostsLogic(options?: { userId?: number }) {
 
             setIsResponseModalOpen(false);
             setIsDetailsModalOpen(true);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
@@ -136,18 +154,44 @@ export function usePostsLogic(options?: { userId?: number }) {
         setFormDataResponse({ content: '', image: null });
     };
 
-    // Récupération des infos profil (profil page)
-    const fetchData = async () => {
-        try {
-            const data = await getProfilInfos();
-            setProfilInfos(data ?? null);
-            return data;
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement :", error);
-            setProfilInfos(null);
-            return null;
-        }
-    };
+        const processContent = async (content: string) => {
+            const words = content.split(" ");
+            const results: { word: string; id?: number; type: string }[] = [];
+
+            for (const word of words) {
+                if (word.startsWith("@")) {
+                    const users = await searchUsers(word.slice(1));
+                    
+                    if (users.length == 1 ){
+                        const user = users[0];
+                        results.push({
+                        word,
+                        id: user.id, 
+                        type: 'user',
+                        });
+                    } else {
+                        results.push({ word, type: 'basic' });
+                    }
+                }
+                else if (word.startsWith("#")) {
+                    const result = await searchTags(word.slice(1));
+                    const tags = result.tags;
+                    
+                    if (tags.length == 1 ){
+                        results.push({
+                        word,
+                        type: 'tag',
+                        });
+                    } else {
+                        results.push({ word, type: 'basic' });
+                    }
+                }
+                else {
+                    results.push({ word, type: 'basic' });
+                }
+            }
+            setParsedContent(results);
+        };
 
     return {
         isModalOpen,
@@ -182,7 +226,21 @@ export function usePostsLogic(options?: { userId?: number }) {
         loadPosts,
         scrollableDivRef,
         handleSubmitResponsePost,
-        fetchData,
+        refetchDataProfile,
         responseProfilInfosRegister,
+        handleSubscribe,
+        isModalOpenUser, 
+        isModalOpenTag, 
+        selectedUserId, 
+        selectedTag,
+        setisModalOpenUser,
+        setisModalOpenTag,
+        setSelectedUserId,
+        setSelectedTag,
+        listSubscribers,
+        processContent,
+        parsedContent,
+        displayUserProfil,
+        displayPostsByTag
     };
 }

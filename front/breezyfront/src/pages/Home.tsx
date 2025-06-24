@@ -36,6 +36,7 @@ import type { SearchResultFill } from '../types/SearchType.ts';
 import Post from '../components/postComponent.tsx';
 import UserFolSub from '../components/UserFolSub.tsx';
 import ViewPostsFromTag from '../components/modals/viewPostsFromTag.tsx';
+import PostsList from '../components/PostsList.tsx';
 
 const Home = () => {
     // Validation et premiers accès
@@ -83,6 +84,12 @@ const Home = () => {
         handleSubscribe
     } = usePostsLogic({ userId: 0 });  
 
+    if(connectedUser && responseProfilInfosRegister){
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
+
     // States principaux
     const [showAbonnes, setAbonnes] = useState(false);
 
@@ -101,6 +108,7 @@ const Home = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
+        contentFormat(e, value);
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
@@ -206,7 +214,6 @@ const Home = () => {
             const newPost = (response as { post: PostType }).post;
 
             setPosts((prevPosts) => [newPost, ...prevPosts]);
-
             setIsModalOpen2(false);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
@@ -232,17 +239,21 @@ const Home = () => {
         }
     };
 
-    const handleSearchSelect = (id: number, type: string) => {
+    const handleSearchSelect = (id: number, type: string, name: string) => {
         if (type === 'user') {
             setSelectedResultSearchBarUser(id);
             setIsModalOpen3(true);
+        }
+        if (type === 'tag') {
+            setisModalOpenTag(true);
+            setSelectedResultSearchBarTag(name.slice(1));
         }
     };
 
     const handleOpenProfilFromSub = async (e: React.MouseEvent<HTMLDivElement, MouseEvent>, id_authentication: number | undefined) => {
         e.preventDefault();
         setSelectedResultSearchBarUser(id_authentication);
-        setisModalOpenUser(true);
+        setIsModalOpen3(true);
     }
 
     return (
@@ -280,31 +291,15 @@ const Home = () => {
                             </div>
                             <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    {posts
-                                        .filter((post) => post.isPublished !== showAbonnes) // filtre en fonction de l'état
-                                        .map((post) => (
-                                            <Post
-                                                key={post._id}
-                                                _id={post._id}
-                                                id_parent={post.id_parent}
-                                                id_authentication={post.id_authentication}
-                                                content={post.content}
-                                                isDetail={false}
-                                                nbLike={post.nbLike}
-                                                datePost={post.datePost}
-                                                dateLastModif={post.dateLastModif}
-                                                isPublished={post.isPublished}
-                                                creator={post.creator}
-                                                medias={post.medias}
-                                                reports={post.reports}
-                                                connectedUser={connectedUser}
-                                                isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
-                                                onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                                    openDetailsModal(e, post);
-                                                }}
-                                                handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, post.creator)}}
-                                            />
-                                        ))}
+                                    <PostsList posts={posts} 
+                                               filterCondition={showAbonnes} 
+                                               onOpenDetails={openDetailsModal} 
+                                               onImageClick={setSelectedImage} 
+                                               onOpenResponse={openResponseModal} 
+                                               listSubscribers={listSubscribers} 
+                                               connectedUser={connectedUser} 
+                                               handleSubscribe={handleSubscribe}>
+                                    </PostsList>
                                 </div>
                             </div>
                         </div>
@@ -393,34 +388,39 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <DetailsPostModal
-                            isOpen={isDetailsModalOpen}
-                            onClose={() => setIsDetailsModalOpen(false)}
-                            postType={selectedPost}
-                            onOpenResponseModal={openResponseModal}
-                            setSelectedPost={setSelectedPost}
-                            backChange={backChange}
-                            listSubscribers={listSubscribers}
-                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
-                            handleSubscribe={handleSubscribe}
-                        />
+                        <ModalComponent isOpen={isDetailsModalOpen} height="75%" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
+                            <DetailsPostModal
+                                isOpen={isDetailsModalOpen}
+                                onClose={() => setIsDetailsModalOpen(false)}
+                                postType={selectedPost}
+                                onOpenDetailsModal={openDetailsModal}
+                                onOpenResponseModal={openResponseModal}
+                                setSelectedPost={setSelectedPost}
+                                backChange={backChange}
+                                listSubscribers={listSubscribers}
+                                isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                                handleSubscribe={handleSubscribe}
+                            />
+                        </ModalComponent>
                     )}
 
                     {selectedPost && (
-                        <ResponsePostModal
-                            isOpen={isResponseModalOpen}
-                            onClose={() => setIsResponseModalOpen(false)}
-                            postType={selectedPost}
-                            formData={formDataResponse}
-                            isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
-                            handleChange={handleChangeResponsePost}
-                            handleSubmit={handleSubmitResponsePost}
-                            handleChangeImg={handleChangeResponseImg}
-                            isTagOrUserTrigger={isTagOrUserTrigger}
-                            searchResults={searchResults}
-                            fillPreviewResponse={fillPreviewResponse}
-                            handleSubscribe={handleSubscribe}
-                        />
+                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="75%" onClose={() => setIsResponseModalOpen(false)}>
+                            <ResponsePostModal
+                                isOpen={isResponseModalOpen}
+                                onClose={() => setIsResponseModalOpen(false)}
+                                postType={selectedPost}
+                                formData={formDataResponse}
+                                isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                                handleChange={handleChangeResponsePost}
+                                handleSubmit={handleSubmitResponsePost}
+                                handleChangeImg={handleChangeResponseImg}
+                                isTagOrUserTrigger={isTagOrUserTrigger}
+                                searchResults={searchResults}
+                                fillPreviewResponse={fillPreviewResponse}
+                                handleSubscribe={handleSubscribe}
+                            />
+                        </ModalComponent>
                     )}
 
                     {isModalOpen3 && selectedResultSearchBar && (

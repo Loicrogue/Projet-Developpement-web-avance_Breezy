@@ -35,7 +35,7 @@ const createPost = async(req: any, res: any) => {
             reports: [],
         });
         await newPost.save();
-        res.status(200).json("Post created");
+        res.status(200).json({post: newPost});
     }
     catch(err: any){
         console.log(err);
@@ -122,20 +122,19 @@ const searchTags = async (req: any, res: any) => {
 
 
 const getPaginatedPostsByUser = async (req: any, res: any) => {
-  console.log("Entrée dans getPaginatedPostsByUser");
   try {
     const limit = parseInt(req.query.limit) || 20;
     const before = req.query.before;
     const lastId = req.query.lastId;
-    const id_user = req.query.id_user;
+    const id_authentication = req.query.id_authentication;
 
-    if (!id_user) {
-      return res.status(400).json({ message: "Paramètre 'id_user' requis" });
+    if (!id_authentication) {
+      return res.status(400).json({ message: "Paramètre 'id_authentication' requis" });
     }
 
     // Construire la requête avec $and
     const query: any = {
-      $and: [{ id_parent: null }, { "creator.id_user": id_user }],
+      $and: [{ id_parent: null }, { "creator.id_authentication": id_authentication }],
     };
 
     if (before && lastId) {

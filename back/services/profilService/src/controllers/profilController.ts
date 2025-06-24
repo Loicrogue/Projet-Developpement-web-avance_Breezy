@@ -123,7 +123,7 @@ const createConv = async(req: any, res: any) => {
                 targetUser: {
                     id_authentication: user2.id_authentication,
                     at: user2.at,
-                    profilPicture: user2.profilPicture,
+                    pathProfilPicture: user2.pathProfilPicture,
                     pseudo: user2.pseudo
                 }
             }

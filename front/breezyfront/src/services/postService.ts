@@ -35,7 +35,7 @@ export async function getPaginatedPosts(limit = 20, before: string | null = null
     return response.data;
 }
 
-export async function getPaginatedPostsByUser(id_user: number, limit = 20, before: string | null = null, lastId: string | null = null) {
-    const response = await getPaginatedPostsByUserApi(id_user, limit, before, lastId);
+export async function getPaginatedPostsByUser(id_authentication: number, limit = 20, before: string | null = null, lastId: string | null = null) {
+    const response = await getPaginatedPostsByUserApi(id_authentication, limit, before, lastId);
     return response.data;
 }

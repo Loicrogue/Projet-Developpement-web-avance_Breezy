@@ -4,16 +4,36 @@ import { useTranslation } from 'react-i18next';
 import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
+import ModalComponent from './ModalComponent';
+import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
+import { usePostsLogic } from '../hooks/usePostsLogic';
+import ViewPostsFromTag from './modals/viewPostsFromTag';
 
-const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, isDetail, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
+const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-    
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
             ...prev,
             [postId]: !prev[postId],
         }));
     };
+
+    const {
+        parsedContent,
+        processContent,
+        displayUserProfil,
+        displayPostsByTag,
+        isModalOpenUser,
+        isModalOpenTag,
+        setisModalOpenUser,
+        setisModalOpenTag,
+        selectedUserId,
+        selectedTag
+    } = usePostsLogic({ userId: 0 });  
+
+    useEffect(() => {
+        processContent(content);
+    }, [content]);
 
     const datePostDayjs = dayjs(datePost);
     const now = dayjs();
@@ -51,12 +71,66 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                     </div>
                     <div className="flex items-center mt-1">
                         <span className="text-sm text-gray-500">@{creator.at}</span>
-                        <button className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300">
-                            {t('pages.home.middleBar.flowOfPosts.post.subscribeButton')}
-                        </button>
+                        {connectedUser && creator && connectedUser.id_authentication !== creator.id_authentication && (
+                            <button
+                                className="border-green-breezy border-2 rounded-md text-sm cursor-pointer px-3 ms-2 text-green-breezy hover:bg-green-breezy hover:text-white transition duration-300"
+                                onClick={(e: React.MouseEvent<HTMLButtonElement>) => handleSubscribe(e, connectedUser, creator)}
+                            >
+                                {isSub == true && t('pages.home.middleBar.flowOfPosts.post.unsubscribeButton')}
+                                {isSub == false && t('pages.home.middleBar.flowOfPosts.post.subscribeButton')}
+                            </button>
+                        )}
                     </div>
                     <div className="max-w-5xl">
-                        <span className="mt-2 text-base break-words whitespace-pre-wrap">{content}</span>
+                        <span className="mt-2 text-base break-words whitespace-pre-wrap">
+                            {parsedContent.map((item, index) => {
+                                if (item.type == "user" && item.id != null) {
+                                    return (
+                                        <a
+                                        key={index}
+                                        className="text-blue-600 hover:underline cursor-pointer"
+                                        onClick={(e: React.MouseEvent<HTMLElement>) => {
+                                            e.stopPropagation();
+                                            displayUserProfil(e, item.id!)}
+                                        }
+                                        >
+                                        {item.word}&nbsp;
+                                        </a>
+                                    );
+                                }
+                                if (item.type == "tag" ) {
+                                    return (
+                                        <a
+                                        key={index}
+                                        className="text-red-600 hover:underline cursor-pointer"
+                                        onClick={(e: React.MouseEvent<HTMLElement>) => {
+                                            e.stopPropagation();
+                                            displayPostsByTag(e, item.word!)
+                                        }}
+                                        >
+                                        {item.word}&nbsp;
+                                        </a>
+                                    );
+                                }
+                                return <span key={index}>{item.word} </span>;
+                            })}
+                        </span>
+                        {isModalOpenUser && selectedUserId && (
+                            <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setisModalOpenUser(false)}>
+                                <div className="flex justify-center">
+                                    <span className="text-2xl font-bold"></span>
+                                </div>
+                                <ViewAnotherUserProfil idUser={selectedUserId} />
+                            </ModalComponent>
+                        )}
+                        {isModalOpenTag && selectedTag && (
+                            <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                                <div className="flex justify-center">
+                                    <span className="text-2xl font-bold"></span>
+                                </div>
+                                <ViewPostsFromTag name={selectedTag.slice(1)} />
+                            </ModalComponent>
+                        )}
                     </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">

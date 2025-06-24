@@ -9,9 +9,7 @@ export type PostType = {
     id_parent: string;
     id_authentication: number;
     content: string;
-    isDetail? : boolean;
     tags? : string[];
-    mention? : string[]
     nbLike: number;
     datePost: Date;
     dateLastModif: Date;

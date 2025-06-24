@@ -78,9 +78,9 @@ export const getPaginatedPostsApi = (limit: number, before?: string | null, last
     });
 };
 
-export const getPaginatedPostsByUserApi = (id_user: number, limit: number, before?: string | null, lastId?: string | null) => {
+export const getPaginatedPostsByUserApi = (id_authentication: number, limit: number, before?: string | null, lastId?: string | null) => {
     return client.get<PostType[]>('post/getPaginatedPostsByUser', {
-        params: { id_user, limit, before, lastId },
+        params: { id_authentication, limit, before, lastId },
         headers: {
             Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
             'Content-Type': 'application/json',
