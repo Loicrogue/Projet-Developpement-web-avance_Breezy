@@ -17,10 +17,10 @@ export const getPostByUserIdApi = (id:number) => client.get<PostType[]>('post/ge
       }
     });
 
-export const findAllChildrenPostApi = (accessToken: string, id_user: string) => {
+export const findAllChildrenPostApi = (accessToken: string, id_authentication: string) => {
   return client.get<PostType[]>(`post/findAllChildrenPost`, {
       params: {
-          id_parent: id_user
+          id_parent: id_authentication
       },
       headers: {
         Authorization: 'Bearer ' + accessToken,
@@ -55,10 +55,10 @@ export const searchTagsApi = (query : string) => client.get<SearchResultTags>('p
 
 
 
-export const findPostByIdApi = (accessToken:  string, id_user: string) => {
+export const findPostByIdApi = (accessToken:  string, id_authentication: string) => {
   return client.get<PostType>(`post/findPostById`, {
       params: {
-          _id: id_user
+          _id: id_authentication
       },
       headers: {
         Authorization: 'Bearer ' + accessToken,

@@ -5,7 +5,7 @@ USE UserService;
 GO
 
 CREATE TABLE T_user (
-    id_user INT PRIMARY KEY,
+    id_authentication INT PRIMARY KEY,
     pathProfilPicture NVARCHAR(320),
     pseudo NVARCHAR(320),
     atPseudo NVARCHAR(320),

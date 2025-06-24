@@ -4,23 +4,30 @@ import Post from "../postComponent";
 import type { FieldProps } from "../../types/FieldProps";
 import FormComponent from "../formComponent";
 import type { FormDataPost } from "../../types/FormDataPost";
+import { useDecodeToken } from "../../hooks/useGetDecodeToken";
+import type { UserType } from "../../types/UserType";
+import type { LinkedUser } from "../../types/LinkedUserType";
 import type { SearchResultFill } from "../../types/SearchType";
 
 type ModalProps = {
     isOpen: boolean;
     onClose: () => void;
     postType: PostType;
-    formData: FormDataPost
+    formData: FormDataPost;
+    isSub: boolean;
     handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;  
     handleSubmit: (e: React.FormEvent) => void;      
-    handleChangeImg: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void; 
+    handleChangeImg: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;     
+    handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;
     isTagOrUserTrigger : boolean;
     searchResults : SearchResultFill[];
     fillPreviewResponse: (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void; 
 };
 
-function ResponsePostModal({isOpen, onClose, postType, formData, handleChange, handleSubmit, handleChangeImg, isTagOrUserTrigger, searchResults , fillPreviewResponse }: ModalProps) {
+function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleChange, handleSubmit, handleChangeImg, isTagOrUserTrigger, searchResults , fillPreviewResponse, handleSubscribe}: ModalProps) {
     if (!isOpen) return null;
+
+    const { connectedUser } = useDecodeToken();
 
     const fields: FieldProps[] = [
         { name: "content", label: "Content", type: "textarea", required: true, placeholder: "content", value: formData["content"] || "", onChange: handleChange },
@@ -30,8 +37,25 @@ function ResponsePostModal({isOpen, onClose, postType, formData, handleChange, h
     return (
         <div className="modal-backdrop">
             <div className="modal-content">
-                <Post key={postType._id} _id={postType._id} id_parent={postType.id_parent} id_user={postType.id_user} content={postType.content} isDetail={false} nbLike={postType.nbLike} datePost={postType.datePost} dateLastModif={postType.dateLastModif} isPublished={postType.isPublished} creator={postType.creator} medias={postType.medias} reports={postType.reports} onClick={()=>{}} />
-                
+                <Post 
+                    key={postType._id} 
+                    _id={postType._id} 
+                    id_parent={postType.id_parent} 
+                    id_authentication={postType.id_authentication} 
+                    content={postType.content} 
+                    tags={postType.tags}
+                    nbLike={postType.nbLike} 
+                    datePost={postType.datePost} 
+                    dateLastModif={postType.dateLastModif} 
+                    isPublished={postType.isPublished} 
+                    creator={postType.creator} 
+                    medias={postType.medias} 
+                    reports={postType.reports}
+                    connectedUser={connectedUser} 
+                    isSub={isSub}
+                    onClick={()=>{}} 
+                    handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, postType.creator)}}
+                />
                 <div id="formPost">
                     <FormComponent showTitle={false} title="Post" formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
                 </div>

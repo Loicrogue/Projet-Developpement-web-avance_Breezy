@@ -1,5 +1,7 @@
 import client from '../utils/client';
 import type { convType, profilInfos } from '../types/ProfilType';
+import type { UserType } from '../types/UserType';
+import type { LinkedUser } from '../types/LinkedUserType';
 
 export const getProfilInfosApi = (token : string | null, id: number) =>  client.get<profilInfos>('/profil/getProfilInfos',
    {
@@ -24,9 +26,29 @@ export const updateProfilApi = (token : string | null, formData : { [key: string
           Authorization: `Bearer ${token}`
      }
 });
-
 export const createConvApi = (targetUser : number) => client.post<convType>('profil/createConv', {targetUser} , {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
     }
+});
+
+export const subscribeApi = (connectedUser: UserType | undefined, creator: LinkedUser | undefined, token: string | null) => client.post<UserType>(`/profil/subscribe`,
+  {
+    connectedUser: connectedUser,
+    creator: creator,
+  },
+  {
+  headers: {
+          Authorization: `Bearer ${token}`
+    }
+  }
+);
+
+export const getListSubscribersApi = (id_authentication: number, token: string | null) => client.get<UserType[]>(`/profil/getListSubscribers`, {
+  params: {
+     id_authentication: id_authentication
+  }, 
+  headers: {
+     Authorization: `Bearer ${token}`
+  }
 });

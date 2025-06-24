@@ -10,7 +10,7 @@ export const useCheckIfFirstLogin = () => {
         try {
             const accessToken: string | null = localStorage.getItem('accessToken');
             if(!accessToken) return;
-            const responseFirstLogin = await checkIfFirstLogin(accessToken);
+            const responseFirstLogin = await checkIfFirstLogin();
             if (!isMounted) return;
             if(!responseFirstLogin) return;
             const isFirstLogin = responseFirstLogin.data.isFirstLogin;

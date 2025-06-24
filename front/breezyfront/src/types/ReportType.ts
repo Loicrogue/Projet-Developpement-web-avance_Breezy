@@ -1,5 +1,5 @@
 export type Report = {
     _id: string;
-    id_user: number;
+    id_authentication: number;
     order: number;
 }

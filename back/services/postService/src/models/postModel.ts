@@ -12,7 +12,7 @@ const mediasSchema = new mongoose.Schema({
 });
 
 const reportSchema = new mongoose.Schema({
-    id_user: {
+    id_authentication: {
         type: Number,
         required: true
     },
@@ -23,7 +23,7 @@ const reportSchema = new mongoose.Schema({
 });
 
 const linkedUserSchema = new mongoose.Schema({
-    id_user: {
+    id_authentication: {
         type: Number,
         required: true
     },
@@ -31,7 +31,7 @@ const linkedUserSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    profilPicture: {
+    pathProfilPicture: {
         type: String,
         required: false
     },

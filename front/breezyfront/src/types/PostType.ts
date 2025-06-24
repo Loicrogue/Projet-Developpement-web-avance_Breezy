@@ -2,11 +2,12 @@ import type { LinkedUser } from "./LinkedUserType";
 import type { Media } from "./MediaType";
 import type { Report } from "./ReportType";
 import React from "react";
+import type { UserType } from "./UserType";
 
 export type PostType = {
     _id: string;
     id_parent: string;
-    id_user: number;
+    id_authentication: number;
     content: string;
     isDetail? : boolean;
     tags? : string[];
@@ -18,6 +19,8 @@ export type PostType = {
     creator: LinkedUser;
     medias: Media[];
     reports: Report[];
+    connectedUser: UserType | undefined;
+    isSub: boolean;
     onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
-
+    handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser| undefined) => void;
 };

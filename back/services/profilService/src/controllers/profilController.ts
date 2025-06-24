@@ -1,9 +1,11 @@
+import { LinkedUserType } from "types/linkedUserType";
 import Profil from "../models/profilModel";
+import Subscriber from "../models/subscriberModel";
 
 const createProfil = async(req: any, res: any) => {
     try{
         const newTask = new Profil({
-            id_user: req.body.id_authentication,
+            id_authentication: req.body.id_authentication,
             nbSubcriber: 0,
             nbFollower: 0,
             followers: [],
@@ -33,7 +35,7 @@ const saveProfilInfos = async(req: any, res: any) => {
         };
 
         const updatedProfil = await Profil.findOneAndUpdate(
-            { id_user: req.body.id_authentication }, // condition de recherche
+            { id_authentication: req.body.id_authentication }, // condition de recherche
             { $set: updateFields },                   // champs à modifier
             { new: true } // retourne le document mis à jour
         );
@@ -51,7 +53,7 @@ const saveProfilInfos = async(req: any, res: any) => {
 
 const getProfilInfos = async(req: any, res: any) => {
     try{
-        const profil : any = await Profil.findOne({ id_user: req.query.id_authentication });
+        const profil : any = await Profil.findOne({ id_authentication: req.query.id_authentication });
         if (!profil) {
             return res.status(404).json("Profil not found");
         }
@@ -75,7 +77,6 @@ const getProfilInfos = async(req: any, res: any) => {
 
 const updateProfil = async(req: any, res: any) => {
     try{
-        
         const updateFields: any = {
             pathProfilPicture: req.body.pp,
             pseudo: req.body.pseudo,
@@ -84,7 +85,7 @@ const updateProfil = async(req: any, res: any) => {
         };
 
         const profil : any = await Profil.findOneAndUpdate(
-            { id_user: req.body.id_authentication }, // condition de recherche
+            { id_authentication: req.body.id_authentication }, // condition de recherche
             { $set: updateFields },                   // champs à modifier
             { new: true } // retourne le document mis à jour);
         );
@@ -154,4 +155,102 @@ const createConv = async(req: any, res: any) => {
     res.status(200).json({conv : ok2[ok2.length-1]});
 }
 
-export default {createProfil, saveProfilInfos, getProfilInfos, updateProfil, createConv};
+const updateFollower = async (req: any, res: any) => {
+    try {
+
+        const profil = await Profil.findOne({ id_authentication: req.body.creator.id_authentication });
+        if (!profil) throw new Error("Profil non trouvé");
+
+        const profilSub = await Profil.findOne({ id_authentication: req.body.connectedUser.id_authentication });
+        if (!profilSub) throw new Error("Profil Sub non trouvé");
+
+        const alreadySub = profil.followers.some((f: any) => f.id_authentication === req.body.connectedUser.id_authentication);
+        if (alreadySub) {
+            profil.followers.pull({ id_authentication: req.body.connectedUser.id_authentication });
+            profil.nbFollower = Math.max(0, profil.nbFollower - 1);
+            await profil.save();
+
+            profilSub.nbSubcriber = Math.max(0, profilSub.nbSubcriber - 1);
+            await profilSub.save();
+
+            return res.status(200).json("Désabonné avec succès");
+        }
+        else{
+            const newFollower: LinkedUserType = {
+                id_authentication: req.body.connectedUser.id_authentication,
+                at: req.body.connectedUser.at,
+                pathProfilPicture: req.body.connectedUser.pathProfilPicture,
+                pseudo: req.body.connectedUser.pseudo
+            };
+
+            profil.followers.push(newFollower);
+            profil.nbFollower += 1;
+            await profil.save();
+
+            profilSub.nbSubcriber += 1;
+            await profilSub.save();
+            return res.status(201).json("Abonné avec succès");
+        }
+    } catch (err: any) {
+        console.error("Error in updateFollower:", err);
+        res.status(500).json("Erreur interne");
+    }
+};
+
+
+
+const updateSubscriber = async(req: any, res: any) => {
+    try{
+        let subscribe = await Subscriber.findOne({ id_authentication: req.body.connectedUser.id_authentication });
+        if (!subscribe) {
+            subscribe = new Subscriber({
+                id_authentication: req.body.connectedUser.id_authentication,
+                subscribers: [],
+            });
+            await subscribe.save();
+        }
+
+        const alreadySub = subscribe.subscribers.some((f: any) => f.id_authentication === req.body.creator.id_authentication);
+        console.log("alreadySub", alreadySub)
+        if (alreadySub) {
+                subscribe.subscribers.pull({ id_authentication: req.body.creator.id_authentication });
+                await subscribe.save();
+        }
+        else{
+            const newSubscriber: LinkedUserType = {
+                id_authentication: req.body.creator.id_authentication,
+                at: req.body.creator.at,
+                pathProfilPicture: req.body.creator.pathProfilPicture,
+                pseudo: req.body.creator.pseudo
+            }
+
+            subscribe.subscribers.push(newSubscriber);
+            await subscribe.save();
+        }
+
+        res.status(201).send("ok");
+    }
+    catch(err: any){
+        console.error("Error in updateSubscriber:", err);
+        res.status(500).json(err);
+    }
+}
+
+
+const getListSubscribers = async(req: any, res: any) => {
+    try{
+        const subscribers : any = await Subscriber.findOne({ id_authentication: req.query.id_authentication });
+        if (!subscribers) {
+            return res.status(200).json(null);
+        }
+        res.status(200).json({
+            subscribers
+        });
+    }catch(err: any){
+        console.error("Error in getListSubscribers:", err);
+        res.status(500).json(err);
+    }
+}
+
+
+export default {createProfil, saveProfilInfos, getProfilInfos, updateProfil, updateFollower, updateSubscriber, getListSubscribers, createConv};
