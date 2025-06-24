@@ -42,15 +42,16 @@
             "title": "Change profile informations",
             "picture": "Profil picture",
             "addPicture": "Add a picture",
-            "nickname": "Nickname:",
+            "nickname": "Nickname",
             "arobase": "@At:",
             "required" : "(required)",
-            "description": "Description:",
+            "description": "Description",
             "placeholderDescription": "I am...",
             "location": "Location:",
             "placeholderLocation": "123 rue de la Paix, Paris",
             "birthday": "Birthday:",
-            "saveConfigButton": "Save configuration"
+            "saveConfigButton": "Save configuration",
+            "alertMessage": "Profil updated successfully!"
         },
         "home": {
             "leftSideBar": {
@@ -88,9 +89,11 @@
             },
             "addAPost": {
                 "title": "Add a post",
-                "media": "Media:",
+                "media": "Media",
                 "addMediaButton": "Add a media",
-                "content": "Content:",
+                "selectionnedMedia": "Selected file: ",
+                "content": "Content",
+                "contentPlaceHolder": "Add a content...",
                 "draftButton": "Draft",
                 "publishButton": "Publish"
             },

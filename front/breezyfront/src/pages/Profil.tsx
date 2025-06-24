@@ -216,9 +216,9 @@ const Profil = () => {
                         <SignOutComponent />
                     </ModalComponent>
                     {isModalOpen2 && responseProfilInfosRegister && (
-                        <ModalComponent isOpen={isModalOpen2} height="75%" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
-                                <span className="text-2xl font-bold">Changer les infos du profil</span>
+                                <span className="text-2xl text-breezy font-bold">{t('pages.profilRegister.title')}</span>
                             </div>
                             <UpdateProfilInfos actualProfilInfos={responseProfilInfosRegister} onClose={handleFormSubmit} />
                         </ModalComponent>

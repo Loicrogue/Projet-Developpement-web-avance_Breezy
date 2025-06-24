@@ -42,15 +42,16 @@
             "title": "Changer les infos du profil",
             "picture": "Photo de profil",
             "addPicture": "Ajouter une photo",
-            "nickname": "Pseudo :",
-            "arobase": "@Arobase :",
+            "nickname": "Pseudo",
+            "arobase": "@Arobase",
             "required" : "(obligatoire)",
-            "description": "Description :",
+            "description": "Description",
             "placeholderDescription": "Je suis ...",
-            "location": "Adresse :",
+            "location": "Adresse",
             "placeholderLocation": "123 rue de la Paix, Paris",
-            "birthday": "Anniversaire :",
-            "saveConfigButton": "Sauvegarder la configuration"
+            "birthday": "Anniversaire",
+            "saveConfigButton": "Sauvegarder la configuration",
+            "alertMessage": "Profil mis à jour avec succès !"
         },
         "home": {
             "leftSideBar": {
@@ -71,8 +72,8 @@
                 },
                 "flowOfPosts": {
                     "post":{
-                        "subscribeButton": "S'abonner",
-                        "unsubscribeButton": "Se désabonner"
+                        "subscribeButton": "s'abonner",
+                        "unsubscribeButton": "se désabonner"
                     }
                 }
             },
@@ -88,9 +89,11 @@
             },
             "addAPost": {
                 "title": "Ajouter un post",
-                "media": "Média :",
-                "addMediaButton": "Ajouter un média",
-                "content": "Contenu :",
+                "media": "Média",
+                "addMediaButton": "Ajouter un média...",
+                "selectionnedMedia": "Fichier sélectionné : ",
+                "content": "Contenu",
+                "contentPlaceHolder": "Ajouter du contenu...",
                 "draftButton": "Brouillon",
                 "publishButton": "Publier"
             },
@@ -102,9 +105,9 @@
             "addAPostModal": {
                 "subscribeButton": "s'abonner",
                 "unsubscribeButton": "se désabonner",
-                "media": "Média :",
+                "media": "Média",
                 "addMediaButton": "Ajouter un média",
-                "content": "Contenu :",
+                "content": "Contenu",
                 "draftButton": "Brouillon",
                 "publishButton": "Publier"
             }

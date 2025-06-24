@@ -48,7 +48,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 onFocus={() => setIsFocused(true)}
             />
             {isFocused && (
-                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
+                <ul className="absolute z-10 mt-1 w-full bg-child-container-breezy border border-gray-200 rounded shadow-lg hover:text-black max-h-60 overflow-y-auto text-breezy">
                     {written.length < 1 ? (
                         <li className="px-4 py-2 text-gray-500 italic">{t('pages.home.middleBar.secondTopBox.messageBase')}</li>
                     ) : searchResults.length > 0 ? (

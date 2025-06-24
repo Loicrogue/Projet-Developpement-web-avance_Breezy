@@ -3,6 +3,7 @@ import FormComponent from '../formComponent';
 import type { FieldProps } from '../../types/FieldProps';
 import { updateProfil } from '../../services/profilService';
 import type { profilInfos } from '../../types/ProfilType';
+import { useTranslation } from 'react-i18next';
 
 type UpdateProfilInfosProps = {
     actualProfilInfos: profilInfos;
@@ -11,6 +12,7 @@ type UpdateProfilInfosProps = {
 
 const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProps) => {
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
+    const {t} = useTranslation();
 
     useEffect(() => {
         if (actualProfilInfos) {
@@ -32,7 +34,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
         try {
             e.preventDefault();
             await updateProfil(formData);
-            alert('Profil mis à jour avec succès !');
+            alert(t('pages.profilRegister.alertMessage'));
             onClose();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
@@ -45,7 +47,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
     const fields: FieldProps[] = [
         {
             name: 'pseudo',
-            label: 'Pseudo',
+            label: t('pages.profilRegister.nickname'),
             type: 'text',
             required: true,
             placeholder: '',
@@ -54,7 +56,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
         },
         {
             name: 'at',
-            label: 'Identifiant',
+            label: t('pages.profilRegister.arobase'),
             type: 'text',
             required: true,
             placeholder: '@',
@@ -63,25 +65,25 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
         },
         {
             name: 'bio',
-            label: 'Biographie',
+            label: t('pages.profilRegister.description'),
             type: 'textarea',
             required: false,
-            placeholder: 'I am ...',
+            placeholder: t('pages.profilRegister.placeholderDescription'),
             value: formData.bio,
             onChange: handleChange,
         },
         {
             name: 'pp',
-            label: 'Photo de profil',
+            label: t('pages.profilRegister.picture'),
             type: 'file',
             required: false,
-            placeholder: '',
+            placeholder: t('pages.profilRegister.addPicture'),
             value: formData.pp,
             onChange: handleChange,
         },
     ];
 
-    return <FormComponent title="Changer les infos de profil" showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />;
+    return <FormComponent title={t('pages.profilRegister.saveConfigButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />;
 };
 
 export default updateProfilInfos;

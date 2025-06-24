@@ -297,9 +297,9 @@ const Home = () => {
                         <SignOutComponent />
                     </ModalComponent>
                     {isModalOpen2 && responseProfilInfosRegister && (
-                        <ModalComponent isOpen={isModalOpen2} height="50%" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
-                                <span className="text-2xl font-bold"> {t('pages.home.rightSideBar.profilBox.addAPost')}</span>
+                                <span className="text-2xl text-breezy font-bold"> {t('pages.home.addAPost.title')}</span>
                             </div>
                             <CreatePostModal
                                 handleChange={handleChange}
