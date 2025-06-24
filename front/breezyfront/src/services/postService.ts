@@ -30,7 +30,7 @@ export async function searchTags(query : string) {
     return response.data;
 }
 
-export async function likePost(_id: string, increment: boolean, accessToken: string) {
-    const response = await likePostApi(_id, increment, accessToken);
+export async function likePost(_id: string, userId: string, increment: boolean, accessToken: string) {
+    const response = await likePostApi(_id, userId, increment, accessToken);
     return response.data;
 }

@@ -10,6 +10,7 @@ import { likePost } from '../services/postService'
 const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, mentions, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, onClick }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
+    
 
     React.useEffect(() => {
         setLikesCount((prev) => ({
@@ -21,6 +22,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
     const toggleLike = async (postId: string) => {
         const wasLiked = likedPosts[postId] || false;
         const accessToken = localStorage.getItem('accessToken') || '';
+        const userId = accessToken;
         const increment = !wasLiked;
 
         setLikedPosts((prev) => ({ ...prev, [postId]: increment }));
@@ -30,7 +32,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
         }));
 
         try {
-            const result = await likePost(postId, increment, accessToken) as { nbLike: number };
+            const result = await likePost(postId, String(userId), increment, accessToken) as { nbLike: number };
             setLikesCount((prev) => ({ ...prev, [postId]: result.nbLike }));
         } catch (error) {
             // rollback en cas d’erreur

@@ -67,10 +67,11 @@ export const findPostByIdApi = (accessToken:  string, id_user: string) => {
   });
 }
 
-export const likePostApi = (postId: string, increment: boolean, accessToken: string) => {
+export const likePostApi = (postId: string, userId: string, increment: boolean, accessToken: string) => {
     return client.post('post/likePost',
         {
             postId,
+            userId,
             increment
         },
         {

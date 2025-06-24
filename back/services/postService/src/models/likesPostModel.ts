@@ -1,20 +1,15 @@
 const mongoose = require('mongoose');
+import { linkedUserSchema } from './postModel';
 
 const LikesPostSchema = new mongoose.Schema({
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
-  },
-  postId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Post',
-    required: true
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now
-  }
+    id_post: {
+        type: String,
+        required: false
+    },
+    likedBy: {
+        type: linkedUserSchema,
+        required: true
+    }
 });
 
 // permet d'éviter les doublons afin de ne pas avoir plus d'un like par post et par utilisateur
