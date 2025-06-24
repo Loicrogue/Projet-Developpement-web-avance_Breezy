@@ -15,7 +15,7 @@ const createPost = async(req: any, res: any) => {
             creator: {
                 id_authentication: req.body.decodeJWT.id_authentication,
                 at: req.body.creator.at,
-                profilPicture: req.body.creator.pp,
+                pathProfilPicture: req.body.creator.pp,
                 pseudo: req.body.creator.pseudo
             },
             medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [],

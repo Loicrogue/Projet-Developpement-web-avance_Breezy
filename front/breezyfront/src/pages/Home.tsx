@@ -26,6 +26,7 @@ import type { UserType } from '../types/UserType.ts';
 import type { LinkedUser } from '../types/LinkedUserType.ts';
 import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
 import { useGetListSubscriber } from '../hooks/useGetListSubscriber.ts';
+import UserFolSub from '../components/UserFolSub.tsx';
 
 const Home = () => {
     useCheckValidateJWT();
@@ -33,6 +34,7 @@ const Home = () => {
     const { connectedUser } = useDecodeToken();
     const { t } = useTranslation();
     const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
+    console.log(listSubscribers)
     
     const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
 
@@ -171,6 +173,12 @@ const Home = () => {
         await refetchListSubscribers();
     }
 
+    const handleOpenProfilFromSub = async (e: React.MouseEvent<HTMLDivElement, MouseEvent>, id_authentication: number | undefined) => {
+        e.preventDefault();
+        setselectedResultSearchBar(id_authentication);
+        setIsModalOpen3(true);
+    }
+
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
@@ -268,7 +276,20 @@ const Home = () => {
                                      {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
-                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">{/* Contenu de la 2ème div */}</div>
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
+                                <h2>Compte suivi (changer Langue)</h2>
+                                {listSubscribers && listSubscribers
+                                    .map((sub) => (
+                                        <UserFolSub 
+                                            key={sub.id_authentication}
+                                            id_authentication={sub.id_authentication}
+                                            pseudo={sub.pseudo}
+                                            pathProfilPicture={sub.pathProfilPicture}
+                                            at={sub.at}
+                                            handleOpenProfilFromSub={handleOpenProfilFromSub}>
+                                        </UserFolSub>
+                                ))}
+                            </div>
                         </div>
                     </div>
 

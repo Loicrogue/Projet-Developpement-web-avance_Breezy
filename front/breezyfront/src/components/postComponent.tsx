@@ -39,7 +39,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
     return (
         <div id={_id} data-id_parent={id_parent} data-id_authentication={id_authentication} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
-                <img src={creator && creator.profilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.profilPicture : ''} alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
+                <img src={creator && creator.pathProfilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.pathProfilPicture : ''} alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
                 <div className="flex flex-col w-full max-w-4xl relative">
                     <button className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                         <EllipsisHorizontalIcon className="size-7" />

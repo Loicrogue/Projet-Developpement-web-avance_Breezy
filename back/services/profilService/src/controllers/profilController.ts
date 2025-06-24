@@ -127,7 +127,7 @@ const updateFollower = async (req: any, res: any) => {
             const newFollower: LinkedUserType = {
                 id_authentication: req.body.connectedUser.id_authentication,
                 at: req.body.connectedUser.at,
-                profilPicture: req.body.connectedUser.pathProfilPicture,
+                pathProfilPicture: req.body.connectedUser.pathProfilPicture,
                 pseudo: req.body.connectedUser.pseudo
             };
 
@@ -168,7 +168,7 @@ const updateSubscriber = async(req: any, res: any) => {
             const newSubscriber: LinkedUserType = {
                 id_authentication: req.body.creator.id_authentication,
                 at: req.body.creator.at,
-                profilPicture: req.body.creator.profilPicture,
+                pathProfilPicture: req.body.creator.pathProfilPicture,
                 pseudo: req.body.creator.pseudo
             }
 

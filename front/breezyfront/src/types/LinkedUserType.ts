@@ -2,6 +2,6 @@ export type LinkedUser = {
     _id: string;
     at: string;
     id_authentication: number;
-    profilPicture: string;
+    pathProfilPicture: string;
     pseudo: string;
 }
