@@ -109,7 +109,7 @@ const createConv = async(req: any, res: any) => {
 
     const updateProfilWithConv = async (user1Id: number, user2: any): Promise<any> => {
         try {
-            const profil = await Profil.findOne({ id_user: user1Id });
+            const profil = await Profil.findOne({ id_authentication: user1Id });
 
             if (!profil) {
                 console.warn(`Profil ${user1Id} non trouvé`);
@@ -121,7 +121,7 @@ const createConv = async(req: any, res: any) => {
                 lastMessage: '',
                 seen: false,
                 targetUser: {
-                    id_user: user2.id_user,
+                    id_authentication: user2.id_authentication,
                     at: user2.at,
                     profilPicture: user2.profilPicture,
                     pseudo: user2.pseudo
@@ -131,12 +131,12 @@ const createConv = async(req: any, res: any) => {
             convs.push(newConv);
             
             const updatedProfil = await Profil.findOneAndUpdate(
-                { id_user: user1Id },
+                { id_authentication: user1Id },
                 { $set: { conversations: convs } },
                 { new: true }
             );
 
-            const added : any = await Profil.findOne({ id_user: user1Id });
+            const added : any = await Profil.findOne({ id_authentication: user1Id });
             
             return added.conversations;
 
@@ -146,8 +146,8 @@ const createConv = async(req: any, res: any) => {
         }
     };
 
-    const ok1 : [] = await updateProfilWithConv(req.body.targetUser.id_user, req.body.currentUser);
-    const ok2 : [] = await updateProfilWithConv(req.body.currentUser.id_user, req.body.targetUser);
+    const ok1 : [] = await updateProfilWithConv(req.body.targetUser.id_authentication, req.body.currentUser);
+    const ok2 : [] = await updateProfilWithConv(req.body.currentUser.id_authentication, req.body.targetUser);
 
     if (!ok1 || !ok2) {
         res.status(500).json({ error: "Erreur lors de la mise à jour des profils" });
@@ -211,7 +211,7 @@ const updateSubscriber = async(req: any, res: any) => {
         }
 
         const alreadySub = subscribe.subscribers.some((f: any) => f.id_authentication === req.body.creator.id_authentication);
-        console.log("alreadySub", alreadySub)
+
         if (alreadySub) {
                 subscribe.subscribers.pull({ id_authentication: req.body.creator.id_authentication });
                 await subscribe.save();

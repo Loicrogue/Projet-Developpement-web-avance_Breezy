@@ -38,7 +38,7 @@ const Home = () => {
     const { connectedUser } = useDecodeToken();
     const { t } = useTranslation();
     const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
-    console.log(listSubscribers)
+
     
     const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
 
@@ -266,8 +266,6 @@ const Home = () => {
 
     const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => {
         e.stopPropagation();
-        console.log("connectedUser", connectedUser)
-        console.log("creator", creator)
         await subscribe(connectedUser, creator);
         await refetchDataProfile();
         await refetchListSubscribers();
@@ -275,8 +273,8 @@ const Home = () => {
 
     const handleOpenProfilFromSub = async (e: React.MouseEvent<HTMLDivElement, MouseEvent>, id_authentication: number | undefined) => {
         e.preventDefault();
-        setselectedResultSearchBar(id_authentication);
-        setIsModalOpen3(true);
+        setSelectedResultSearchBarUser(id_authentication);
+        setIsModalOpenUser(true);
     }
 
     return (

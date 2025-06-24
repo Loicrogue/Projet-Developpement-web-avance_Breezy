@@ -82,20 +82,16 @@ const Profil = () => {
         };
 
     const handleSearchSelect = async (id: number) => {
-        console.log("id",id);
         const profilInfos = await getProfilInfos();
         let alreadyAConv = false;
         profilInfos.conversations.forEach(conversation => {
-            if(conversation.targetUser.id_user == id){
-                console.log("open already created conversation");
+            if(conversation.targetUser.id_authentication == id){
                 alreadyAConv = true;
             }     
         });
         if(!alreadyAConv){
             const newConv = await createConv(id);
-            console.log(newConv);
             setConvsRegister(prev => [...prev, newConv]);
-            console.log("nouvelle vonc", newConv);
         }
     }
 

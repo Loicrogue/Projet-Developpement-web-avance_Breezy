@@ -61,6 +61,7 @@ function DetailsPostModal({isOpen, onClose, postType, onOpenResponseModal, setSe
                     reports={postType.reports}
                     connectedUser={connectedUser} 
                     isSub={isSub}
+                    isDetail={true}
                     onClick={()=>{}} 
                     handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, postType.creator)}}/>
                 <div id="listPostResponse">

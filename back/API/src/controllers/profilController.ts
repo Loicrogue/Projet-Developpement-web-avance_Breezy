@@ -87,13 +87,13 @@ const createConv = async (req: any, res: any) => {
         
         const bodyToSend: any = {
             ...{targetUser: {
-                id_user: targetUserId,
+                id_authentication: targetUserId,
                 at: targetUserInfos.data.at,
                 profilPicture: targetUserInfos.data.pp,
                 pseudo: targetUserInfos.data.pseudo,
             },
             currentUser: {
-                id_user: currentUserId,
+                id_authentication: currentUserId,
                 at: currentUserInfos.data.at,
                 profilPicture: currentUserInfos.data.pp,
                 pseudo: currentUserInfos.data.pseudo,

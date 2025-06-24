@@ -10,7 +10,7 @@ type ModalProps = {
 };
 
 function UserFolSub({id_authentication, pathProfilPicture, pseudo, at, handleOpenProfilFromSub}: ModalProps) {
-    console.log("pathProfilPicture", pathProfilPicture)
+
     return (
         <div className="mb-5" onClick={(e) => handleOpenProfilFromSub(e, id_authentication)}>
             <div className="flex">

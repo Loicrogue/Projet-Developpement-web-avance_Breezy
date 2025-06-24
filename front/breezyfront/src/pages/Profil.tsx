@@ -119,9 +119,6 @@ const Profil = () => {
 
     const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser | undefined) => {
         e.stopPropagation();
-        console.log(connectedUser)
-        console.log(creator)
-
         await subscribe(connectedUser, creator);
         await refetchDataProfile();
         await refetchListSubscribers();
