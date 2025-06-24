@@ -1,4 +1,4 @@
-import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi, likePostApi } from "../api/postAPI";
+import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi, likePostApi } from '../api/postAPI';
 
 export async function findAllPost(accessToken: string) {
     const response = await findAllPostApi(accessToken);
@@ -20,17 +20,17 @@ export async function findPostById(accessToken: string, id_user: string) {
     return response.data;
 }
 
-export async function getPostByUserId(id=-1) {
+export async function getPostByUserId(id = -1) {
     const response = await getPostByUserIdApi(id);
     return response.data;
 }
 
-export async function searchTags(query : string) {
+export async function searchTags(query: string) {
     const response = await searchTagsApi(query);
     return response.data;
 }
 
-export async function likePost(_id: string, userId: string, increment: boolean, accessToken: string) {
-    const response = await likePostApi(_id, userId, increment, accessToken);
+export async function likePost(_id: string, userId: string, increment: boolean, accessToken: string, at: string, pseudo: string, profilePicture: string) {
+    const response = await likePostApi(_id, userId, increment, accessToken, at, pseudo, profilePicture);
     return response.data;
 }

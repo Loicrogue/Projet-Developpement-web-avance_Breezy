@@ -1,6 +1,7 @@
 import client from '../utils/client';
 import type { SearchResult } from "../types/SearchType";
 import type { FormDataInfoUserPost } from '../types/FormDataPost';
+import type { UserType } from '../types/UserType.ts';
 
 
 interface saveUserInfosResponse {
@@ -29,7 +30,7 @@ export const saveUserInfosApi = (formData : FormDataInfoUserPost, token : string
     });
 }
 
-export const checkIfFirstLoginApi = (token : string | null) =>  client.get<CheckFirstLoginResponse>('/user/checkIfFirstLogin', 
+export const checkIfFirstLoginApi = (token : string | null) =>  client.get<CheckFirstLoginResponse>('/user/checkIfFirstLogin',
   {
     headers: {
           Authorization: `Bearer ${token}`
@@ -40,5 +41,11 @@ export const searchUsersApi = (query: string, token : string | null) => client.g
   params: { query : query },
   headers: {
           Authorization: `Bearer ${token}`
+    }
+});
+
+export const decodeTokenApi = (token : string | null) => client.get<UserType>(`/user/decodeToken`, {
+    headers: {
+        Authorization: `Bearer ${token}`
     }
 });

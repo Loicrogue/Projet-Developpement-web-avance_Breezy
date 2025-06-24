@@ -124,20 +124,46 @@ const findPostById = async (req: any, res: any) => {
 };
 
 const toggleLike = async (req: any, res: any) => {
-    try {
-      const { postId, userId, increment } = req.body;
-      const post = await Post.findById(postId);
-      if (!post) return res.status(404).json({ message: "Post not found" });
-      if (increment) {
-          post.nbLike += 1;
-      } else {
-          post.nbLike -= 1;
-      }
-      await post.save();
-      res.json({ nbLike: post.nbLike });
-    } catch (err: any) {
-      res.status(500).json(err);
+  try {
+    const { postId, userId, increment, pseudo, at, profilPicture } = req.body;
+
+    const post = await Post.findById(postId);
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    // Récupérer ou créer le document LikesPost pour ce post
+    let likesDoc = await LikesPost.findOne({ id_post: postId });
+    if (!likesDoc) {
+      likesDoc = new LikesPost({ id_post: postId, likedBy: [] });
     }
+
+    const alreadyLikedIndex = likesDoc.likedBy.findIndex(
+      (u) => u.id_user === userId,
+    );
+
+    if (increment) {
+      if (alreadyLikedIndex === -1) {
+        // Ajouter le like
+        likesDoc.likedBy.push({ id_user: userId, pseudo, at, profilPicture });
+        post.nbLike += 1;
+      }
+    } else {
+      if (alreadyLikedIndex !== -1) {
+        // Retirer le like
+        likesDoc.likedBy.splice(alreadyLikedIndex, 1);
+        post.nbLike = Math.max(0, post.nbLike - 1);
+      }
+    }
+
+    await likesDoc.save();
+    await post.save();
+
+    return res.json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
+  } catch (err: any) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ message: "Server error", error: err.message });
+  }
 };
 
 export default {
