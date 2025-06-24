@@ -80,8 +80,8 @@
       },
       "rightSideBar": {
         "profilBox": {
-          "following": "Abonnements : ",
           "followers": "Abonnés : ",
+          "subscribers": "Abonnements : ",
           "addAPost": "Ajouter un post"
         },
         "profilesFollowedBox": {
@@ -124,7 +124,7 @@
       "middleBar": {
         "firstTopBox": {
           "followers": "Abonnés : ",
-          "Subscribers": "Abonnements : ",
+          "subscribers": "Abonnements : ",
           "modifyProfil": "Modifier le profil"
         },
         "secondTopBox": {

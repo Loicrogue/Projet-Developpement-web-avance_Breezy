@@ -336,7 +336,7 @@ const Home = () => {
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div className='text-breezy'>
-                                            {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.home.rightSideBar.profilBox.subscribers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full text-breezy">

@@ -80,8 +80,8 @@
       },
       "rightSideBar": {
         "profilBox": {
-          "following": "Following: ",
           "followers": "Followers: ",
+          "subscribers": "Following: ",
           "addAPost": "Add a post"
         },
         "profilesFollowedBox": {
