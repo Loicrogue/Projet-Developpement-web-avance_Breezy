@@ -2,6 +2,7 @@ import type { LinkedUser } from "./LinkedUserType";
 import React from "react";
 
 export interface convType {
+    id_conversation: string
     _id: string;
     lastMessage: string;
     seen: boolean;

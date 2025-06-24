@@ -81,7 +81,6 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
     }, [content]);
 
     const displayUserProfil = (id : number) => {
-
         setisModalOpenUser(true);
         setSelectedUserId(id);
     }

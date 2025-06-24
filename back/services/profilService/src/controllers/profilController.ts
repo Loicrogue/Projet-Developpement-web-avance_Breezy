@@ -1,6 +1,7 @@
 import { LinkedUserType } from "types/linkedUserType";
 import Profil from "../models/profilModel";
 import Subscriber from "../models/subscriberModel";
+import { v4 as uuidv4 } from 'uuid';
 
 const createProfil = async(req: any, res: any) => {
     try{
@@ -107,7 +108,7 @@ const updateProfil = async(req: any, res: any) => {
 
 const createConv = async(req: any, res: any) => {
 
-    const updateProfilWithConv = async (user1Id: number, user2: any): Promise<any> => {
+    const updateProfilWithConv = async (user1Id: number, user2: any, idConversation: string): Promise<any> => {
         try {
             const profil = await Profil.findOne({ id_authentication: user1Id });
 
@@ -118,6 +119,7 @@ const createConv = async(req: any, res: any) => {
 
             const convs = profil.conversations;
             const newConv = {
+                id_conversation: idConversation,
                 lastMessage: '',
                 seen: false,
                 targetUser: {
@@ -146,8 +148,9 @@ const createConv = async(req: any, res: any) => {
         }
     };
 
-    const ok1 : [] = await updateProfilWithConv(req.body.targetUser.id_authentication, req.body.currentUser);
-    const ok2 : [] = await updateProfilWithConv(req.body.currentUser.id_authentication, req.body.targetUser);
+    const idConv: string = uuidv4();
+    const ok1 : [] = await updateProfilWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv);
+    const ok2 : [] = await updateProfilWithConv(req.body.currentUser.id_authentication, req.body.targetUser, idConv);
 
     if (!ok1 || !ok2) {
         res.status(500).json({ error: "Erreur lors de la mise à jour des profils" });
@@ -254,3 +257,4 @@ const getListSubscribers = async(req: any, res: any) => {
 
 
 export default {createProfil, saveProfilInfos, getProfilInfos, updateProfil, updateFollower, updateSubscriber, getListSubscribers, createConv};
+
