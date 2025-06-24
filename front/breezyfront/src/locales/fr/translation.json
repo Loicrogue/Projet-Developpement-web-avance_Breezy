@@ -121,8 +121,8 @@
             },
             "middleBar": {
                 "firstTopBox": {
-                    "following": "Abonnements :",
-                    "followers": "Abonnés :",
+                    "following": "Abonnements : ",
+                    "followers": "Abonnés : ",
                     "modifyProfil": "Modifier le profil"
                 },
                 "secondTopBox": {

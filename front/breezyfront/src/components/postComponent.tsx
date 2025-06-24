@@ -14,13 +14,13 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_user, content, tags, ment
 
     const user = useDecodeToken();
 
-    const { responseProfilInfosRegister } = useGetDataProfile();
+    // const { responseProfilInfosRegister } = useGetDataProfile();
 
-    if(connectedUser && responseProfilInfosRegister){
-        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
-        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
-        connectedUser.at = responseProfilInfosRegister.at;
-    }
+    // if(connectedUser && responseProfilInfosRegister){
+    //     connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+    //     connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+    //     connectedUser.at = responseProfilInfosRegister.at;
+    // }
 
     const userId = String(user.connectedUser?.id_authentication);
     const at = String(user.connectedUser?.at);

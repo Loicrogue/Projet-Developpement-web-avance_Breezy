@@ -43,7 +43,7 @@
             "picture": "Profil picture",
             "addPicture": "Add a picture",
             "nickname": "Nickname",
-            "arobase": "@At:",
+            "arobase": "@At",
             "required" : "(required)",
             "description": "Description",
             "placeholderDescription": "I am...",
