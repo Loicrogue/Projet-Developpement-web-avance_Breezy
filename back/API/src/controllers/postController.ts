@@ -73,21 +73,20 @@ const findAllChildrenPost = async (req: any, res: any) => {
   }
 };
 
-const getPostByUserId = async(req: any, res: any) => {
-    try{
-        let id_authentication = req.query.id;
-        if (id_authentication == -1){
-            id_authentication = req.decodeToken.id_authentication
-        }
-        const result = await axios.get(
-        `${process.env.LINK_POST_SERVICE}/post/getPostByUserId`,
-        { params : { id_authentication: id_authentication } },
-        );
-        return res.status(200).json(result.data);
+const getPostByUserId = async (req: any, res: any) => {
+  try {
+    let id_authentication = req.query.id;
+    if (id_authentication == -1) {
+      id_authentication = req.decodeToken.id_authentication;
     }
-    catch(err: any){
-        res.status(500).json(err);
-    }
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPostByUserId`,
+      { params: { id_authentication: id_authentication } },
+    );
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
 };
 
 const searchUsers = async (req: any, res: any) => {
@@ -120,16 +119,16 @@ const findPostById = async (req: any, res: any) => {
   }
 };
 
-const searchTags = async(req: any, res: any) => {
-    try{
-        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/searchTags`,
-            {params : req.query}
-        );
-        res.status(200).json({tags : result.data.tags, posts : result.data.posts});
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
+const searchTags = async (req: any, res: any) => {
+  try {
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/searchTags`,
+      { params: req.query },
+    );
+    res.status(200).json({ tags: result.data.tags, posts: result.data.posts });
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
 };
 
 const getPaginatedPosts = async (req: any, res: any) => {
@@ -157,7 +156,9 @@ const getPaginatedPostsByUser = async (req: any, res: any) => {
     const { limit, before, lastId, id_authentication } = req.query;
 
     if (!id_authentication) {
-      return res.status(400).json({ error: "Paramètre 'id_authentication' requis" });
+      return res
+        .status(400)
+        .json({ error: "Paramètre 'id_authentication' requis" });
     }
 
     const result = await axios.get(
@@ -181,6 +182,19 @@ const getPaginatedPostsByUser = async (req: any, res: any) => {
   }
 };
 
+const toggleLike = async (req: any, res: any) => {
+  try {
+    const result = await axios.post(
+      `${process.env.LINK_POST_SERVICE}/post/likePost`,
+      req.body,
+      { headers: req.headers },
+    );
+    res.status(200).json(result.data);
+  } catch (err) {
+    res.status(500).json(err?.response?.data || err.message || err);
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -191,4 +205,5 @@ export default {
   findPostById,
   getPaginatedPosts,
   getPaginatedPostsByUser,
+  toggleLike,
 };

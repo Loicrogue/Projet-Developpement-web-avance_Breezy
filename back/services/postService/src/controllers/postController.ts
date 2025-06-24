@@ -1,47 +1,48 @@
 import Post from "../models/postModel";
+import LikesPost from "../models/likesPostModel";
 
-const createPost = async(req: any, res: any) => {
-    try{
+const createPost = async (req: any, res: any) => {
+  try {
+    const wordsTab: string[] = req.body.content.split(" ");
+    let tags: string[] = [];
+    let mentions: string[] = [];
+    wordsTab.forEach((word) => {
+      if (word[0] == "#") {
+        tags.push(word.slice(1, word.length));
+      }
+      if (word[0] == "@") {
+        mentions.push(word.slice(1, word.length));
+      }
+    });
 
-      const wordsTab : string[] = req.body.content.split(" ");
-      let tags : string[] = [];
-      let mentions : string[] = [];
-      wordsTab.forEach(word => {
-          if(word[0] == "#"){
-              tags.push(word.slice(1,word.length));
-          }
-          if(word[0] == "@"){
-              mentions.push(word.slice(1,word.length));
-          }
-      });
-
-        const newPost = new Post({
-            id_authentication: req.body.decodeJWT.id_authentication,
-            id_parent: req.body.id_parent == '' || null ? null : req.body.id_parent,
-            content: req.body.content,
-            tags: tags,
-            mentions: mentions,
-            nbLike: 0,
-            datePost: Date.now(),
-            dateLastModif: null,
-            isPublished: true,
-            creator: {
-                id_authentication: req.body.decodeJWT.id_authentication,
-                at: req.body.creator.at,
-                pathProfilPicture: req.body.creator.pp,
-                pseudo: req.body.creator.pseudo
-            },
-            medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [],
-            reports: [],
-        });
-        await newPost.save();
-        res.status(200).json({post: newPost});
-    }
-    catch(err: any){
-        console.log(err);
-        res.status(500).json(err);
-    }
-}
+    const newPost = new Post({
+      id_authentication: req.body.decodeJWT.id_authentication,
+      id_parent: req.body.id_parent == "" || null ? null : req.body.id_parent,
+      content: req.body.content,
+      tags: tags,
+      mentions: mentions,
+      nbLike: 0,
+      datePost: Date.now(),
+      dateLastModif: null,
+      isPublished: true,
+      creator: {
+        id_authentication: req.body.decodeJWT.id_authentication,
+        at: req.body.creator.at,
+        pathProfilPicture: req.body.creator.pp,
+        pseudo: req.body.creator.pseudo,
+      },
+      medias: req.body.fileName
+        ? [{ pathMedia: req.body.fileName, order: 1 }]
+        : [],
+      reports: [],
+    });
+    await newPost.save();
+    res.status(200).json({ post: newPost });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
 
 const findAllPost = async (req: any, res: any) => {
   try {
@@ -70,7 +71,9 @@ const findAllChildrenPost = async (req: any, res: any) => {
 
 const getPostByUserId = async (req: any, res: any) => {
   try {
-    const users = await Post.find({ "creator.id_authentication": req.query.id_authentication });
+    const users = await Post.find({
+      "creator.id_authentication": req.query.id_authentication,
+    });
     res.status(200).json(users);
   } catch (err: any) {
     console.log(err);
@@ -82,23 +85,22 @@ const searchTags = async (req: any, res: any) => {
   try {
     const search = req.query.query;
 
-        const posts = await Post.find({
-        tags: {
-          $elemMatch: {
-            $regex: search,
-            $options: "i" // insensible à la casse
-          }
-        }
-      })
-        .limit(6);
+    const posts = await Post.find({
+      tags: {
+        $elemMatch: {
+          $regex: search,
+          $options: "i", // insensible à la casse
+        },
+      },
+    }).limit(6);
 
-      const tags = posts.flatMap(post =>
-        post.tags.map((tag: string) => ({
-          id: post.creator.id_authentication,
-          name: '#' + tag,
-          type: 'tag'
-        }))
-      );
+    const tags = posts.flatMap((post) =>
+      post.tags.map((tag: string) => ({
+        id: post.creator.id_authentication,
+        name: "#" + tag,
+        type: "tag",
+      })),
+    );
 
     const uniqueTagMap = new Map<string, { id: number; name: string }>();
 
@@ -108,18 +110,18 @@ const searchTags = async (req: any, res: any) => {
       }
     }
 
-      const uniqueTags: { id: number; name: string }[] = Array.from(uniqueTagMap.values());
-      const final = uniqueTags.filter(tag =>
-        tag.name.toLowerCase().includes(search.toLowerCase())
-      );
+    const uniqueTags: { id: number; name: string }[] = Array.from(
+      uniqueTagMap.values(),
+    );
+    const final = uniqueTags.filter((tag) =>
+      tag.name.toLowerCase().includes(search.toLowerCase()),
+    );
 
-      res.status(200).json({tags : final, posts : posts});
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
-}
-
+    res.status(200).json({ tags: final, posts: posts });
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
+};
 
 const getPaginatedPostsByUser = async (req: any, res: any) => {
   try {
@@ -129,12 +131,17 @@ const getPaginatedPostsByUser = async (req: any, res: any) => {
     const id_authentication = req.query.id_authentication;
 
     if (!id_authentication) {
-      return res.status(400).json({ message: "Paramètre 'id_authentication' requis" });
+      return res
+        .status(400)
+        .json({ message: "Paramètre 'id_authentication' requis" });
     }
 
     // Construire la requête avec $and
     const query: any = {
-      $and: [{ id_parent: null }, { "creator.id_authentication": id_authentication }],
+      $and: [
+        { id_parent: null },
+        { "creator.id_authentication": id_authentication },
+      ],
     };
 
     if (before && lastId) {
@@ -198,6 +205,56 @@ const getPaginatedPosts = async (req: any, res: any) => {
   }
 };
 
+const toggleLike = async (req: any, res: any) => {
+  try {
+    const { postId, userId, increment, pseudo, at, profilPicture } = req.body;
+
+    const post = await Post.findById(postId);
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    // Récupérer ou créer le document LikesPost pour ce post
+    let likesDoc = await LikesPost.findOne({ id_post: postId });
+    if (!likesDoc) {
+      likesDoc = new LikesPost({ id_post: postId, likedBy: [] });
+    }
+
+    const alreadyLikedIndex = likesDoc.likedBy.findIndex(
+      (u) => u.id_authentication.toString() === userId.toString(),
+    );
+
+    if (increment) {
+      if (alreadyLikedIndex === -1) {
+        // Ajouter le like
+        likesDoc.likedBy.push({
+          id_authentication: userId,
+          pseudo,
+          at,
+          profilPicture,
+        });
+        post.nbLike += 1;
+      }
+    } else {
+      if (alreadyLikedIndex !== -1) {
+        // Retirer le like
+        likesDoc.likedBy.splice(alreadyLikedIndex, 1);
+        post.nbLike = Math.max(0, post.nbLike - 1);
+      }
+    }
+
+    await likesDoc.save();
+    post.markModified("nbLike");
+    post.markModified("likedBy");
+    await post.save();
+
+    return res.json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
+  } catch (err: any) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ message: "Server error", error: err.message });
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -207,4 +264,5 @@ export default {
   findPostById,
   getPaginatedPosts,
   getPaginatedPostsByUser,
+  toggleLike,
 };

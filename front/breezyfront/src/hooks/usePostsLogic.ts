@@ -16,7 +16,7 @@ import { useDecodeToken } from './useGetDecodeToken.ts';
 export function usePostsLogic(options?: { userId?: number }) {
     // ID utilisateur pour filtrer (profil)
     const userId = options?.userId;
-    const { connectedUser } = useDecodeToken(); 
+    const { connectedUser } = useDecodeToken();
     // Modals
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isModalOpen2, setIsModalOpen2] = useState(false);
@@ -26,10 +26,29 @@ export function usePostsLogic(options?: { userId?: number }) {
     // Token
     const accessToken: string | null = localStorage.getItem('accessToken');
     const { listSubscribers, refetchListSubscribers } = useGetListSubscriber(connectedUser?.id_authentication);
-    const { selectedPost, setSelectedPost, isDetailsModalOpen, setIsDetailsModalOpen, isResponseModalOpen, setIsResponseModalOpen, backChange, 
-        openDetailsModal, openResponseModal, isModalOpenUser, isModalOpenTag, selectedUserId, selectedTag,setisModalOpenUser, setisModalOpenTag, 
-        setSelectedUserId, setSelectedTag, displayUserProfil, displayPostsByTag } =
-        usePostModals(accessToken);
+    const {
+        selectedPost,
+        setSelectedPost,
+        isDetailsModalOpen,
+        setIsDetailsModalOpen,
+        isResponseModalOpen,
+        setIsResponseModalOpen,
+        backChange,
+        openDetailsModal,
+        openResponseModal,
+        isModalOpenUser,
+        isModalOpenTag,
+        selectedUserId,
+        selectedTag,
+        setisModalOpenUser,
+        setisModalOpenTag,
+        setSelectedUserId,
+        setSelectedTag,
+        displayUserProfil,
+        displayPostsByTag,
+        isIconGrowing,
+        setIsIconGrowing,
+    } = usePostModals(accessToken);
 
     // Profil infos
     const { responseProfilInfosRegister, refetchDataProfile } = useGetDataProfile();
@@ -76,7 +95,7 @@ export function usePostsLogic(options?: { userId?: number }) {
         await subscribe(connectedUser, creator);
         await refetchDataProfile();
         await refetchListSubscribers();
-    }
+    };
 
     // Chargement paginé des posts
     const loadPosts = async () => {
@@ -93,8 +112,6 @@ export function usePostsLogic(options?: { userId?: number }) {
                 setBefore(new Date(lastPost.datePost).toISOString());
                 setLastId(lastPost._id);
             }
-
-
 
             setPosts((prevPosts) => {
                 const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
@@ -145,7 +162,7 @@ export function usePostsLogic(options?: { userId?: number }) {
 
             setIsResponseModalOpen(false);
             setIsDetailsModalOpen(true);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
@@ -154,44 +171,42 @@ export function usePostsLogic(options?: { userId?: number }) {
         setFormDataResponse({ content: '', image: null });
     };
 
-        const processContent = async (content: string) => {
-            const words = content.split(" ");
-            const results: { word: string; id?: number; type: string }[] = [];
+    const processContent = async (content: string) => {
+        const words = content.split(' ');
+        const results: { word: string; id?: number; type: string }[] = [];
 
-            for (const word of words) {
-                if (word.startsWith("@")) {
-                    const users = await searchUsers(word.slice(1));
-                    
-                    if (users.length == 1 ){
-                        const user = users[0];
-                        results.push({
+        for (const word of words) {
+            if (word.startsWith('@')) {
+                const users = await searchUsers(word.slice(1));
+
+                if (users.length == 1) {
+                    const user = users[0];
+                    results.push({
                         word,
-                        id: user.id, 
+                        id: user.id,
                         type: 'user',
-                        });
-                    } else {
-                        results.push({ word, type: 'basic' });
-                    }
-                }
-                else if (word.startsWith("#")) {
-                    const result = await searchTags(word.slice(1));
-                    const tags = result.tags;
-                    
-                    if (tags.length == 1 ){
-                        results.push({
-                        word,
-                        type: 'tag',
-                        });
-                    } else {
-                        results.push({ word, type: 'basic' });
-                    }
-                }
-                else {
+                    });
+                } else {
                     results.push({ word, type: 'basic' });
                 }
+            } else if (word.startsWith('#')) {
+                const result = await searchTags(word.slice(1));
+                const tags = result.tags;
+
+                if (tags.length == 1) {
+                    results.push({
+                        word,
+                        type: 'tag',
+                    });
+                } else {
+                    results.push({ word, type: 'basic' });
+                }
+            } else {
+                results.push({ word, type: 'basic' });
             }
-            setParsedContent(results);
-        };
+        }
+        setParsedContent(results);
+    };
 
     return {
         isModalOpen,
@@ -229,9 +244,9 @@ export function usePostsLogic(options?: { userId?: number }) {
         refetchDataProfile,
         responseProfilInfosRegister,
         handleSubscribe,
-        isModalOpenUser, 
-        isModalOpenTag, 
-        selectedUserId, 
+        isModalOpenUser,
+        isModalOpenTag,
+        selectedUserId,
         selectedTag,
         setisModalOpenUser,
         setisModalOpenTag,
@@ -241,6 +256,8 @@ export function usePostsLogic(options?: { userId?: number }) {
         processContent,
         parsedContent,
         displayUserProfil,
-        displayPostsByTag
+        displayPostsByTag,
+        isIconGrowing,
+        setIsIconGrowing,
     };
 }

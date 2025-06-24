@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
@@ -6,13 +6,11 @@ import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
 // Types
 import type { PostType } from '../types/PostType';
 
-
 // Hooks custom
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
 
 // Services
-
 
 // Components
 import LogoComponent from '../components/logoComponent';
@@ -23,8 +21,7 @@ import MenuComponent from '../components/menuComponent';
 import CreatePostModal from '../components/modals/createPostModal';
 import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
-import { useGetAllPost } from '../hooks/useGetAllPost.ts';
-import { createPost, findPostById, searchTags } from '../services/postService.ts';
+import { createPost, searchTags } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
@@ -33,10 +30,10 @@ import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
 import { searchUsers } from '../services/userService.ts';
 import { usePostsLogic } from '../hooks/usePostsLogic.ts';
 import type { SearchResultFill } from '../types/SearchType.ts';
-import Post from '../components/postComponent.tsx';
 import UserFolSub from '../components/UserFolSub.tsx';
 import ViewPostsFromTag from '../components/modals/viewPostsFromTag.tsx';
 import PostsList from '../components/PostsList.tsx';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
     // Validation et premiers accès
@@ -44,15 +41,14 @@ const Home = () => {
     useCheckIfFirstLogin();
     const { connectedUser } = useDecodeToken();
     const { t } = useTranslation();
+    const navigate = useNavigate();
 
     const {
         isModalOpen,
         setIsModalOpen,
         isModalOpen2,
         setIsModalOpen2,
-        selectedImage,
         setSelectedImage,
-        closeImageModal,
         accessToken,
         selectedPost,
         setSelectedPost,
@@ -65,26 +61,20 @@ const Home = () => {
         openResponseModal,
         posts,
         setPosts,
-        loading,
         formDataResponse,
         setFormDataResponse,
         scrollableDivRef,
         handleSubmitResponsePost,
-        refetchDataProfile,
         responseProfilInfosRegister,
-        isModalOpenUser, 
-        isModalOpenTag, 
-        selectedUserId, 
-        selectedTag,
-        setisModalOpenUser,
+        isModalOpenTag,
         setisModalOpenTag,
-        setSelectedUserId,
-        setSelectedTag,
         listSubscribers,
-        handleSubscribe
-    } = usePostsLogic({ userId: 0 });  
+        handleSubscribe,
+        isIconGrowing,
+        setIsIconGrowing,
+    } = usePostsLogic({ userId: 0 });
 
-    if(connectedUser && responseProfilInfosRegister){
+    if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
         connectedUser.pseudo = responseProfilInfosRegister.pseudo;
         connectedUser.at = responseProfilInfosRegister.at;
@@ -96,14 +86,14 @@ const Home = () => {
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
 
-    const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>(); 
+    const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>();
     const [selectedResultSearchBarTag, setSelectedResultSearchBarTag] = useState<string>();
 
     const [isModalOpen3, setIsModalOpen3] = useState(false);
 
     const [formData, setFormData] = useState<FormDataPost>({
         content: '',
-        image: null
+        image: null,
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -112,89 +102,87 @@ const Home = () => {
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
-    const contentFormat = (e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value : string) => {
-        
-        if(value == ""){
+    const contentFormat = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value: string) => {
+        if (value == '') {
             setIsTagOrUserTrigger(false);
         } else {
             //Take the cursor position
             const cursorPosition = e.target.selectionStart;
-            if( cursorPosition){
+            if (cursorPosition) {
                 let i = cursorPosition;
                 //Get the first letter of the word beeing written
-                while(i > 0){
-                    if (value[i-1] == " ") break;
+                while (i > 0) {
+                    if (value[i - 1] == ' ') break;
                     i--;
                 }
-                //If the first letter refer to a tag or a mention 
-                if( value[i] == "@" || value[i] == "#"){
-
+                //If the first letter refer to a tag or a mention
+                if (value[i] == '@' || value[i] == '#') {
                     let j = cursorPosition;
                     //Check when the word end
-                    while(j < value.length){
-                        if (value[j-1] == " ") break;
+                    while (j < value.length) {
+                        if (value[j - 1] == ' ') break;
                         j++;
                     }
-                    const word = value.slice(i+1, j);
+                    const word = value.slice(i + 1, j);
 
-                    if ( value[i] == "@"){
+                    if (value[i] == '@') {
                         const getResults = async () => {
                             const result = await searchUsers(word);
-                            if(result.length != 0) setIsTagOrUserTrigger(true);
+                            if (result.length != 0) setIsTagOrUserTrigger(true);
                             const resultsArray = result.map((result) => ({
                                 name: result.name,
                                 start: i,
                                 end: j,
-                                inputRef: e
+                                inputRef: e,
                             }));
                             setSearchResults(resultsArray);
-                        }
+                        };
                         getResults();
                     }
-                    if ( value[i] == "#"){
+                    if (value[i] == '#') {
                         const getResults = async () => {
                             const results = await searchTags(word);
                             const result = results.tags;
-                            if(result.length != 0) setIsTagOrUserTrigger(true);
+                            if (result.length != 0) setIsTagOrUserTrigger(true);
                             const resultsArray = result.map((result) => ({
                                 name: result.name,
                                 start: i,
                                 end: j,
-                                inputRef: e
+                                inputRef: e,
                             }));
                             setSearchResults(resultsArray);
-                        }
+                        };
                         getResults();
-                    }
-                    else{
+                    } else {
                         setIsTagOrUserTrigger(false);
                     }
-                } else { setIsTagOrUserTrigger(false); }
+                } else {
+                    setIsTagOrUserTrigger(false);
+                }
             }
         }
-    }
-    
-    const fillPreview = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    };
+
+    const fillPreview = (nameEntry: string, start: number, end: number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value;
         const newValue = value.slice(0, start) + nameEntry + value.slice(end);
         setFormData((prev) => ({
             ...prev,
-            [e.target.name]: newValue
+            [e.target.name]: newValue,
         }));
         setIsTagOrUserTrigger(false);
-    }
+    };
 
-     const fillPreviewResponse = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const fillPreviewResponse = (nameEntry: string, start: number, end: number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value;
         const newValue = value.slice(0, start) + nameEntry + value.slice(end);
         setFormDataResponse((prev) => ({
             ...prev,
-            [e.target.name]: newValue
+            [e.target.name]: newValue,
         }));
         setIsTagOrUserTrigger(false);
+    };
 
-    }
-    
     const handleChangeImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
@@ -215,7 +203,7 @@ const Home = () => {
 
             setPosts((prevPosts) => [newPost, ...prevPosts]);
             setIsModalOpen2(false);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);
             if (error.response) alert(error.response.data.error);
@@ -254,7 +242,7 @@ const Home = () => {
         e.preventDefault();
         setSelectedResultSearchBarUser(id_authentication);
         setIsModalOpen3(true);
-    }
+    };
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
@@ -271,35 +259,55 @@ const Home = () => {
                                         ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(false)}
                                     >
-                                        Flux
+                                        {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(true)}
                                     >
-                                        Abonnés
+                                        {t('pages.home.middleBar.firstTopBox.followers')}
                                     </button>
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
-                                    <MagnifyingGlassIcon className="w-5 h-5 text-green-breezy m-3 cursor-pointer" />
+                                    <MagnifyingGlassIcon
+                                        className={`w-5 h-5 text-green-breezy rounded hover:bg-green-breezy/10 m-3 cursor-pointer transition-all duration-300 ${isIconGrowing ? 'scale-150' : ''}`}
+                                        onClick={() => {
+                                            setIsIconGrowing(true);
+                                            setTimeout(() => setIsIconGrowing(false), 300);
+                                        }}
+                                    />
                                     <SearchBar searchUsers={true} searchTags={true} onSelect={handleSearchSelect} />
-                                    <button type="button" className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300">
+                                    <button
+                                        type="button"
+                                        className="p-2 rounded-4xl hover:bg-green-breezy/10 cursor-pointer transition duration-300"
+                                        onClick={(e) => {
+                                            const icon = e.currentTarget.querySelector('svg') as unknown as HTMLElement;
+                                            if (icon) {
+                                                icon.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], {
+                                                    duration: 1000,
+                                                    easing: 'ease-in-out',
+                                                });
+                                            }
+                                            setTimeout(() => navigate(0), 1000);
+                                        }}
+                                    >
                                         <ArrowPathIcon className="size-6 text-green-breezy" />
                                     </button>
                                 </div>
                             </div>
                             <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    <PostsList posts={posts} 
-                                               filterCondition={showAbonnes} 
-                                               onOpenDetails={openDetailsModal} 
-                                               onImageClick={setSelectedImage} 
-                                               onOpenResponse={openResponseModal} 
-                                               listSubscribers={listSubscribers} 
-                                               connectedUser={connectedUser} 
-                                               handleSubscribe={handleSubscribe}>
-                                    </PostsList>
+                                    <PostsList
+                                        posts={posts}
+                                        filterCondition={showAbonnes}
+                                        onOpenDetails={openDetailsModal}
+                                        onImageClick={setSelectedImage}
+                                        onOpenResponse={openResponseModal}
+                                        listSubscribers={listSubscribers}
+                                        connectedUser={connectedUser}
+                                        handleSubscribe={handleSubscribe}
+                                    ></PostsList>
                                 </div>
                             </div>
                         </div>
@@ -325,7 +333,7 @@ const Home = () => {
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
                                         <div>
-                                           {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                            {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
                                     <div className="whitespace-pre-wrap break-words px-3 w-full">
@@ -338,22 +346,22 @@ const Home = () => {
                                     className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-end text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300 mt-auto"
                                     onClick={() => setIsModalOpen2(true)}
                                 >
-                                     {t('pages.home.rightSideBar.profilBox.addAPost')}
+                                    {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                                 <h2>Compte suivi (changer Langue)</h2>
-                                {listSubscribers && listSubscribers
-                                    .map((sub) => (
-                                        <UserFolSub 
+                                {listSubscribers &&
+                                    listSubscribers.map((sub) => (
+                                        <UserFolSub
                                             key={sub.id_authentication}
                                             id_authentication={sub.id_authentication}
                                             pseudo={sub.pseudo}
                                             pathProfilPicture={sub.pathProfilPicture}
                                             at={sub.at}
-                                            handleOpenProfilFromSub={handleOpenProfilFromSub}>
-                                        </UserFolSub>
-                                ))}
+                                            handleOpenProfilFromSub={handleOpenProfilFromSub}
+                                        ></UserFolSub>
+                                    ))}
                             </div>
                         </div>
                     </div>
@@ -377,11 +385,15 @@ const Home = () => {
                             />
                             {isTagOrUserTrigger && (
                                 <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
-                                        {searchResults.map((result, index) => (
-                                            <li key={`${result.name}-${index}`} onClick={() => fillPreview(result.name, result.start, result.end, result.inputRef)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                                                {result.name}
-                                            </li>
-                                        ))}
+                                    {searchResults.map((result, index) => (
+                                        <li
+                                            key={`${result.name}-${index}`}
+                                            onClick={() => fillPreview(result.name, result.start, result.end, result.inputRef)}
+                                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                                        >
+                                            {result.name}
+                                        </li>
+                                    ))}
                                 </ul>
                             )}
                         </ModalComponent>
@@ -447,11 +459,18 @@ const Home = () => {
 };
 
 export default Home;
+
 function setIsTagOrUserTrigger(arg0: boolean) {
     throw new Error('Function not implemented.');
 }
 
-function setSearchResults(resultsArray: { name: string; start: number; end: number; inputRef: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>; }[]) {
+function setSearchResults(
+    resultsArray: {
+        name: string;
+        start: number;
+        end: number;
+        inputRef: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
+    }[],
+) {
     throw new Error('Function not implemented.');
 }
-

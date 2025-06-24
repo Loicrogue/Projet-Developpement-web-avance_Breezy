@@ -1,5 +1,5 @@
 import type { PostType } from '../types/PostType';
-import type { SearchResult, SearchResultTags } from '../types/SearchType';
+import type { SearchResultTags } from '../types/SearchType';
 import client from '../utils/client';
 
 export const findAllPostApi = (accessToken: string) =>
@@ -46,27 +46,26 @@ export const createPostApi = (id_parent: string | null, content: string, image: 
     });
 };
 
-export const searchTagsApi = (query : string) => client.get<SearchResultTags>('post/searchTags', {
-    params: { query : query},
-    headers: {
-      Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
-      'Content-Type': 'application/json'
-    }
-});
+export const searchTagsApi = (query: string) =>
+    client.get<SearchResultTags>('post/searchTags', {
+        params: { query: query },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+            'Content-Type': 'application/json',
+        },
+    });
 
-
-
-export const findPostByIdApi = (accessToken:  string, id_authentication: string) => {
-  return client.get<PostType>(`post/findPostById`, {
-      params: {
-          _id: id_authentication
-      },
-      headers: {
-        Authorization: 'Bearer ' + accessToken,
-        'Content-Type': 'application/json'
-      }
-  });
-}
+export const findPostByIdApi = (accessToken: string, id_authentication: string) => {
+    return client.get<PostType>(`post/findPostById`, {
+        params: {
+            _id: id_authentication,
+        },
+        headers: {
+            Authorization: 'Bearer ' + accessToken,
+            'Content-Type': 'application/json',
+        },
+    });
+};
 
 export const getPaginatedPostsApi = (limit: number, before?: string | null, lastId?: string | null) => {
     return client.get<PostType[]>('post/getPaginatedPosts', {
@@ -86,4 +85,24 @@ export const getPaginatedPostsByUserApi = (id_authentication: number, limit: num
             'Content-Type': 'application/json',
         },
     });
+};
+
+export const likePostApi = (postId: string, userId: string, increment: boolean, at: string, pseudo: string, profilPicture: string) => {
+    return client.post(
+        'post/likePost',
+        {
+            postId,
+            userId,
+            increment,
+            pseudo,
+            at,
+            profilPicture,
+        },
+        {
+            headers: {
+                Authorization: 'Bearer' + localStorage.getItem('accessToken'),
+                'Content-Type': 'application/json',
+            },
+        },
+    );
 };

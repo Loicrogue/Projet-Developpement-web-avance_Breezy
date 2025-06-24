@@ -8,28 +8,88 @@ import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
 import { usePostsLogic } from '../hooks/usePostsLogic';
 import ViewPostsFromTag from './modals/viewPostsFromTag';
+import { likePost } from '../services/postService.ts';
+import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
+import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
 
-const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
+const Post: React.FC<PostType> = ({
+    _id,
+    id_parent,
+    id_authentication,
+    content,
+    tags,
+    nbLike,
+    datePost,
+    dateLastModif,
+    isPublished,
+    creator,
+    medias,
+    reports,
+    connectedUser,
+    isSub,
+    onClick,
+    onImageClick,
+    onOpenResponse,
+    handleSubscribe,
+}) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-    const toggleLike = (postId: string) => {
-        setLikedPosts((prev) => ({
+    const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
+
+    const user = useDecodeToken();
+
+    const { responseProfilInfosRegister } = useGetDataProfile();
+
+    if (connectedUser && responseProfilInfosRegister) {
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
+
+    const userId = String(user.connectedUser?.id_authentication);
+    const at = String(user.connectedUser?.at);
+    const pseudo = String(user.connectedUser?.pseudo);
+    const profilePicture = String(user.connectedUser?.pathProfilPicture);
+
+    const toggleLike = async (postId: string) => {
+        const wasLiked = likedPosts[postId] || false;
+        const increment = !wasLiked;
+
+        setLikedPosts((prev) => ({ ...prev, [postId]: increment }));
+        setLikesCount((prev) => ({
             ...prev,
-            [postId]: !prev[postId],
+            [postId]: (prev[postId] || 0) + (increment ? 1 : -1),
         }));
+
+        try {
+            const response = (await likePost(postId, userId, increment, at, pseudo, profilePicture)) as {
+                nbLike: number;
+                likedBy: { id_authentication: string | number; at?: string; pseudo?: string; _id?: string }[];
+            };
+            // likedBy est un tableau d’utilisateurs qui ont liké le post
+            const likedByArray = response.likedBy || [];
+
+            // Vérifier si l’utilisateur connecté est dans ce tableau
+            const isLikedByUser = likedByArray.some((likeUser) => likeUser.id_authentication.toString() === userId.toString());
+
+            // Mettre à jour ton state likedPosts avec cette info
+            setLikedPosts((prev) => ({ ...prev, [postId]: isLikedByUser }));
+
+            // Mettre à jour le compteur aussi si besoin
+            setLikesCount((prev) => ({ ...prev, [postId]: response.nbLike }));
+        } catch (error) {
+            // rollback en cas d’erreur
+            setLikedPosts((prev) => ({ ...prev, [postId]: wasLiked }));
+            setLikesCount((prev) => ({
+                ...prev,
+                [postId]: (prev[postId] || 0) + (increment ? -1 : 1),
+            }));
+            console.error('Erreur lors du like/unlike :', error);
+        }
     };
 
-    const {
-        parsedContent,
-        processContent,
-        displayUserProfil,
-        displayPostsByTag,
-        isModalOpenUser,
-        isModalOpenTag,
-        setisModalOpenUser,
-        setisModalOpenTag,
-        selectedUserId,
-        selectedTag
-    } = usePostsLogic({ userId: 0 });  
+    const { parsedContent, processContent, displayUserProfil, displayPostsByTag, isModalOpenUser, isModalOpenTag, setisModalOpenUser, setisModalOpenTag, selectedUserId, selectedTag } = usePostsLogic({
+        userId: 0,
+    });
 
     useEffect(() => {
         processContent(content);
@@ -60,7 +120,11 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
     return (
         <div id={_id} data-id_parent={id_parent} data-id_authentication={id_authentication} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
             <div className="flex items-start gap-4 cursor-pointer rounded-xl">
-                <img src={creator && creator.pathProfilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.pathProfilPicture : ''} alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
+                <img
+                    src={creator && creator.pathProfilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + creator.pathProfilPicture : ''}
+                    alt="Profile"
+                    className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover"
+                />
                 <div className="flex flex-col w-full max-w-4xl relative">
                     <button className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                         <EllipsisHorizontalIcon className="size-7" />
@@ -84,31 +148,31 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                     <div className="max-w-5xl">
                         <span className="mt-2 text-base break-words whitespace-pre-wrap">
                             {parsedContent.map((item, index) => {
-                                if (item.type == "user" && item.id != null) {
+                                if (item.type == 'user' && item.id != null) {
                                     return (
                                         <a
-                                        key={index}
-                                        className="text-blue-600 hover:underline cursor-pointer"
-                                        onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                            e.stopPropagation();
-                                            displayUserProfil(e, item.id!)}
-                                        }
+                                            key={index}
+                                            className="text-blue-600 hover:underline cursor-pointer"
+                                            onClick={(e: React.MouseEvent<HTMLElement>) => {
+                                                e.stopPropagation();
+                                                displayUserProfil(e, item.id!);
+                                            }}
                                         >
-                                        {item.word}&nbsp;
+                                            {item.word}&nbsp;
                                         </a>
                                     );
                                 }
-                                if (item.type == "tag" ) {
+                                if (item.type == 'tag') {
                                     return (
                                         <a
-                                        key={index}
-                                        className="text-red-600 hover:underline cursor-pointer"
-                                        onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                            e.stopPropagation();
-                                            displayPostsByTag(e, item.word!)
-                                        }}
+                                            key={index}
+                                            className="text-red-600 hover:underline cursor-pointer"
+                                            onClick={(e: React.MouseEvent<HTMLElement>) => {
+                                                e.stopPropagation();
+                                                displayPostsByTag(e, item.word!);
+                                            }}
                                         >
-                                        {item.word}&nbsp;
+                                            {item.word}&nbsp;
                                         </a>
                                     );
                                 }
@@ -141,7 +205,7 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                                 }}
                                 aria-label="Répondre"
                             >
-                                <ChatBubbleOvalLeftEllipsisIcon className="text-black hover:text-green-breezy size-6 cursor-pointer" />
+                                <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
                             <span className="ms-1">TODO</span>
                         </div>
@@ -157,10 +221,10 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                                 {likedPosts[_id] ? (
                                     <HeartIconSolid className="text-green-breezy size-6 cursor-pointer" />
                                 ) : (
-                                    <HeartIcon className="size-6 cursor-pointer text-black hover:text-green-breezy" />
+                                    <HeartIcon className="size-6 cursor-pointer text-breezy hover:text-green-breezy" />
                                 )}
                             </button>
-                            <span className="ms-1">{nbLike}</span>
+                            <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
                         </div>
                     </div>
                 </div>

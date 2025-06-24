@@ -11,6 +11,8 @@ export const usePostModals = (accessToken: string | null) => {
     const [selectedUserId, setSelectedUserId] = useState<number>();
     const [selectedTag, setSelectedTag] = useState<string>();
 
+    const [isIconGrowing, setIsIconGrowing] = useState(false);
+
     const backChange = async () => {
         if (selectedPost) {
             if (!accessToken) return;
@@ -65,6 +67,8 @@ export const usePostModals = (accessToken: string | null) => {
         setisModalOpenUser,
         setisModalOpenTag,
         setSelectedUserId,
-        setSelectedTag
+        setSelectedTag,
+        isIconGrowing,
+        setIsIconGrowing
     };
 };
