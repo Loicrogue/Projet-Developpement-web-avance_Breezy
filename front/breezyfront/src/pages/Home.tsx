@@ -355,7 +355,7 @@ const Home = () => {
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                 <span className='text-xl text-breezy'>{t('pages.home.rightSideBar.profilesFollowedBox.title')}</span>
                                 <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-child-container-breezy bg-child-child-container-breezy rounded-xl">
-                                    <div className="flex flex-col flex-grow items-start mt-2 px-3 gap-2 w-full">
+                                    <div className="flex flex-col flex-grow items-start mt-4 px-3 gap-2 w-full">
                                         {listSubscribers && listSubscribers.length > 0 ? (
                                             listSubscribers.map((sub) => (
                                                 <React.Fragment key={sub.id_authentication}>
