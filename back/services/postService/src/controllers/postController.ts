@@ -43,30 +43,30 @@ const createPost = async(req: any, res: any) => {
     }
 }
 
-const findAllPost = async(req: any, res: any) => {
-    try{
-        const listPost = await Post.find({
-            id_parent: null
-        });
-        res.status(200).json(listPost);
-    }
-    catch(err: any){
-        console.log(err);
-        res.status(500).json(err);
-    }
-}
+const findAllPost = async (req: any, res: any) => {
+  try {
+    const listPost = await Post.find({
+      id_parent: null,
+    });
+    res.status(200).json(listPost);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
 
-const findAllChildrenPost = async(req: any, res: any) => {
-    try{
-        res.status(200).json(await Post.find({
-            id_parent: req.query.id_parent
-        }));
-    }
-    catch(err: any){
-        console.log(err);
-        res.status(500).json(err);
-    }
-}
+const findAllChildrenPost = async (req: any, res: any) => {
+  try {
+    res.status(200).json(
+      await Post.find({
+        id_parent: req.query.id_parent,
+      }),
+    );
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
 
 const getPostByUserId = async (req: any, res: any) => {
   try {
@@ -78,9 +78,9 @@ const getPostByUserId = async (req: any, res: any) => {
   }
 };
 
-const searchTags = async(req: any, res: any) => {
-    try{
-        const search = req.query.query;
+const searchTags = async (req: any, res: any) => {
+  try {
+    const search = req.query.query;
 
         const posts = await Post.find({
         tags: {
@@ -100,13 +100,13 @@ const searchTags = async(req: any, res: any) => {
         }))
       );
 
-      const uniqueTagMap = new Map<string, { id: number; name: string }>();
-      
-      for (const tag of tags) {
-        if (!uniqueTagMap.has(tag.name)) {
-          uniqueTagMap.set(tag.name, tag); // conserve la première occurrence
-        }
+    const uniqueTagMap = new Map<string, { id: number; name: string }>();
+
+    for (const tag of tags) {
+      if (!uniqueTagMap.has(tag.name)) {
+        uniqueTagMap.set(tag.name, tag); // conserve la première occurrence
       }
+    }
 
       const uniqueTags: { id: number; name: string }[] = Array.from(uniqueTagMap.values());
       const final = uniqueTags.filter(tag =>
@@ -121,15 +121,91 @@ const searchTags = async(req: any, res: any) => {
 }
 
 
-const findPostById = async(req: any, res: any) => {
-    try{
-        res.status(200).json(await Post.find({
-            _id: req.query._id
-        }));
+const getPaginatedPostsByUser = async (req: any, res: any) => {
+  console.log("Entrée dans getPaginatedPostsByUser");
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const before = req.query.before;
+    const lastId = req.query.lastId;
+    const id_user = req.query.id_user;
+
+    if (!id_user) {
+      return res.status(400).json({ message: "Paramètre 'id_user' requis" });
     }
-    catch(err: any){
-        res.status(500).json(err);
+
+    // Construire la requête avec $and
+    const query: any = {
+      $and: [{ id_parent: null }, { "creator.id_user": id_user }],
+    };
+
+    if (before && lastId) {
+      const beforeDate = new Date(before);
+      query.$and.push({
+        $or: [
+          { datePost: { $lt: beforeDate } },
+          { datePost: beforeDate, _id: { $lt: lastId } },
+        ],
+      });
     }
+
+    const posts = await Post.find(query)
+      .sort({ datePost: -1, _id: -1 })
+      .limit(limit);
+
+    res.status(200).json(posts);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
 };
 
-export default { createPost, findAllPost, getPostByUserId, findAllChildrenPost, searchTags, findPostById };
+const findPostById = async (req: any, res: any) => {
+  try {
+    res.status(200).json(
+      await Post.find({
+        _id: req.query._id,
+      }),
+    );
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
+};
+
+const getPaginatedPosts = async (req: any, res: any) => {
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const before = req.query.before;
+
+    const query: any = {
+      id_parent: null,
+    };
+
+    if (before) {
+      const beforeDate = new Date(before);
+      query.$or = [
+        { datePost: { $lt: beforeDate } },
+        { datePost: beforeDate, _id: { $lt: req.query.lastId } }, // en cas d'égalité de datePost
+      ];
+    }
+
+    const posts = await Post.find(query)
+      .sort({ datePost: -1, _id: -1 }) // ordre cohérent
+      .limit(limit);
+
+    res.status(200).json(posts);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
+export default {
+  createPost,
+  findAllPost,
+  getPostByUserId,
+  findAllChildrenPost,
+  searchTags,
+  findPostById,
+  getPaginatedPosts,
+  getPaginatedPostsByUser,
+};

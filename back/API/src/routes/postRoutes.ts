@@ -1,20 +1,53 @@
 import express from "express";
-import requiredFieldBody from "../middlewares/requiredFieldsMiddleware";
 import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
-import postController from "../controllers/postController"
+import postController from "../controllers/postController";
 import isCorrectTokenMiddleWare from "../middlewares/isCorrectTokenMiddleWare";
 import { upload } from "../middlewares/multerMiddlewre";
 
 const router = express.Router();
 
-router.post('/createPost', upload.single('file'), isCorrectTokenMiddleWare(), decodeTokenMiddleware(), postController.createPost);
-router.get('/findAllPost', isCorrectTokenMiddleWare(), postController.findAllPost);
+router.post(
+  "/createPost",
+  upload.single("file"),
+  isCorrectTokenMiddleWare(),
+  decodeTokenMiddleware(),
+  postController.createPost,
+);
+router.get(
+  "/findAllPost",
+  isCorrectTokenMiddleWare(),
+  postController.findAllPost,
+);
 
-router.get('/findAllChildrenPost', isCorrectTokenMiddleWare(), postController.findAllChildrenPost);
+router.get(
+  "/findAllChildrenPost",
+  isCorrectTokenMiddleWare(),
+  postController.findAllChildrenPost,
+);
 
-router.get('/findPostById', isCorrectTokenMiddleWare(), postController.findPostById);
+router.get(
+  "/findPostById",
+  isCorrectTokenMiddleWare(),
+  postController.findPostById,
+);
 
-router.get('/getPostByUserId',decodeTokenMiddleware(), postController.getPostByUserId);
-router.get('/searchTags', postController.searchTags);
+router.get(
+  "/getPostByUserId",
+  decodeTokenMiddleware(),
+  postController.getPostByUserId,
+);
+router.get("/searchTags", postController.searchTags);
 
-export default router;  
+router.get(
+  "/getPaginatedPosts",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPosts,
+);
+
+router.get(
+  "/getPaginatedPostsByUser",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPostsByUser,
+);
+
+export default router;

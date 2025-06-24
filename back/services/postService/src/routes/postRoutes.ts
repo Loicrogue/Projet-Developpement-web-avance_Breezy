@@ -1,14 +1,21 @@
 import express from "express";
+
 const router = express.Router();
-import postController from '../controllers/postController';
+import postController from "../controllers/postController";
 
-import { requiredFieldBody } from '../middlewares/requiredFields.middleware';
+import { requiredFieldBody } from "../middlewares/requiredFields.middleware";
 
-router.post('/createPost', requiredFieldBody(["decodeJWT", "content"]), postController.createPost);
-router.get('/findAllPost', postController.findAllPost);
-router.get('/findAllChildrenPost', postController.findAllChildrenPost);
-router.get('/findPostById', postController.findPostById);
-router.get('/getPostByUserId', postController.getPostByUserId);
-router.get('/searchTags', postController.searchTags);
+router.post(
+  "/createPost",
+  requiredFieldBody(["decodeJWT", "content"]),
+  postController.createPost,
+);
+router.get("/findAllPost", postController.findAllPost);
+router.get("/findAllChildrenPost", postController.findAllChildrenPost);
+router.get("/findPostById", postController.findPostById);
+router.get("/getPostByUserId", postController.getPostByUserId);
+router.get("/searchTags", postController.searchTags);
+router.get("/getPaginatedPosts", postController.getPaginatedPosts);
+router.get("/getPaginatedPostsByUser", postController.getPaginatedPostsByUser);
 
 export default router;

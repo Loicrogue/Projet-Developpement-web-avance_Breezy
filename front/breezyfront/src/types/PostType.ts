@@ -22,5 +22,7 @@ export type PostType = {
     connectedUser: UserType | undefined;
     isSub: boolean;
     onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+    onImageClick?: (imageUrl: string) => void;
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser| undefined) => void;
+    onOpenResponse?: () => void;
 };

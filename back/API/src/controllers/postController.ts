@@ -1,70 +1,76 @@
 import dotenv from "dotenv";
-import axios from "axios"
-dotenv.config(); 
+import axios from "axios";
+
+dotenv.config();
 
 const createPost = async (req: any, res: any) => {
-    try {
-        const resultUser = await axios.get(
-            `${process.env.LINK_USER_SERVICE}/user/getUserById`,
-            {
-                params: {
-                    id_authentication: req.decodeToken.id_authentication
-                }
-            }
-        );
+  try {
+    const resultUser = await axios.get(
+      `${process.env.LINK_USER_SERVICE}/user/getUserById`,
+      {
+        params: {
+          id_authentication: req.decodeToken.id_authentication,
+        },
+      },
+    );
 
-        const bodyToSend: any = {
-            ...req.body,
-            decodeJWT: req.decodeToken,
-            creator: resultUser.data,
-            fileName: req.savedFilename
-        };
+    const bodyToSend: any = {
+      ...req.body,
+      decodeJWT: req.decodeToken,
+      creator: resultUser.data,
+      fileName: req.savedFilename,
+    };
 
-        const result = await axios.post(
-            `${process.env.LINK_POST_SERVICE}/post/createPost`,
-            bodyToSend,
-            {
-                headers: {
-                    Authorization: req.headers.authorization,
-                    'Content-Type': 'application/json',
-                },
-            }
-        );
+    const result = await axios.post(
+      `${process.env.LINK_POST_SERVICE}/post/createPost`,
+      bodyToSend,
+      {
+        headers: {
+          Authorization: req.headers.authorization,
+          "Content-Type": "application/json",
+        },
+      },
+    );
 
-        return res.status(200).json(result.data);
-    } catch (err: any) {
-        console.error("Erreur dans createPost:", err?.response?.data || err.message || err);
-        return res.status(500).json({
-            error: err?.response?.data?.error || "Erreur serveur lors de la création du post",
-        });
-    }
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error(
+      "Erreur dans createPost:",
+      err?.response?.data || err.message || err,
+    );
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la création du post",
+    });
+  }
 };
 
-
-const findAllPost = async(req: any, res: any) => {
-    try{
-        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllPost`);
-        return res.status(200).json(result.data);
-    }
-    catch(err: any){
-        return res.status(500).json(err);
-    }
+const findAllPost = async (req: any, res: any) => {
+  try {
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/findAllPost`,
+    );
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    return res.status(500).json(err);
+  }
 };
 
-const findAllChildrenPost = async(req: any, res: any) => {
-    try{
-        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findAllChildrenPost`,
-            {
-                params: {
-                    id_parent: req.query.id_parent
-                }
-            }
-        );
-        res.status(200).json(result.data);
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
+const findAllChildrenPost = async (req: any, res: any) => {
+  try {
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/findAllChildrenPost`,
+      {
+        params: {
+          id_parent: req.query.id_parent,
+        },
+      },
+    );
+    res.status(200).json(result.data);
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
 };
 
 const getPostByUserId = async(req: any, res: any) => {
@@ -85,31 +91,33 @@ const getPostByUserId = async(req: any, res: any) => {
 };
 
 const searchUsers = async (req: any, res: any) => {
-    try{
-        const response = await axios.get(`${process.env.LINK_USER_SERVICE}/user/searchUsers`,{
-            params: {query : req.query.query}
-        });
-        res.status(response.status).json(response.data.result);
-    }
-    catch(err: any){
-        res.status(500).json(err.response.data);
-    }
+  try {
+    const response = await axios.get(
+      `${process.env.LINK_USER_SERVICE}/user/searchUsers`,
+      {
+        params: { query: req.query.query },
+      },
+    );
+    res.status(response.status).json(response.data.result);
+  } catch (err: any) {
+    res.status(500).json(err.response.data);
+  }
 };
 
-const findPostById = async(req: any, res: any) => {
-    try{
-        const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`,
-            {
-                params: {
-                    _id: req.query._id
-                }
-            }
-        );
-        res.status(200).json(result.data[0]);
-    }
-    catch(err: any){
-        res.status(500).json(err);
-    }
+const findPostById = async (req: any, res: any) => {
+  try {
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/findPostById`,
+      {
+        params: {
+          _id: req.query._id,
+        },
+      },
+    );
+    res.status(200).json(result.data[0]);
+  } catch (err: any) {
+    res.status(500).json(err);
+  }
 };
 
 const searchTags = async(req: any, res: any) => {
@@ -124,4 +132,63 @@ const searchTags = async(req: any, res: any) => {
     }
 };
 
-export default {createPost, findAllPost, findAllChildrenPost, getPostByUserId, searchUsers, searchTags, findPostById}
+const getPaginatedPosts = async (req: any, res: any) => {
+  try {
+    const { limit, before, lastId } = req.query;
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPaginatedPosts`,
+      { params: { limit, before, lastId } },
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error("Erreur dans getPaginatedPosts:", err?.response?.data || err);
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la récupération paginée des posts",
+    });
+  }
+};
+
+const getPaginatedPostsByUser = async (req: any, res: any) => {
+  try {
+    const { limit, before, lastId, id_user } = req.query;
+
+    if (!id_user) {
+      return res.status(400).json({ error: "Paramètre 'id_user' requis" });
+    }
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPaginatedPostsByUser`,
+      {
+        params: { limit, before, lastId, id_user },
+      },
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error(
+      "Erreur dans getPaginatedPostsByUser:",
+      err?.response?.data || err,
+    );
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la récupération des posts par utilisateur",
+    });
+  }
+};
+
+export default {
+  createPost,
+  findAllPost,
+  findAllChildrenPost,
+  getPostByUserId,
+  searchUsers,
+  searchTags,
+  findPostById,
+  getPaginatedPosts,
+  getPaginatedPostsByUser,
+};

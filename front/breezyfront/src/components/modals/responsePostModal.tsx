@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react';
 import type { PostType } from '../../types/PostType';
-import Post from "../postComponent";
-import type { FieldProps } from "../../types/FieldProps";
-import FormComponent from "../formComponent";
-import type { FormDataPost } from "../../types/FormDataPost";
+import Post from '../postComponent';
+import type { FieldProps } from '../../types/FieldProps';
+import FormComponent from '../formComponent';
+import type { FormDataPost } from '../../types/FormDataPost';
 import { useDecodeToken } from "../../hooks/useGetDecodeToken";
 import type { UserType } from "../../types/UserType";
 import type { LinkedUser } from "../../types/LinkedUserType";
@@ -30,9 +30,25 @@ function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleCh
     const { connectedUser } = useDecodeToken();
 
     const fields: FieldProps[] = [
-        { name: "content", label: "Content", type: "textarea", required: true, placeholder: "content", value: formData["content"] || "", onChange: handleChange },
-        { name: 'image', label: 'image', type: 'file', required: false, placeholder: 'image', value: '', onChange: handleChangeImg},
-    ];  
+        {
+            name: 'content',
+            label: 'Content',
+            type: 'text',
+            required: true,
+            placeholder: 'content',
+            value: formData['content'] || '',
+            onChange: handleChange,
+        },
+        {
+            name: 'image',
+            label: 'image',
+            type: 'file',
+            required: false,
+            placeholder: 'image',
+            value: '',
+            onChange: handleChangeImg,
+        },
+    ];
 
     return (
         <div className="modal-backdrop">
@@ -78,6 +94,4 @@ function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleCh
     );
 }
 
-export default ResponsePostModal
-
-
+export default ResponsePostModal;
