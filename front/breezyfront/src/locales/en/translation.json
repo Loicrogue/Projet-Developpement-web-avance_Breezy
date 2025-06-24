@@ -47,9 +47,9 @@
       "arobase": "@At",
       "required": "(required)",
       "description": "Description",
-      "placeholderDescription": "I am...",
+      "descriptionPlaceHolder": "I am...",
       "location": "Location:",
-      "placeholderLocation": "123 rue de la Paix, Paris",
+      "locationPlaceholder": "123 rue de la Paix, Paris",
       "birthday": "Birthday:",
       "saveConfigButton": "Save configuration",
       "alertMessage": "Profil updated successfully!"
@@ -63,7 +63,7 @@
       },
       "middleBar": {
         "firstTopBox": {
-          "flux": "Flux",
+          "flux": "Flow",
           "followers": "Followers"
         },
         "secondTopBox": {
@@ -85,7 +85,8 @@
           "addAPost": "Add a post"
         },
         "profilesFollowedBox": {
-          "title": "Profiles followed"
+          "title": "Profiles followed",
+          "noFollowers": "No profile followed..."
         }
       },
       "addAPost": {
@@ -122,8 +123,8 @@
       },
       "middleBar": {
         "firstTopBox": {
-          "following": "Following: ",
           "followers": "Followers: ",
+          "subscribers": "Subscribers: ",
           "modifyProfil": "Modify profil"
         },
         "secondTopBox": {

@@ -145,7 +145,7 @@ const Profil = () => {
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
                 <LogoComponent />
-                <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="auto" width="50%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
                     <SignOutComponent />
@@ -177,10 +177,6 @@ const Profil = () => {
                                 </div>
                         </div>
                     </div>
-                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
-                        <TraductionComponent />
-                        <ThemeComponent />
-                    </ModalComponent>
                 </motion.div>
             </div>
         </div>

@@ -256,14 +256,14 @@ const Home = () => {
                             <div className="flex gap-4 flex-1">
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex self-end justify-between">
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(false)}
                                     >
                                         {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
-                                        className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
+                                        className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setAbonnes(true)}
                                     >
@@ -272,7 +272,7 @@ const Home = () => {
                                 </div>
                                 <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy flex items-center self-end px-3 py-2">
                                     <MagnifyingGlassIcon
-                                        className={`w-5 h-5 text-green-breezy rounded hover:bg-green-breezy/10 m-3 cursor-pointer transition-all duration-300 ${isIconGrowing ? 'scale-150' : ''}`}
+                                        className={`w-5 h-5 text-green-breezy rounded hover:bg-green-breezy/10 m-3 cursor-pointer transition-all duration-300 ${isIconGrowing ? 'scale-160' : ''}`}
                                         onClick={() => {
                                             setIsIconGrowing(true);
                                             setTimeout(() => setIsIconGrowing(false), 300);
@@ -314,30 +314,32 @@ const Home = () => {
                         </div>
                         <div className="flex flex-col gap-4 h-full w-[20%]">
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
-                                <div className="flex flex-col gap-4 flex-grow">
-                                    <div className="flex flex-col items-start mt-2 px-3">
+                                <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-container-breezy">
+                                    <div className="flex flex-row items-start mt-2 px-3 gap-4">
                                         <img
                                             src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
                                             alt="Profile"
                                             className="bg-green-breezy w-24 h-24 rounded-full object-cover"
                                         />
-                                        <span className="text-xl font-semibold mt-3 max-w-full" title={responseProfilInfosRegister?.pseudo}>
-                                            {responseProfilInfosRegister?.pseudo}
-                                        </span>
-                                        <span className="text-sm text-gray-500 max-w-full" title={responseProfilInfosRegister?.at}>
-                                            @{responseProfilInfosRegister?.at}
-                                        </span>
+                                        <div className='flex flex-col'>
+                                            <span className="text-3xl text-breezy font-semibold mt-3 max-w-full" title={responseProfilInfosRegister?.pseudo}>
+                                                {responseProfilInfosRegister?.pseudo}
+                                            </span>
+                                            <span className="text-sm text-gray-500 max-w-full" title={responseProfilInfosRegister?.at}>
+                                                @{responseProfilInfosRegister?.at}
+                                            </span>
+                                        </div>
                                     </div>
 
                                     <div className="flex justify-start space-x-10 text-md px-3">
-                                        <div>
+                                        <div className='text-breezy'>
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
-                                        <div>
+                                        <div className='text-breezy'>
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
-                                    <div className="whitespace-pre-wrap break-words px-3 w-full">
+                                    <div className="whitespace-pre-wrap break-words px-3 w-full text-breezy">
                                         {responseProfilInfosRegister?.bio && responseProfilInfosRegister.bio.length > 75
                                             ? responseProfilInfosRegister.bio.slice(0, 75) + '...'
                                             : responseProfilInfosRegister?.bio}
@@ -350,23 +352,34 @@ const Home = () => {
                                     {t('pages.home.rightSideBar.profilBox.addAPost')}
                                 </button>
                             </div>
-                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
-                                <h2>Compte suivi (changer Langue)</h2>
-                                {listSubscribers &&
-                                    listSubscribers.map((sub) => (
-                                        <UserFolSub
-                                            key={sub.id_authentication}
-                                            id_authentication={sub.id_authentication}
-                                            pseudo={sub.pseudo}
-                                            pathProfilPicture={sub.pathProfilPicture}
-                                            at={sub.at}
-                                            handleOpenProfilFromSub={handleOpenProfilFromSub}
-                                        ></UserFolSub>
-                                    ))}
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
+                                <span className='text-xl text-breezy'>{t('pages.home.rightSideBar.profilesFollowedBox.title')}</span>
+                                <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-child-container-breezy bg-child-child-container-breezy rounded-xl">
+                                    <div className="flex flex-col flex-grow items-start mt-2 px-3 gap-2 w-full">
+                                        {listSubscribers && listSubscribers.length > 0 ? (
+                                            listSubscribers.map((sub) => (
+                                                <React.Fragment key={sub.id_authentication}>
+                                                    <UserFolSub
+                                                        id_authentication={sub.id_authentication}
+                                                        pseudo={sub.pseudo}
+                                                        pathProfilPicture={sub.pathProfilPicture}
+                                                        at={sub.at}
+                                                        handleOpenProfilFromSub={handleOpenProfilFromSub}
+                                                    />
+                                                    <span className="border-1 border-gray-300 w-full"></span>
+                                                </React.Fragment>
+                                            ))
+                                        ) : (
+                                            <span className="text-breezy text-center mt-5 w-full">
+                                                {t('pages.home.rightSideBar.profilesFollowedBox.noFollowers')}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="auto" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
                         <SignOutComponent />
@@ -375,7 +388,7 @@ const Home = () => {
                     {isModalOpen2 && responseProfilInfosRegister && (
                         <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
-                                <span className="text-2xl font-bold"> {t('pages.home.rightSideBar.profilBox.addAPost')}</span>
+                                <span className="text-2xl text-breezy font-bold"> {t('pages.home.rightSideBar.profilBox.addAPost')}</span>
                             </div>
                             <CreatePostModal
                                 handleChange={handleChange}
@@ -386,7 +399,7 @@ const Home = () => {
                                 }}
                             />
                             {isTagOrUserTrigger && (
-                                <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">
+                                <ul className="absolute z-10 mt-1 w-full bg-child-container-breezy border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy hover:text-black">
                                     {searchResults.map((result, index) => (
                                         <li
                                             key={`${result.name}-${index}`}

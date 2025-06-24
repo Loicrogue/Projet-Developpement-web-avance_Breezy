@@ -47,9 +47,9 @@
       "arobase": "@Arobase",
       "required": "(obligatoire)",
       "description": "Description",
-      "placeholderDescription": "Je suis ...",
+      "descriptionPlaceHolder": "Je suis ...",
       "location": "Adresse",
-      "placeholderLocation": "123 rue de la Paix, Paris",
+      "locationPlaceholder": "123 rue de la Paix, Paris",
       "birthday": "Anniversaire",
       "saveConfigButton": "Sauvegarder la configuration",
       "alertMessage": "Profil mis à jour avec succès !"
@@ -85,7 +85,8 @@
           "addAPost": "Ajouter un post"
         },
         "profilesFollowedBox": {
-          "title": "Profils suivis"
+          "title": "Profils suivis",
+          "noFollowers": "Aucun profil suivis..."
         }
       },
       "addAPost": {
@@ -122,8 +123,8 @@
       },
       "middleBar": {
         "firstTopBox": {
-          "following": "Abonnements : ",
           "followers": "Abonnés : ",
+          "Subscribers": "Abonnements : ",
           "modifyProfil": "Modifier le profil"
         },
         "secondTopBox": {

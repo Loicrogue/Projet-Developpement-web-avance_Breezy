@@ -13,7 +13,7 @@ function UserFolSub({id_authentication, pathProfilPicture, pseudo, at, handleOpe
 
     return (
         <div className="mb-5" onClick={(e) => handleOpenProfilFromSub(e, id_authentication)}>
-            <div className="flex">
+            <div className="flex text-breezy">
                 <img src={pathProfilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + pathProfilPicture : ''} alt="Profile" className="bg-green-breezy w-25 h-25 rounded-full object-cover" />
                 <div className="flex flex-col ms-5 mt-5">
                     <span className="text-3xl ">{pseudo}</span>

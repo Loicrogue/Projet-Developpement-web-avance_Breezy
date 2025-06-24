@@ -110,7 +110,7 @@ const Profil = () => {
                     <div className="flex h-full">
                         <MenuComponent onParametersClick={() => setIsModalOpen(true)} />
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
-                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy max-h-[35%]">
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy p-4 flex flex-col gap-4 text-breezy max-h-[35%]">
                                 <div className="flex justify-between items-center">
                                     <div className="flex">
                                         <img
@@ -138,11 +138,11 @@ const Profil = () => {
                                         {t('pages.profil.middleBar.firstTopBox.subscribers')}<span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                     </div>
                                 </div>
-                                <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full text-sm min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
+                                <div className="flex-1 overflow-y-auto scrollbar-child-container-breezy whitespace-pre-wrap break-words px-3 w-full max-w-full text-sm min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
                                 <div className="flex justify-end px-3 gap-3">
                                     <button
                                         className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
-      ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(false)}
                                         style={{ minWidth: '110px' }}
                                     >
@@ -150,7 +150,7 @@ const Profil = () => {
                                     </button>
                                     <button
                                         className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
-      ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
+                                        ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
                                         onClick={() => setShowBrouillon(true)}
                                         style={{ minWidth: '110px' }}
                                     >
@@ -189,13 +189,14 @@ const Profil = () => {
                         </div>
                         <div className="relative w-[15%] h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden" />
                     </div>
-                    <ModalComponent isOpen={isModalOpen} height="50%" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <ModalComponent isOpen={isModalOpen} height="auto" width="50%" onClose={() => setIsModalOpen(false)}>
                         <TraductionComponent />
                         <ThemeComponent />
+                        <SignOutComponent />
                     </ModalComponent>
 
                     {isModalOpen2 && responseProfilInfosRegister && (
-                        <ModalComponent isOpen={isModalOpen2} height="75%" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl text-breezy font-bold">{t('pages.profilRegister.title')}</span>
                             </div>
