@@ -8,6 +8,7 @@ import ParametersComponent from '../components/parametersComponent.tsx';
 import ModalComponent from '../components/ModalComponent.tsx';
 import TraductionComponent from '../components/traductionComponent.tsx';
 import ThemeComponent from '../components/themeComponent.tsx';
+import SignOutComponent from '../components/signOutComponent.tsx';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { FormDataInfoUserPost } from '../types/FormDataPost.ts';
@@ -126,9 +127,10 @@ const UserForm = () => {
                 <div className="absolute bottom-0 left-0">
                     <ParametersComponent onClick={() => setIsModalOpen(true)} />
                 </div>
-                <ModalComponent isOpen={isModalOpen} height="40%" width="35%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="auto" width="35%" onClose={() => setIsModalOpen(false)}>
                     <TraductionComponent />
                     <ThemeComponent />
+                    <SignOutComponent />
                 </ModalComponent>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
