@@ -22,9 +22,11 @@ const Messages = () => {
 
     const { t } = useTranslation();
     const [convsRegister, setConvsRegister] = useState<convType[]>([]);
-    const [searchbarIdRegister, setSearchbarIdRegister] = useState<string>();
+    const [searchbarIdRegister, setSearchbarIdRegister] = useState<{convId: string, targetUserId: number}>();
     const [messageToSend, setMessageToSend] = useState<string>('');
-    const [allMessages, setAllMessages] = useState<messageType>();
+    const [allMessages, setAllMessages] = useState<messageType>({conv: [], id_currentUser:""});
+    const [notifiedConvs, setNotifiedConvs] = useState<Set<string>>(new Set());
+    const [loading, setLoading] = useState(false);
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const accessToken: string | null = localStorage.getItem('accessToken');
@@ -40,45 +42,70 @@ const Messages = () => {
         if(!alreadyAConv){
             const newConv = await createConv(id);
             setConvsRegister(prev => [...prev, newConv]);
+           
         }
     }
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setMessageToSend(e.target.value);
-    };
 
     const handleSubmit = async(e: React.FormEvent) => {
         e.preventDefault();
         if (searchbarIdRegister){
-            const messages = await addMessage(searchbarIdRegister, messageToSend, null);
-            console.log(messages);
-            setAllMessages(messages);
-            await fetchData();
-        } 
+            const newMessage = await addMessage(searchbarIdRegister.convId, messageToSend, null, searchbarIdRegister.targetUserId);
+            setAllMessages((prev) => ({...prev,conv: [...prev.conv, newMessage],}));
+        }
         setMessageToSend("");
+    }
+
+    const checkConvsForNotifications = async () => {
+        setLoading(true);
+        try {
+            const result = new Set<string>();
+
+            for (const conv of convsRegister) {
+                if (!conv.seen) {
+                    const allMessages = await getMessages(conv.id_conversation);
+
+                    if (!allMessages || !allMessages.conv || allMessages.conv.length === 0) continue;
+
+                    const lastMessage = allMessages.conv[allMessages.conv.length - 1];
+                    const currentUserId = allMessages.id_currentUser;
+
+                    if (lastMessage.id_user !== currentUserId) {
+                    result.add(conv.id_conversation);
+                    }
+                }
+            }
+            setNotifiedConvs(result);
+        } catch (error) {
+            console.error("Erreur lors de la vérification des notifications :", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const displayMessages = async () => {
+        if (searchbarIdRegister){
+            const messages = await getMessages(searchbarIdRegister.convId);
+            setAllMessages(messages);
+        }
     }
 
     const fetchData = async () => {
         try {
             const profilInfos = await getProfilInfos();
-            setConvsRegister(profilInfos.conversations)
-            if (searchbarIdRegister){
-                const messages = await getMessages(searchbarIdRegister);
-                setAllMessages(messages);
-                console.log(profilInfos, searchbarIdRegister);
-            }
+            console.log("component", profilInfos.conversations[0].seen);
+            setConvsRegister(profilInfos.conversations);
+            await checkConvsForNotifications();
         } catch (error) {
             console.error("Erreur lors de l'enregistrement :", error);
         }
     };
 
-    const displayConv = (e: React.MouseEvent<HTMLElement>, convId :string) => {
-        console.log(`conv ${convId} cliqué`);
-        setSearchbarIdRegister(convId)
-    }
-
     useEffect(() => {
         fetchData().catch(console.error);
+    },[]);
+
+    useEffect(() => {
+        displayMessages().catch(console.error);
     }, [searchbarIdRegister]);
 
     return (
@@ -99,7 +126,7 @@ const Messages = () => {
                                 { searchbarIdRegister && (
                                 <>
                                     <form onSubmit={handleSubmit}>
-                                        <input type="text" value={messageToSend} onChange={handleChange} />
+                                        <input type="text" value={messageToSend} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMessageToSend(e.target.value)} />
                                         <button type="submit">Envoyer</button>
                                     </form>
                                     <div>
@@ -120,18 +147,22 @@ const Messages = () => {
                         <div className="relative w-[25%] h-[90%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                             <SearchBar searchUsers={true} searchTags={false} onSelect={handleSearchSelect} />
                             <div id="listPost">
-                                {convsRegister.map((conv) => (
-                                        <Conv
-                                            key={conv._id}
-                                            _id={conv._id}
-                                            id_conversation={conv.id_conversation}
-                                            lastMessage={conv.lastMessage}
-                                            seen={conv.seen}
-                                            targetUser={conv.targetUser}
-                                            onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                                displayConv(e, conv.id_conversation);
-                                            }}
-                                        />
+                                {loading && <p>Chargement des conversations...</p>}
+
+                                {!loading &&
+                                    convsRegister.map((conv) => (
+                                    <Conv
+                                        key={conv._id}
+                                        _id={conv._id}
+                                        id_conversation={conv.id_conversation}
+                                        lastMessage={conv.lastMessage}
+                                        seen={conv.seen}
+                                        targetUser={conv.targetUser}
+                                        onClick={() => {
+                                            setSearchbarIdRegister({convId: conv.id_conversation, targetUserId: conv.targetUser.id_authentication})
+                                            setConvsRegister((prev) =>prev.map((c) =>c.id_conversation === conv.id_conversation ? { ...c, seen: true }: c));
+                                        }}
+                                    />
                                     ))}
                                 </div>
                         </div>
