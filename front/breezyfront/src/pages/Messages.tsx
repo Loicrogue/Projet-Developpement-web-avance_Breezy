@@ -42,7 +42,6 @@ const Messages = () => {
         if(!alreadyAConv){
             const newConv = await createConv(id);
             setConvsRegister(prev => [...prev, newConv]);
-           
         }
     }
 
@@ -92,7 +91,6 @@ const Messages = () => {
     const fetchData = async () => {
         try {
             const profilInfos = await getProfilInfos();
-            console.log("component", profilInfos.conversations[0].seen);
             setConvsRegister(profilInfos.conversations);
             await checkConvsForNotifications();
         } catch (error) {

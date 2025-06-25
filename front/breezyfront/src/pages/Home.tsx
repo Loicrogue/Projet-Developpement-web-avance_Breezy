@@ -232,8 +232,6 @@ const Home = () => {
     };
 
     const handleSearchSelect = (id: number, type: string, name: string) => {
-        console.log('type', type);
-        console.log('name', name);
         if (type === 'user') {
             setSelectedResultSearchBarUser(id);
             setIsModalOpen3(true);
@@ -249,8 +247,6 @@ const Home = () => {
         setSelectedResultSearchBarUser(id_authentication);
         setIsModalOpen3(true);
     };
-
-    console.log('posts', posts);
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">

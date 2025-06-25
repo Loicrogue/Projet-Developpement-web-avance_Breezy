@@ -83,7 +83,7 @@ const getProfilInfos = async(req: any, res: any) => {
 
 const createConv = async(req: any, res: any) => {
 
-    const saveProfilInfosWithConv = async (user1Id: number, user2: any, idConversation: string): Promise<any> => {
+    const saveProfilInfosWithConv = async (user1Id: number, user2: any, idConversation: string, seen:boolean): Promise<any> => {
         try {
             const profil = await Profil.findOne({ id_authentication: user1Id });
 
@@ -96,7 +96,7 @@ const createConv = async(req: any, res: any) => {
             const newConv = {
                 id_conversation: idConversation,
                 lastMessage: '',
-                seen: false,
+                seen: seen,
                 targetUser: {
                     id_authentication: user2.id_authentication,
                     at: user2.at,
@@ -124,8 +124,8 @@ const createConv = async(req: any, res: any) => {
     };
 
     const idConv: string = uuidv4();
-    const ok1 : [] = await saveProfilInfosWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv);
-    const ok2 : [] = await saveProfilInfosWithConv(req.body.currentUser.id_authentication, req.body.targetUser, idConv);
+    const ok1 : [] = await saveProfilInfosWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv, false);
+    const ok2 : [] = await saveProfilInfosWithConv(req.body.currentUser.id_authentication, req.body.targetUser, idConv, true);
 
     if (!ok1 || !ok2) {
         res.status(500).json({ error: "Erreur lors de la mise à jour des profils" });
@@ -234,8 +234,6 @@ const toggleView = async(req: any, res: any) => {
         const convId = req.body.convId;
         const view = req.body.view;
 
-        console.log("...............")
-
         const profil = await Profil.findOne({ id_authentication: targetUser });
 
         const index = profil.conversations.findIndex(
@@ -262,8 +260,6 @@ const toggleView = async(req: any, res: any) => {
             { new: true }
         );
         
-        console.log("....................", updatedProfil.pseudo, updatedConv.seen);
-
         res.status(200).json(updatedProfil);
     } catch (err) {
         console.error("Erreur saveProfilInfosWithConv :", err);

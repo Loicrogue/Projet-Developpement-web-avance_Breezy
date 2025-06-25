@@ -4,7 +4,6 @@ import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/
 import type { convType } from '../types/ProfilType';
 
 const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick }) => {
-    console.log("ICIIIII", targetUser, '..', seen);
     const { t } = useTranslation();
     return (
         <div id={_id} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
