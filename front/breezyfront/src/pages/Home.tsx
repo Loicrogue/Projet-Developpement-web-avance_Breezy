@@ -431,7 +431,7 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isDetailsModalOpen} height="75%" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
+                        <ModalComponent isOpen={isDetailsModalOpen} height="auto" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
                             <DetailsPostModal
                                 isOpen={isDetailsModalOpen}
                                 onClose={() => setIsDetailsModalOpen(false)}
@@ -448,7 +448,7 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="50%" onClose={() => setIsResponseModalOpen(false)}>
+                        <ModalComponent isOpen={isResponseModalOpen} height="auto" width="50%" onClose={() => setIsResponseModalOpen(false)}>
                             <ResponsePostModal
                                 isOpen={isResponseModalOpen}
                                 onClose={() => setIsResponseModalOpen(false)}
