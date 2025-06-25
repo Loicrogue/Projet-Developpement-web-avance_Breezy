@@ -112,6 +112,10 @@
         "content": "Content:",
         "draftButton": "Draft",
         "publishButton": "Publish"
+      },
+      "viewProfilModal": {
+        "subscribeButton": "Subscribe",
+        "unsubscribeButton": "Unsubscribe"
       }
     },
     "profil": {

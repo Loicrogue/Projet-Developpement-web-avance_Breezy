@@ -8,6 +8,7 @@ import { useDecodeToken } from "../../hooks/useGetDecodeToken";
 import type { UserType } from "../../types/UserType";
 import type { LinkedUser } from "../../types/LinkedUserType";
 import type { SearchResultFill } from "../../types/SearchType";
+import { useTranslation } from 'react-i18next';
 
 type ModalProps = {
     isOpen: boolean;
@@ -29,19 +30,21 @@ function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleCh
 
     const { connectedUser } = useDecodeToken();
 
+    const { t } = useTranslation();
+
     const fields: FieldProps[] = [
         {
             name: 'content',
-            label: 'Content',
+            label: t('pages.home.addAPost.content'),
             type: 'text',
             required: true,
-            placeholder: 'content',
+            placeholder: t('pages.home.addAPost.contentPlaceHolder'),
             value: formData['content'] || '',
             onChange: handleChange,
         },
         {
             name: 'image',
-            label: 'image',
+            label: t('pages.home.addAPost.content'),
             type: 'file',
             required: false,
             placeholder: 'image',
@@ -52,7 +55,7 @@ function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleCh
 
     return (
         <div className="modal-backdrop">
-            <div className="modal-content">
+            <div className="bg-child-container-breezy rounded-xl h-[60%] w-[60%]">
                 <Post 
                     key={postType._id} 
                     _id={postType._id} 
@@ -73,7 +76,7 @@ function ResponsePostModal({isOpen, onClose, postType, formData, isSub, handleCh
                     handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, postType.creator)}}
                 />
                 <div id="formPost">
-                    <FormComponent showTitle={false} title="Post" formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
+                    <FormComponent showTitle={false} title={t('pages.home.addAPost.title')} formData={formData} fields={fields} onChange={handleChange} onChangeImg={handleChangeImg} onSubmit={handleSubmit} />
                 </div>
                 { isTagOrUserTrigger && (
                         <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded shadow-lg max-h-60 overflow-y-auto text-breezy">

@@ -55,6 +55,18 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
     
+    const refetchDataProfile = async () => {
+        await fetchData();
+    };
+    const [isSubscribed, setIsSubscribed] = useState(false);
+
+    useEffect(() => {
+    if (listSubscribers && connectedUser) {
+        const isSub = listSubscribers.some(sub => sub.id_authentication === idUser);
+        setIsSubscribed(isSub);
+    }
+}, [listSubscribers, idUser]);
+
     const fetchData = async () => {
         try {
             const response = await getProfilInfos(idUser);
@@ -87,12 +99,28 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
         });
     }, []);
 
-    const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => {
+    useEffect(() => {
+        if (listSubscribers && connectedUser) {
+            const isSub = listSubscribers.some(sub => sub.id_authentication === idUser);
+            setIsSubscribed(isSub);
+        }
+    }, [listSubscribers, idUser]);
+
+    const handleSubscribe = async (
+        e: React.MouseEvent<HTMLButtonElement>,
+        connectedUser: UserType | undefined,
+        creator: LinkedUser
+    ) => {
         e.stopPropagation();
-        await subscribe(connectedUser, creator);
-        await refetchDataProfile();
-        await refetchListSubscribers();
-    }
+
+        try {
+            await subscribe(connectedUser, creator);
+            await refetchDataProfile();
+            await refetchListSubscribers();
+        } catch (err) {
+            console.error("Erreur dans le subscribe :", err);
+        }
+    };
 
     const fillPreviewResponse = (nameEntry : string, start :number, end :number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value;
@@ -107,7 +135,7 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
     return (
         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
             <div className="flex gap-4 flex-1  max-h-[35%]">
-                <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy">
+                <div className="flex-1 rounded-xl shadow-xl bg-child-child-container-breezy overflow-y-auto scrollbar-child-container-breezy p-4 flex flex-col gap-4 text-breezy">
                     <div className="flex justify-between items-center">
                         <div className="flex">
                             <img
@@ -120,9 +148,27 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
                                 <span>@{responsePostsFromTag?.at}</span>
                             </div>
                         </div>
-                        <button className="bg-green-breezy p-2 px-5 cursor-pointer rounded-xl self-start text-white font-bold hover:text-green-breezy hover:bg-white border-green-breezy border-2 transition duration-300">
-                            Sabonner
+                        {connectedUser && (
+                            <button
+                            className={`p-2 px-5 cursor-pointer rounded-xl self-start font-bold border-2 transition duration-300 ${
+                                isSubscribed
+                                    ? 'bg-white text-green-breezy border-green-breezy hover:bg-green-breezy hover:text-white'
+                                    : 'bg-green-breezy text-white border-green-breezy hover:bg-white hover:text-green-breezy'
+                            }`}
+                            onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
+                                responsePostsFromTag &&
+                                handleSubscribe(e, connectedUser, {
+                                    id_authentication: idUser,
+                                    _id: responsePostsFromTag.at,
+                                    at: responsePostsFromTag.at,
+                                    pathProfilPicture: responsePostsFromTag.pp,
+                                    pseudo: responsePostsFromTag.pseudo,
+                                })
+                            }
+                        >
+                            {isSubscribed ? t('pages.home.viewProfilModal.unsubscribeButton') : t('pages.home.viewProfilModal.subscribeButton')}
                         </button>
+                        )}
                     </div>
                     <div className="flex justify-start text-breezy space-x-10 text-md px-3">
                         <div>
@@ -137,7 +183,7 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
                     <div className="whitespace-pre-wrap break-words px-3 w-full max-w-full min-w-0">{responsePostsFromTag?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
                 </div>
             </div>
-            <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy max-h-[50vh] overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
+            <div className="scrollbar-child-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-child-container-breezy max-h-[50vh] overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                 <div id="listPost">
                     <PostsList posts={posts}
                                 onOpenDetails={openDetailsModal} 

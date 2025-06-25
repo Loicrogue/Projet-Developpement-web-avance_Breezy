@@ -12,6 +12,7 @@ import { useDecodeToken } from '../hooks/useGetDecodeToken';
 import { useGetDataProfile } from '../hooks/useGetDataProfile';
 import { getLikeStatus, likePost } from '../services/postService';
 
+
 const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
@@ -181,17 +182,14 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                         </span>
                     </div>
                     <div className="flex gap-3">
-                        <div className="flex items-center mt-2">
-                            <button
-                                onClick={(e) => {
+                        <div className="flex items-center mt-2" onClick={(e) => {
                                     e.stopPropagation();
                                     onOpenResponse?.();
-                                }}
-                                aria-label="Répondre"
-                            >
+                                }}>
+                            <button aria-label="Répondre">
                                 <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
-                            <span className="ms-1">TODO</span>
+                            <span className="ms-1">{t('pages.home.flowOfPostsModal.commentButton')}</span>
                         </div>
                         <div className="flex items-center mt-2">
                             <button

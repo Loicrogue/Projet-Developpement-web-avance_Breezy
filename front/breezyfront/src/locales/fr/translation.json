@@ -112,6 +112,17 @@
         "content": "Contenu",
         "draftButton": "Brouillon",
         "publishButton": "Publier"
+      },
+      "viewProfilModal": {
+        "subscribeButton": "S'abonner",
+        "unsubscribeButton": "Se désabonner"
+      },
+      "responsePostModal": {
+        "content": "Contenu",
+        "contentPlaceHolder": "Ajouter du contenu...",
+        "media": "Média",
+        "addMediaButton": "Ajouter un média...",
+        "selectionnedMedia": "Fichier sélectionné : "
       }
     },
     "profil": {
