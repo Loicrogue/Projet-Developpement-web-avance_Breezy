@@ -11,6 +11,6 @@ export type PostsListProps = {
     onOpenResponse: (post: PostType) => void;
     listSubscribers: UserType[] | undefined;
     connectedUser: UserType | undefined
-    handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;
+    handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => Promise<void>;
     isResponse?: boolean;
 }

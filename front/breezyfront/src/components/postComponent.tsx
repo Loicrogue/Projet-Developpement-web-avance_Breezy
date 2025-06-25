@@ -322,7 +322,7 @@ const Post: React.FC<PostType> = ({
                     <div className="flex justify-center">
                         <span className="text-2xl font-bold"></span>
                     </div>
-                    <ViewAnotherUserProfil idUser={selectedUserId} />
+                    <ViewAnotherUserProfil idUser={selectedUserId} handleSubscribe={handleSubscribe} />
                 </ModalComponent>
             )}
 

@@ -27,7 +27,7 @@ export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenRe
                         onImageClick={onImageClick}
                         onOpenResponse={() => onOpenResponse(post)}
                         handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
-                            handleSubscribe(e, connectedUser, post.creator);
+                            return handleSubscribe(e, connectedUser, post.creator);
                         }}
                     />
                 );
