@@ -2,7 +2,7 @@ import express from "express";
 import decodeTokenMiddleware from "../middlewares/decodeTokenMiddleware";
 import postController from "../controllers/postController";
 import isCorrectTokenMiddleWare from "../middlewares/isCorrectTokenMiddleWare";
-import { upload } from "../middlewares/multerMiddlewre";
+import { upload } from "../middlewares/multerMiddleware";
 
 const router = express.Router();
 

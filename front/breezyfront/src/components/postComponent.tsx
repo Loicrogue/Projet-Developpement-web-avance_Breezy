@@ -150,7 +150,6 @@ const Post: React.FC<PostType> = ({
 
     const [isModalOpenUser, setisModalOpenUser] = useState(false);
     const [isModalOpenTag, setisModalOpenTag] = useState(false);
-
     const displayUserProfil = (e: React.MouseEvent<HTMLElement>, id: number) => {
         e.stopPropagation();
         setisModalOpenUser(true);

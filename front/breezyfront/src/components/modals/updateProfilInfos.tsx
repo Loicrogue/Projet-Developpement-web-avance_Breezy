@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import FormComponent from '../formComponent';
 import type { FieldProps } from '../../types/FieldProps';
-import { updateProfil } from '../../services/profilService';
+import { saveProfilInfos } from '../../services/profilService';
 import type { profilInfos } from '../../types/ProfilType';
 import { useTranslation } from 'react-i18next';
 
-type UpdateProfilInfosProps = {
+type saveProfilInfosProps = {
     actualProfilInfos: profilInfos;
     onClose: () => void;
 };
 
-const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProps) => {
+const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps) => {
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const {t} = useTranslation();
 
@@ -33,7 +33,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
     const handleSubmit = async (e: React.FormEvent) => {
         try {
             e.preventDefault();
-            await updateProfil(formData);
+            await saveProfilInfos(formData);
             alert(t('pages.profilRegister.alertMessage'));
             onClose();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any

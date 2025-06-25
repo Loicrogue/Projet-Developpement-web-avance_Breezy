@@ -11,7 +11,7 @@ export const getProfilInfosApi = (token : string | null, id: number) =>  client.
      }
 });
 
-export const updateProfilApi = (token : string | null, formData : { [key: string]: string }) =>  client.put<profilInfos>('/profil/updateProfil',
+export const saveProfilInfosApi = (token : string | null, formData : { [key: string]: string }) =>  client.put<profilInfos>('/profil/saveProfilInfos',
      {
           pseudo: formData.pseudo,
           at: formData.at,

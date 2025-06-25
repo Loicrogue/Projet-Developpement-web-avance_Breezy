@@ -24,26 +24,26 @@ const createUser = async(req: any, res: any) => {
     }
 }
 
-    const saveUserInfos = async(req: any, res: any) => {
-        try{
-            await userDB.update(
-                {   pathProfilPicture: req.body.fileName,
-                    pseudo: req.body.pseudo,
-                    atPseudo: req.body.at,
-                    descriptionU: req.body.bio,
-                    emplacement: req.body.adress,
-                    //birthday: birthdayFormatted, 
-                    },                           // les champs à modifier
-                { where: { id_authentication: req.body.id_authentication } }           // la condition (id ou autre)
-                );
+const saveUserInfos = async(req: any, res: any) => {
+    try{
+        await userDB.update(
+            {   pathProfilPicture: req.body.fileName,
+                pseudo: req.body.pseudo,
+                atPseudo: req.body.at,
+                descriptionU: req.body.bio,
+                emplacement: req.body.adress,
+                //birthday: birthdayFormatted, 
+                },                           // les champs à modifier
+            { where: { id_authentication: req.body.id_authentication } }           // la condition (id ou autre)
+            );
 
-            res.status(200).json("ok");
-        }
-        catch(err: any){
-            console.error("Error in saveUserInfos:", err);
-            res.status(500).json(err);
-        }
+        res.status(200).json("ok");
     }
+    catch(err: any){
+        console.error("Error in saveUserInfos:", err);
+        res.status(500).json(err);
+    }
+}
 
 const checkIfFirstLogin = async(req: any, res: any) => {
     try{
