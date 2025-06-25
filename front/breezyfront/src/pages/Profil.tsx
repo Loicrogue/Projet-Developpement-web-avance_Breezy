@@ -33,7 +33,7 @@ const Profil = () => {
     useCheckValidateJWT();
     useCheckIfFirstLogin();
     const { connectedUser } = useDecodeToken();
-    
+
     const user = useDecodeToken();
 
     // Traduction
@@ -66,19 +66,16 @@ const Profil = () => {
         refetchDataProfile,
         responseProfilInfosRegister,
         handleSubscribe,
-        listSubscribers
+        listSubscribers,
     } = usePostsLogic({ userId: user.connectedUser?.id_authentication });
 
-
-    if(connectedUser && responseProfilInfosRegister){
+    if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
         connectedUser.pseudo = responseProfilInfosRegister.pseudo;
         connectedUser.at = responseProfilInfosRegister.at;
     }
-        
 
     const accessToken: string | null = localStorage.getItem('accessToken');
-
 
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -86,16 +83,16 @@ const Profil = () => {
     };
 
     const handleChangeResponseImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-            if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
-                const file = e.target.files[0];
-                const { name } = e.target;
-    
-                setFormDataResponse(prev => ({
-                    ...prev,
-                    [name]: file,
-                }));
-            }
-        };
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+
+            setFormDataResponse((prev) => ({
+                ...prev,
+                [name]: file,
+            }));
+        }
+    };
 
     const handleFormSubmit = async () => {
         setIsModalOpen2(false); // Fermer le modal
@@ -110,7 +107,8 @@ const Profil = () => {
                     <div className="flex h-full">
                         <MenuComponent onParametersClick={() => setIsModalOpen(true)} />
                         <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
-                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy p-4 flex flex-col gap-4 text-breezy max-h-[35%]">
+                            {/*Profile*/}
+                            <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy p-4 flex flex-col gap-4 text-breezy h-fit max-h-[90vh]">
                                 <div className="flex justify-between items-center">
                                     <div className="flex">
                                         <img
@@ -132,13 +130,17 @@ const Profil = () => {
                                 </div>
                                 <div className="flex justify-start text-breezy space-x-10 text-sm px-3">
                                     <div>
-                                        {t('pages.profil.middleBar.firstTopBox.followers')}<span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
+                                        {t('pages.profil.middleBar.firstTopBox.followers')}
+                                        <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                     </div>
                                     <div>
-                                        {t('pages.profil.middleBar.firstTopBox.subscribers')}<span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
+                                        {t('pages.profil.middleBar.firstTopBox.subscribers')}
+                                        <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                     </div>
                                 </div>
-                                <div className="flex-1 overflow-y-auto scrollbar-child-container-breezy whitespace-pre-wrap break-words px-3 w-full max-w-full text-sm min-w-0">{responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}</div>
+                                <div className="flex-1 overflow-y-auto scrollbar-child-container-breezy whitespace-pre-wrap break-words px-3 w-full text-sm min-h-[60px]">
+                                    {responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}
+                                </div>
                                 <div className="flex justify-end px-3 gap-3">
                                     <button
                                         className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
@@ -158,6 +160,7 @@ const Profil = () => {
                                     </button>
                                 </div>
                             </div>
+                            {/*Posts*/}
                             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     {posts

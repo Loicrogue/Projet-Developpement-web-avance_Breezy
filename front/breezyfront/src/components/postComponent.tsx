@@ -145,7 +145,7 @@ const Post: React.FC<PostType> = ({
                     alt="Profile"
                     className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover"
                 />
-                <div className="flex flex-col w-full max-w-4xl relative">
+                <div className="flex flex-col w-full relative">
                     <button className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300">
                         <EllipsisHorizontalIcon className="size-7" />
                     </button>
@@ -165,7 +165,7 @@ const Post: React.FC<PostType> = ({
                             </button>
                         )}
                     </div>
-                    <div className="max-w-5xl">
+                    <div className="max-w-[90%]">
                         <span className="mt-2 text-base break-words whitespace-pre-wrap">
                             {parsedContent.map((item, index) => {
                                 if (item.type == 'user' && item.id != null) {
@@ -199,22 +199,6 @@ const Post: React.FC<PostType> = ({
                                 return <span key={index}>{item.word} </span>;
                             })}
                         </span>
-                        {isModalOpenUser && selectedUserId && (
-                            <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setisModalOpenUser(false)}>
-                                <div className="flex justify-center">
-                                    <span className="text-2xl font-bold"></span>
-                                </div>
-                                <ViewAnotherUserProfil idUser={selectedUserId} />
-                            </ModalComponent>
-                        )}
-                        {isModalOpenTag && selectedTag && (
-                            <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
-                                <div className="flex justify-center">
-                                    <span className="text-2xl font-bold"></span>
-                                </div>
-                                <ViewPostsFromTag name={selectedTag.slice(1)} />
-                            </ModalComponent>
-                        )}
                     </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">
@@ -250,6 +234,23 @@ const Post: React.FC<PostType> = ({
                 </div>
             </div>
             <span className="border-gray-300 border-1 mt-5" />
+            {isModalOpenUser && selectedUserId && (
+                <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setisModalOpenUser(false)}>
+                    <div className="flex justify-center">
+                        <span className="text-2xl font-bold"></span>
+                    </div>
+                    <ViewAnotherUserProfil idUser={selectedUserId} />
+                </ModalComponent>
+            )}
+
+            {isModalOpenTag && selectedTag && (
+                <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                    <div className="flex justify-center">
+                        <span className="text-2xl font-bold"></span>
+                    </div>
+                    <ViewPostsFromTag name={selectedTag.slice(1)} />
+                </ModalComponent>
+            )}
         </div>
     );
 };
