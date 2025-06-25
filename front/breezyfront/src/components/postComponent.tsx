@@ -8,31 +8,11 @@ import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
 import { usePostsLogic } from '../hooks/usePostsLogic';
 import ViewPostsFromTag from './modals/viewPostsFromTag';
-import { likePost } from '../services/postService.ts';
-import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
-import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
-import { getLikeStatus } from '../services/postService.ts';
+import { useDecodeToken } from '../hooks/useGetDecodeToken';
+import { useGetDataProfile } from '../hooks/useGetDataProfile';
+import { getLikeStatus, likePost } from '../services/postService';
 
-const Post: React.FC<PostType> = ({
-    _id,
-    id_parent,
-    id_authentication,
-    content,
-    tags,
-    nbLike,
-    datePost,
-    dateLastModif,
-    isPublished,
-    creator,
-    medias,
-    reports,
-    connectedUser,
-    isSub,
-    onClick,
-    onImageClick,
-    onOpenResponse,
-    handleSubscribe,
-}) => {
+const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
 
@@ -229,6 +209,16 @@ const Post: React.FC<PostType> = ({
                                 )}
                             </button>
                             <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
+                        </div>
+                        <div>
+                            {medias.map((media) => (
+                                <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
+                            ))}
+                        </div>
+                        <div>
+                            {medias.map((media) => (
+                                <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
+                            ))}
                         </div>
                     </div>
                 </div>

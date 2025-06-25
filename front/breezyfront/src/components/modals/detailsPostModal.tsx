@@ -23,7 +23,7 @@ type ModalProps = {
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;
 };
 
-function    DetailsPostModal({isOpen, onClose, postType, onOpenResponseModal, onOpenDetailsModal, setSelectedPost, backChange, isSub, handleSubscribe, listSubscribers}: ModalProps) {
+function DetailsPostModal({isOpen, onClose, postType, onOpenResponseModal, onOpenDetailsModal, setSelectedPost, backChange, isSub, handleSubscribe, listSubscribers}: ModalProps) {
     const { posts, fetchPosts } = useGetAllChildrenPost();
     const { connectedUser } = useDecodeToken();
 

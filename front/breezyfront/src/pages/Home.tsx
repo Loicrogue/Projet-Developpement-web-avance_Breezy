@@ -73,7 +73,9 @@ const Home = () => {
         handleSubscribe,
         isIconGrowing,
         setIsIconGrowing,
-    } = usePostsLogic({ userId: 0 });
+        loadPostsSub,
+        postsSub
+    } = usePostsLogic({ userId: 0 });  
 
     if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
@@ -243,6 +245,9 @@ const Home = () => {
         e.preventDefault();
         setSelectedResultSearchBarUser(id_authentication);
         setIsModalOpen3(true);
+    }
+
+    console.log("postsSub", postsSub)
     };
 
     return (
@@ -265,7 +270,7 @@ const Home = () => {
                                     <button
                                         className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => setAbonnes(true)}
+                                        onClick={() => {setAbonnes(true); loadPostsSub()}}
                                     >
                                         {t('pages.home.middleBar.firstTopBox.followers')}
                                     </button>
@@ -297,7 +302,7 @@ const Home = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
+                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" data-showAbo={showAbonnes} id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     <PostsList
                                         posts={posts}
@@ -474,18 +479,3 @@ const Home = () => {
 };
 
 export default Home;
-
-function setIsTagOrUserTrigger(arg0: boolean) {
-    throw new Error('Function not implemented.');
-}
-
-function setSearchResults(
-    resultsArray: {
-        name: string;
-        start: number;
-        end: number;
-        inputRef: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
-    }[],
-) {
-    throw new Error('Function not implemented.');
-}

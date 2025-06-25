@@ -57,4 +57,12 @@ router.get(
   postController.getLikeStatus,
 );
 
+router.get(
+  "/getPaginatedPostsSubscribe",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPostsSubscribe,
+);
+
+
+
 export default router;

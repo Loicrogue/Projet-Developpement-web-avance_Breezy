@@ -218,6 +218,27 @@ const getLikeStatus = async (req: any, res: any) => {
   }
 };
 
+const getPaginatedPostsSubscribe = async (req: any, res: any) => {
+  try {
+    const { limit, before, lastId, jsonArray } = req.query;
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPaginatedPostsSubscribe`,
+      { params: { limit, before, lastId, jsonArray } },
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error("Erreur dans getPaginatedPostsSubscribe:", err?.response?.data || err);
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la récupération paginée des posts",
+    });
+  }
+};
+
+
 export default {
   createPost,
   findAllPost,
@@ -228,6 +249,7 @@ export default {
   findPostById,
   getPaginatedPosts,
   getPaginatedPostsByUser,
-  toggleLike,
+  getPaginatedPostsSubscribe,
   getLikeStatus,
+  toggleLike
 };

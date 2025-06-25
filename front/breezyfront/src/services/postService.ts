@@ -6,10 +6,11 @@ import {
     getPostByUserIdApi,
     searchTagsApi,
     getPaginatedPostsApi,
-    getPaginatedPostsByUserApi,
+    getPaginatedPostsByUserApi, getPaginatedPostsSubscribeApi,
     likePostApi,
     getLikeStatusApi,
 } from '../api/postAPI';
+import type { UserType } from '../types/UserType';
 
 export async function findAllPost(accessToken: string) {
     const response = await findAllPostApi(accessToken);
@@ -59,4 +60,9 @@ export async function likePost(_id: string, userId: string, increment: boolean, 
 export async function getLikeStatus(postId: string, userId: string): Promise<boolean> {
     const response = await getLikeStatusApi(postId, userId);
     return response.data.liked;
+}
+
+export async function getPaginatedPostsSubscribe(listSubscribers: UserType[], limit = 20, before: string | null = null, lastId: string | null = null) {
+    const response = await getPaginatedPostsSubscribeApi(listSubscribers, limit, before, lastId);
+    return response.data;
 }

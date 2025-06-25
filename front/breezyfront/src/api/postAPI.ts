@@ -1,5 +1,6 @@
 import type { PostType } from '../types/PostType';
 import type { SearchResultTags } from '../types/SearchType';
+import type { UserType } from '../types/UserType';
 import client from '../utils/client';
 
 export const findAllPostApi = (accessToken: string) =>
@@ -114,6 +115,17 @@ type LikeStatusResponse = {
 export const getLikeStatusApi = (postId: string, userId: string) => {
     return client.get<LikeStatusResponse>('post/likeStatus', {
         params: { postId, userId },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+            'Content-Type': 'application/json',
+        },
+    });
+};
+
+export const getPaginatedPostsSubscribeApi = (listSubscribers: UserType[], limit: number, before?: string | null, lastId?: string | null) => {
+    const jsonArray = JSON.stringify(listSubscribers);
+    return client.get<PostType[]>('post/getPaginatedPostsSubscribe', {
+        params: { limit, before, lastId, jsonArray },
         headers: {
             Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
             'Content-Type': 'application/json',

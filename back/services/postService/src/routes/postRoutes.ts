@@ -19,5 +19,7 @@ router.get("/getPaginatedPosts", postController.getPaginatedPosts);
 router.get("/getPaginatedPostsByUser", postController.getPaginatedPostsByUser);
 router.post('/likePost', postController.toggleLike);
 router.get("/likeStatus", postController.getLikeStatus);
+router.get("/getPaginatedPostsSubscribe", postController.getPaginatedPostsSubscribe);
+
 
 export default router;

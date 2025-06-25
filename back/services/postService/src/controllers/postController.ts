@@ -279,6 +279,44 @@ const getLikeStatus = async (req: any, res: any) => {
   }
 };
 
+const getPaginatedPostsSubscribe = async (req: any, res: any) => {
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const before = req.query.before;
+
+    const listSubscribers = JSON.parse(req.query.jsonArray); // tableau d'objets
+    const idAuthentications = listSubscribers.map((s: any) => s.id_authentication);
+
+    const query: any = {};
+
+    if (before) {
+      const beforeDate = new Date(before);
+      query.$or = [
+        { datePost: { $lt: beforeDate } },
+        { datePost: beforeDate, _id: { $lt: req.query.lastId } },
+      ];
+    }
+
+    const posts = await Post.find({
+      id_parent: null,
+      "creator.id_authentication": { $in: idAuthentications },
+      ...query
+
+    })
+    .sort({ datePost: -1, _id: -1 })
+    .limit(limit);
+
+    console.log("posts", posts)
+
+    res.status(200).json(posts);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
+
+
 export default {
   createPost,
   findAllPost,
@@ -288,6 +326,7 @@ export default {
   findPostById,
   getPaginatedPosts,
   getPaginatedPostsByUser,
+  getPaginatedPostsSubscribe,
   toggleLike,
   getLikeStatus,
 };
