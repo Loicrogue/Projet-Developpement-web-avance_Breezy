@@ -141,7 +141,7 @@ const Home = () => {
                             }));
                             setSearchResults(resultsArray);
                         };
-                        getResults();
+                        getResults().catch(console.error);
                     }
                     if (value[i] == '#') {
                         const getResults = async () => {
@@ -156,7 +156,7 @@ const Home = () => {
                             }));
                             setSearchResults(resultsArray);
                         };
-                        getResults();
+                        getResults().catch(console.error);
                     } else {
                         setIsTagOrUserTrigger(false);
                     }
@@ -249,8 +249,6 @@ const Home = () => {
         setSelectedResultSearchBarUser(id_authentication);
         setIsModalOpen3(true);
     };
-
-    console.log('posts', posts);
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
@@ -479,7 +477,7 @@ const Home = () => {
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
-                            <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
+                            <ViewAnotherUserProfil idUser={selectedResultSearchBar} handleSubscribe={handleSubscribe} />
                         </ModalComponent>
                     )}
 
