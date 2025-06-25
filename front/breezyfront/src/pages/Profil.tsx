@@ -55,6 +55,7 @@ const Profil = () => {
         responseProfilInfosRegister,
         handleSubscribe,
         listSubscribers,
+        closeDetailsModal,
     } = usePostsLogic({ userId: user.connectedUser?.id_authentication, showAbonnes: false });
 
     if (connectedUser && responseProfilInfosRegister) {
@@ -152,7 +153,15 @@ const Profil = () => {
                     </ModalComponent>
 
                     {isModalOpen2 && responseProfilInfosRegister && (
-                        <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <ModalComponent
+                            isOpen={isModalOpen2}
+                            height="auto"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsModalOpen2(false);
+                            }}
+                        >
                             <div className="flex justify-center">
                                 <span className="text-2xl text-breezy font-bold">{t('pages.profilRegister.title')}</span>
                             </div>
@@ -161,7 +170,15 @@ const Profil = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isDetailsModalOpen} height="75%" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
+                        <ModalComponent
+                            isOpen={isDetailsModalOpen}
+                            height="75%"
+                            width="75%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsDetailsModalOpen(false);
+                            }}
+                        >
                             <DetailsPostModal
                                 isOpen={isDetailsModalOpen}
                                 onClose={() => setIsDetailsModalOpen(false)}
@@ -178,7 +195,15 @@ const Profil = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="75%" onClose={() => setIsResponseModalOpen(false)}>
+                        <ModalComponent
+                            isOpen={isResponseModalOpen}
+                            height="75%"
+                            width="75%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsResponseModalOpen(false);
+                            }}
+                        >
                             <ResponsePostModal
                                 isOpen={isResponseModalOpen}
                                 onClose={() => setIsResponseModalOpen(false)}

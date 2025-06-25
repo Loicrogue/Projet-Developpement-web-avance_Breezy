@@ -78,6 +78,7 @@ const Home = () => {
         isIconGrowing,
         setIsIconGrowing,
         resetPagination,
+        closeDetailsModal,
     } = usePostsLogic({ userId: 0, showAbonnes: showAbonnes });
 
     if (connectedUser && responseProfilInfosRegister) {
@@ -324,6 +325,7 @@ const Home = () => {
                                         listSubscribers={listSubscribers}
                                         connectedUser={connectedUser}
                                         handleSubscribe={handleSubscribe}
+                                        closeDetailsModal={closeDetailsModal}
                                     />
                                 </div>
                             </div>
@@ -400,7 +402,15 @@ const Home = () => {
                     </ModalComponent>
 
                     {isModalOpen2 && responseProfilInfosRegister && (
-                        <ModalComponent isOpen={isModalOpen2} height="auto" width="50%" onClose={() => setIsModalOpen2(false)}>
+                        <ModalComponent
+                            isOpen={isModalOpen2}
+                            height="auto"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsModalOpen2(false);
+                            }}
+                        >
                             <div className="flex justify-center">
                                 <span className="text-2xl text-breezy font-bold"> {t('pages.home.rightSideBar.profilBox.addAPost')}</span>
                             </div>
@@ -429,7 +439,15 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isDetailsModalOpen} height="75%" width="75%" onClose={() => setIsDetailsModalOpen(false)}>
+                        <ModalComponent
+                            isOpen={isDetailsModalOpen}
+                            height="75%"
+                            width="75%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsDetailsModalOpen(false);
+                            }}
+                        >
                             <DetailsPostModal
                                 isOpen={isDetailsModalOpen}
                                 onClose={() => setIsDetailsModalOpen(false)}
@@ -446,7 +464,15 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="50%" onClose={() => setIsResponseModalOpen(false)}>
+                        <ModalComponent
+                            isOpen={isResponseModalOpen}
+                            height="75%"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsResponseModalOpen(false);
+                            }}
+                        >
                             <ResponsePostModal
                                 isOpen={isResponseModalOpen}
                                 onClose={() => setIsResponseModalOpen(false)}
@@ -473,16 +499,32 @@ const Home = () => {
                     )}
 
                     {isModalOpen3 && selectedResultSearchBar !== undefined && (
-                        <ModalComponent isOpen={isModalOpen3} height="90%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                        <ModalComponent
+                            isOpen={isModalOpen3}
+                            height="90%"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsModalOpen3(false);
+                            }}
+                        >
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
-                            <ViewAnotherUserProfil idUser={selectedResultSearchBar} handleSubscribe={handleSubscribe} />
+                            <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
                         </ModalComponent>
                     )}
 
                     {isModalOpenTag && selectedResultSearchBarTag && (
-                        <ModalComponent isOpen={isModalOpenTag} height="90%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                        <ModalComponent
+                            isOpen={isModalOpenTag}
+                            height="90%"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setisModalOpenTag(false);
+                            }}
+                        >
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>

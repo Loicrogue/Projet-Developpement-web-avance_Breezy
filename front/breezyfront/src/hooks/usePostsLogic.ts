@@ -63,6 +63,12 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
     // Scroll infini
     const scrollableDivRef = useRef<HTMLDivElement>(null);
 
+    const closeDetailsModal = () => {
+        console.log("closeDetailsModal");
+        refetchDataProfile();
+        refetchListSubscribers();
+    };
+
     // Réinitialiser pagination si userId change
     useEffect(() => {
         setPosts([]);
@@ -224,5 +230,6 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         isIconGrowing,
         setIsIconGrowing,
         resetPagination,
+        closeDetailsModal
     };
 }

@@ -31,6 +31,7 @@ const Post: React.FC<PostType> = ({
     onImageClick,
     onOpenResponse,
     handleSubscribe,
+    closeDetailsModal,
 }) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
@@ -318,16 +319,32 @@ const Post: React.FC<PostType> = ({
             </div>
             <span className="border-gray-300 border-1 mt-5" />
             {isModalOpenUser && selectedUserId && (
-                <ModalComponent isOpen={isModalOpenUser} height="90%" width="50%" onClose={() => setisModalOpenUser(false)}>
+                <ModalComponent
+                    isOpen={isModalOpenUser}
+                    height="90%"
+                    width="50%"
+                    onClose={() => {
+                        if (closeDetailsModal) closeDetailsModal();
+                        setisModalOpenUser(false);
+                    }}
+                >
                     <div className="flex justify-center">
                         <span className="text-2xl font-bold"></span>
                     </div>
-                    <ViewAnotherUserProfil idUser={selectedUserId} handleSubscribe={handleSubscribe} />
+                    <ViewAnotherUserProfil idUser={selectedUserId} />
                 </ModalComponent>
             )}
 
             {isModalOpenTag && selectedTag && (
-                <ModalComponent isOpen={isModalOpenTag} height="90%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                <ModalComponent
+                    isOpen={isModalOpenTag}
+                    height="90%"
+                    width="50%"
+                    onClose={() => {
+                        if (closeDetailsModal) closeDetailsModal();
+                        setisModalOpenTag(false);
+                    }}
+                >
                     <div className="flex justify-center">
                         <span className="text-2xl font-bold"></span>
                     </div>

@@ -13,4 +13,5 @@ export type PostsListProps = {
     connectedUser: UserType | undefined
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => Promise<void>;
     isResponse?: boolean;
+    closeDetailsModal?: () => void;
 }

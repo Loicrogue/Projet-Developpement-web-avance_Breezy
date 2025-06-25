@@ -23,4 +23,5 @@ export type PostType = {
     onImageClick?: (imageUrl: string) => void;
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser| undefined) => Promise<void>;
     onOpenResponse?: () => void;
+    closeDetailsModal?: () => void;
 };

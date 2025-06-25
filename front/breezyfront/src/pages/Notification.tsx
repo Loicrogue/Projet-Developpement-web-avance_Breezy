@@ -10,7 +10,7 @@ import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 
 const Notification = () => {
     useCheckValidateJWT();
-    const { setIsModalOpen } = usePostsLogic({ userId: 0 });
+    const { setIsModalOpen,  closeDetailsModal, } = usePostsLogic({ userId: 0 });
     const { notifs } = useGetNotifs();
     const [isModalOpen3, setIsModalOpen3] = useState(false);
     const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>();
@@ -53,7 +53,15 @@ const Notification = () => {
                         </div>
                     </div>
                     {isModalOpen3 && selectedResultSearchBar && (
-                        <ModalComponent isOpen={isModalOpen3} height="90%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                        <ModalComponent
+                            isOpen={isModalOpen3}
+                            height="90%"
+                            width="50%"
+                            onClose={() => {
+                                closeDetailsModal();
+                                setIsModalOpen3(false);
+                            }}
+                        >
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
