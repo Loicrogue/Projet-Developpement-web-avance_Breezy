@@ -21,6 +21,7 @@ import {usePostsLogic} from "../../hooks/usePostsLogic.ts"
 
 type ViewAnotherUserProfilProps = {
     idUser: number;
+    handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser| undefined) => void;
 };
 
 const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser }) => {
@@ -107,9 +108,9 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
     }, [listSubscribers, idUser]);
 
     const handleSubscribe = async (
-        e: React.MouseEvent<HTMLButtonElement>,
-        connectedUser: UserType | undefined,
-        creator: LinkedUser
+        e: React.MouseEvent<HTMLButtonElement>, 
+        connectedUser: UserType | undefined, 
+        creator: LinkedUser| undefined
     ) => {
         e.stopPropagation();
 
@@ -149,22 +150,15 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
                             </div>
                         </div>
                         {connectedUser && (
-                            <button
-                            className={`p-2 px-5 cursor-pointer rounded-xl self-start font-bold border-2 transition duration-300 ${
-                                isSubscribed
-                                    ? 'bg-white text-green-breezy border-green-breezy hover:bg-green-breezy hover:text-white'
-                                    : 'bg-green-breezy text-white border-green-breezy hover:bg-white hover:text-green-breezy'
-                            }`}
-                            onClick={(e: React.MouseEvent<HTMLButtonElement>) =>
-                                responsePostsFromTag &&
-                                handleSubscribe(e, connectedUser, {
+                        <button
+                            className="p-2 px-5 cursor-pointer rounded-xl self-start font-bold border-2 transition duration-300 bg-green-breezy text-white border-green-breezy hover:bg-white hover:text-green-breezy"
+                            onClick={(e: React.MouseEvent<HTMLButtonElement>) => responsePostsFromTag && handleSubscribe(e, connectedUser, {
                                     id_authentication: idUser,
-                                    _id: responsePostsFromTag.at,
+                                    _id: String(idUser) ,
                                     at: responsePostsFromTag.at,
                                     pathProfilPicture: responsePostsFromTag.pp,
                                     pseudo: responsePostsFromTag.pseudo,
-                                })
-                            }
+                                })}
                         >
                             {isSubscribed ? t('pages.home.viewProfilModal.unsubscribeButton') : t('pages.home.viewProfilModal.subscribeButton')}
                         </button>

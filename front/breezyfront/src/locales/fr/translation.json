@@ -122,7 +122,7 @@
         "contentPlaceHolder": "Ajouter du contenu...",
         "media": "Média",
         "addMediaButton": "Ajouter un média...",
-        "selectionnedMedia": "Fichier sélectionné : "
+        "publishButton": "Publier"
       }
     },
     "profil": {

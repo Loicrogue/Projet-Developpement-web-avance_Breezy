@@ -447,7 +447,7 @@ const Home = () => {
                     )}
 
                     {selectedPost && (
-                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="75%" onClose={() => setIsResponseModalOpen(false)}>
+                        <ModalComponent isOpen={isResponseModalOpen} height="75%" width="50%" onClose={() => setIsResponseModalOpen(false)}>
                             <ResponsePostModal
                                 isOpen={isResponseModalOpen}
                                 onClose={() => setIsResponseModalOpen(false)}

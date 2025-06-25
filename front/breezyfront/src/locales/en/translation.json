@@ -116,6 +116,13 @@
       "viewProfilModal": {
         "subscribeButton": "Subscribe",
         "unsubscribeButton": "Unsubscribe"
+      },
+      "responsePostModal": {
+        "content": "Content",
+        "contentPlaceHolder": "Add a content...",
+        "media": "Media",
+        "addMediaButton": "Add a media...",
+        "publishButton": "Publish"
       }
     },
     "profil": {
