@@ -4,13 +4,13 @@ dotenv.config();
 
 const addMessage = async (req: any, res: any) => {
     try {
-
+        
         const bodyToSend: any = {
             ...req.body,
             fileName: req.savedFilename,
             id_authentication: req.decodeToken.id_authentication,
         };
-
+        
         const result = await axios.post(
             `${process.env.LINK_MESSAGE_SERVICE}/message/addMessage`,
             bodyToSend,
@@ -18,11 +18,16 @@ const addMessage = async (req: any, res: any) => {
                 headers: {
                     Authorization: req.headers.authorization,
                     'Content-Type': 'application/json',
-                },
-            }
-        );
+                },});
+
+        await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/toggleView`, {convId : req.body.id_conversation, targetUserId: req.body.targetUserId, view: false},
+            {
+                headers: {
+                    Authorization: req.headers.authorization,
+                    'Content-Type': 'application/json',
+                },})
     
-    res.status(200).json(result.data);
+        res.status(200).json(result.data);
     } catch (err: any) {
         //console.log(err);
         console.error("Erreur dans addMessage:", err?.response?.data || err.message || err);
@@ -34,8 +39,9 @@ const addMessage = async (req: any, res: any) => {
 
 const getMessages = async (req: any, res: any) => {
     try {
+                
         const result = await axios.get(
-            `${process.env.LINK_MESSAGE_SERVICE}/message/getMessages`,
+            `${process.env.LINK_MESSAGE_SERVICE}/message/getMessages`, 
             {
                 params: {id_conv : req.query.id_conv, id_authentication: req.decodeToken.id_authentication},
                 headers: {
@@ -44,8 +50,15 @@ const getMessages = async (req: any, res: any) => {
                 },
             }
         );
+
+        await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/toggleView`, {convId : req.query.id_conv, targetUserId: req.decodeToken.id_authentication, view: true},
+            {
+                headers: {
+                    Authorization: req.headers.authorization,
+                    'Content-Type': 'application/json',
+                },})
     
-    res.status(200).json(result.data);
+        res.status(200).json(result.data);
     } catch (err: any) {
         console.error("Erreur dans addMessage:", err?.response?.data || err.message || err);
         return res.status(500).json({

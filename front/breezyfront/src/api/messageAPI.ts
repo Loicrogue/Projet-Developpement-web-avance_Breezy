@@ -1,17 +1,19 @@
-import type { ConvType, messageType } from "../types/MessageType";
+import type { ConvType, messageType, rawMessageType } from "../types/MessageType";
+import type { convType } from "../types/ProfilType";
 import client from "../utils/client";
 
 
-export const addMessageApi = ( id_conv : string, content: string, image: File | null ) => { 
+export const addMessageApi = ( id_conv : string, content: string, image: File | null, targetUserId: number ) => { 
 
     const formData = new FormData();
     formData.append('id_conversation', id_conv);
     formData.append('content', content);
+    formData.append('targetUserId', targetUserId.toString());
     if (image) {
         formData.append('file', image);
     }
 
-    return client.post<messageType>('message/addMessage', formData, {
+    return client.post<rawMessageType>('message/addMessage', formData, {
         headers: {
         Authorization: 'Bearer ' + localStorage.getItem("accessToken"),
         }

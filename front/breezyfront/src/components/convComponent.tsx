@@ -4,14 +4,7 @@ import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/
 import type { convType } from '../types/ProfilType';
 
 const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick }) => {
-    const [selectedConv, setSelectedConv] = useState<number>();
-
-    useEffect(() => {
-        const processContent = async () => {
-        
-        };
-    });
-
+    console.log("ICIIIII", targetUser, '..', seen);
     const { t } = useTranslation();
     return (
         <div id={_id} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
@@ -24,6 +17,11 @@ const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick 
                     </div>
                     <div className="flex items-center mt-1">
                         <span className="text-sm text-gray-500">@{targetUser.at}</span>
+                        <span
+                        className={`text-sm ${seen ? 'text-gray-500' : 'text-red-500 font-semibold'}`}
+                        >
+                        {seen ? 'Vu' : 'Nouveau message'}
+                        </span>
                     </div>
                 </div>
             </div>

@@ -12,7 +12,7 @@ const addMessage = async(req: any, res: any) => {
         });
         await newMessage.save();
         const conv = await Message.find({ "id_conversation": req.query.id_conv });
-        res.status(200).json({conv : conv, id_currentUser: req.query.id_authentication});
+        res.status(200).json(newMessage);
     }
     catch(err: any){
         console.log(err);

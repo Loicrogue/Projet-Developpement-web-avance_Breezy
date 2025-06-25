@@ -103,7 +103,6 @@ const getDecodeUserByToken = async(req: any, res : any) => {
     }
 };
 
-
 const logout = async (req: any, res: any) => {
     try{
         const response = await axios.delete(`${process.env.LINK_AUTH_SERVICE}/auth/logout`, req.body);
