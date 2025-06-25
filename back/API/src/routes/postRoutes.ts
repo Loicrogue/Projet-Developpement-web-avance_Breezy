@@ -50,4 +50,12 @@ router.get(
   postController.getPaginatedPostsByUser,
 );
 
+router.get(
+  "/getPaginatedPostsSubscribe",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPostsSubscribe,
+);
+
+
+
 export default router;

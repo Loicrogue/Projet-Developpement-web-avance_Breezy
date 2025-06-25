@@ -1,5 +1,6 @@
 import type { PostType } from '../types/PostType';
 import type { SearchResult, SearchResultTags } from '../types/SearchType';
+import type { UserType } from '../types/UserType';
 import client from '../utils/client';
 
 export const findAllPostApi = (accessToken: string) =>
@@ -81,6 +82,17 @@ export const getPaginatedPostsApi = (limit: number, before?: string | null, last
 export const getPaginatedPostsByUserApi = (id_authentication: number, limit: number, before?: string | null, lastId?: string | null) => {
     return client.get<PostType[]>('post/getPaginatedPostsByUser', {
         params: { id_authentication, limit, before, lastId },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+            'Content-Type': 'application/json',
+        },
+    });
+};
+
+export const getPaginatedPostsSubscribeApi = (listSubscribers: UserType[], limit: number, before?: string | null, lastId?: string | null) => {
+    const jsonArray = JSON.stringify(listSubscribers);
+    return client.get<PostType[]>('post/getPaginatedPostsSubscribe', {
+        params: { limit, before, lastId, jsonArray },
         headers: {
             Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
             'Content-Type': 'application/json',

@@ -81,7 +81,9 @@ const Home = () => {
         setSelectedUserId,
         setSelectedTag,
         listSubscribers,
-        handleSubscribe
+        handleSubscribe,
+        loadPostsSub,
+        postsSub
     } = usePostsLogic({ userId: 0 });  
 
     if(connectedUser && responseProfilInfosRegister){
@@ -256,6 +258,8 @@ const Home = () => {
         setIsModalOpen3(true);
     }
 
+    console.log("postsSub", postsSub)
+
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
@@ -276,7 +280,7 @@ const Home = () => {
                                     <button
                                         className={`border-green-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => setAbonnes(true)}
+                                        onClick={() => {setAbonnes(true); loadPostsSub()}}
                                     >
                                         Abonnés
                                     </button>
@@ -289,7 +293,7 @@ const Home = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
+                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" data-showAbo={showAbonnes} id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     <PostsList posts={posts} 
                                                filterCondition={showAbonnes} 

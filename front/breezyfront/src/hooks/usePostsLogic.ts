@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { getProfilInfos, subscribe } from '../services/profilService';
-import { createPost, getPaginatedPosts, getPaginatedPostsByUser, searchTags } from '../services/postService';
+import { createPost, getPaginatedPosts, getPaginatedPostsByUser, getPaginatedPostsSubscribe, searchTags } from '../services/postService';
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
@@ -36,6 +36,8 @@ export function usePostsLogic(options?: { userId?: number }) {
 
     // Posts & pagination
     const [posts, setPosts] = useState<PostType[]>([]);
+    const [postsSub, setPostsSub] = useState<PostType[]>([]);
+    
     const [loading, setLoading] = useState(false);
     const [before, setBefore] = useState<string | null>(null);
     const [lastId, setLastId] = useState<string | null>(null);
@@ -53,6 +55,7 @@ export function usePostsLogic(options?: { userId?: number }) {
     // Réinitialiser pagination si userId change
     useEffect(() => {
         setPosts([]);
+        setPostsSub([]);
         setBefore(null);
         setLastId(null);
         setHasMore(true);
@@ -69,6 +72,11 @@ export function usePostsLogic(options?: { userId?: number }) {
         } else {
             return getPaginatedPostsByUser(userId, 5, before, lastId);
         }
+    };
+
+    const fetchPageSub = async () => {
+        if(listSubscribers)
+            return getPaginatedPostsSubscribe(listSubscribers, 5, before, lastId);  
     };
 
     const handleSubscribe = async (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser | undefined) => {
@@ -94,8 +102,6 @@ export function usePostsLogic(options?: { userId?: number }) {
                 setLastId(lastPost._id);
             }
 
-
-
             setPosts((prevPosts) => {
                 const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
                 return [...prevPosts, ...newUniquePosts];
@@ -107,11 +113,42 @@ export function usePostsLogic(options?: { userId?: number }) {
         }
     };
 
+    const loadPostsSub = async () => {
+        if (loading || !hasMore) return;
+        setLoading(true);
+
+        try {
+            const newPosts = await fetchPageSub();
+            if(!newPosts) return;
+            if (newPosts.length < 5) setHasMore(false);
+
+            if (newPosts.length > 0) {
+                const lastPost = newPosts[newPosts.length - 1];
+                setBefore(new Date(lastPost.datePost).toISOString());
+                setLastId(lastPost._id);
+            }
+
+            setPostsSub((prevPosts) => {
+                const newUniquePosts = newPosts.filter((post) => !prevPosts.some((p) => p._id === post._id));
+                return [...prevPosts, ...newUniquePosts];
+            });
+        } catch (error) {
+            console.error('Erreur lors du chargement des posts paginés :', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+
     useEffect(() => {
         if (userId !== undefined) {
             loadPosts().catch(console.error);
         }
     }, [userId]);
+
+    useEffect(() => {
+        loadPostsSub().catch(console.error);
+    }, []);
 
     // Scroll infini
     useEffect(() => {
@@ -119,7 +156,10 @@ export function usePostsLogic(options?: { userId?: number }) {
             if (!scrollableDivRef.current || loading || !hasMore) return;
             const { scrollTop, scrollHeight, clientHeight } = scrollableDivRef.current;
             if (scrollHeight - scrollTop <= clientHeight + 100) {
-                loadPosts().catch(console.error);
+                if(scrollableDivRef.current?.dataset.showabo == "false")
+                    loadPosts().catch(console.error);
+                else 
+                    loadPostsSub().catch(console.error);
             }
         };
 
@@ -225,6 +265,8 @@ export function usePostsLogic(options?: { userId?: number }) {
         setFormDataResponse,
         loadPosts,
         scrollableDivRef,
+        loadPostsSub,
+        postsSub,
         handleSubmitResponsePost,
         refetchDataProfile,
         responseProfilInfosRegister,

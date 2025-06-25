@@ -1,4 +1,5 @@
-import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi, getPaginatedPostsApi, getPaginatedPostsByUserApi } from '../api/postAPI';
+import { findAllPostApi, createPostApi, findAllChildrenPostApi, findPostByIdApi, getPostByUserIdApi, searchTagsApi, getPaginatedPostsApi, getPaginatedPostsByUserApi, getPaginatedPostsSubscribeApi } from '../api/postAPI';
+import type { UserType } from '../types/UserType';
 
 export async function findAllPost(accessToken: string) {
     const response = await findAllPostApi(accessToken);
@@ -37,5 +38,10 @@ export async function getPaginatedPosts(limit = 20, before: string | null = null
 
 export async function getPaginatedPostsByUser(id_authentication: number, limit = 20, before: string | null = null, lastId: string | null = null) {
     const response = await getPaginatedPostsByUserApi(id_authentication, limit, before, lastId);
+    return response.data;
+}
+
+export async function getPaginatedPostsSubscribe(listSubscribers: UserType[], limit = 20, before: string | null = null, lastId: string | null = null) {
+    const response = await getPaginatedPostsSubscribeApi(listSubscribers, limit, before, lastId);
     return response.data;
 }

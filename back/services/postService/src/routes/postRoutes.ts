@@ -17,5 +17,7 @@ router.get("/getPostByUserId", postController.getPostByUserId);
 router.get("/searchTags", postController.searchTags);
 router.get("/getPaginatedPosts", postController.getPaginatedPosts);
 router.get("/getPaginatedPostsByUser", postController.getPaginatedPostsByUser);
+router.get("/getPaginatedPostsSubscribe", postController.getPaginatedPostsSubscribe);
+
 
 export default router;

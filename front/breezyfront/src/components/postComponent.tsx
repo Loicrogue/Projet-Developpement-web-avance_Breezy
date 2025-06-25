@@ -10,6 +10,7 @@ import { usePostsLogic } from '../hooks/usePostsLogic';
 import ViewPostsFromTag from './modals/viewPostsFromTag';
 
 const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
+    
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const toggleLike = (postId: string) => {
         setLikedPosts((prev) => ({
@@ -161,6 +162,11 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                                 )}
                             </button>
                             <span className="ms-1">{nbLike}</span>
+                        </div>
+                        <div>
+                            {medias.map((media) => (
+                                <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
+                            ))}
                         </div>
                     </div>
                 </div>
