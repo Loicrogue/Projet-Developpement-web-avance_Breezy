@@ -248,7 +248,7 @@ const Home = () => {
     }
 
     console.log("postsSub", postsSub)
-    };
+    
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
