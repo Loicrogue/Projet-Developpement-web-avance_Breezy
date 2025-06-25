@@ -215,11 +215,6 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
                                 <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
                             ))}
                         </div>
-                        <div>
-                            {medias.map((media) => (
-                                <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
-                            ))}
-                        </div>
                     </div>
                 </div>
             </div>
