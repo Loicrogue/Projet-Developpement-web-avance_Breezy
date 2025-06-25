@@ -314,6 +314,16 @@ const Home = () => {
                                         connectedUser={connectedUser}
                                         handleSubscribe={handleSubscribe}
                                     ></PostsList>
+                                    <PostsList
+                                        posts={postsSub}
+                                        filterCondition={!showAbonnes}
+                                        onOpenDetails={openDetailsModal}
+                                        onImageClick={setSelectedImage}
+                                        onOpenResponse={openResponseModal}
+                                        listSubscribers={listSubscribers}
+                                        connectedUser={connectedUser}
+                                        handleSubscribe={handleSubscribe}
+                                    ></PostsList>
                                 </div>
                             </div>
                         </div>

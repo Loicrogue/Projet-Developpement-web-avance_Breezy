@@ -301,7 +301,6 @@ const getPaginatedPostsSubscribe = async (req: any, res: any) => {
       id_parent: null,
       "creator.id_authentication": { $in: idAuthentications },
       ...query
-
     })
     .sort({ datePost: -1, _id: -1 })
     .limit(limit);
