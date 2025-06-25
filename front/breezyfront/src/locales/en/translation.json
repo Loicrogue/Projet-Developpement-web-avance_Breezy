@@ -73,8 +73,8 @@
         },
         "flowOfPosts": {
           "post": {
-            "subscribeButton": "subscribe",
-            "unsubscribeButton": "unsubscribe"
+            "subscribeButton": "Subscribe",
+            "unsubscribeButton": "Unsubscribe"
           }
         }
       },
@@ -100,8 +100,8 @@
         "publishButton": "Publish"
       },
       "flowOfPostsModal": {
-        "subscribeButton": "subscribe",
-        "unsubscribeButton": "unsubscribe",
+        "subscribeButton": "Subscribe",
+        "unsubscribeButton": "Unsubscribe",
         "commentButton": "Comment"
       },
       "addAPostModal": {

@@ -73,8 +73,8 @@
         },
         "flowOfPosts": {
           "post": {
-            "subscribeButton": "s'abonner",
-            "unsubscribeButton": "se désabonner"
+            "subscribeButton": "S'abonner",
+            "unsubscribeButton": "Se désabonner"
           }
         }
       },
@@ -100,13 +100,13 @@
         "publishButton": "Publier"
       },
       "flowOfPostsModal": {
-        "subscribeButton": "s'abonner",
-        "unsubscribeButton": "se désabonner",
+        "subscribeButton": "S'abonner",
+        "unsubscribeButton": "Se désabonner",
         "commentButton": "Commenter"
       },
       "addAPostModal": {
-        "subscribeButton": "s'abonner",
-        "unsubscribeButton": "se désabonner",
+        "subscribeButton": "S'abonner",
+        "unsubscribeButton": "Se désabonner",
         "media": "Média",
         "addMediaButton": "Ajouter un média",
         "content": "Contenu",
@@ -144,8 +144,8 @@
         },
         "flowOfPosts": {
           "post": {
-            "subscribeButton": "s'abonner",
-            "unsubscribeButton": "se désabonner"
+            "subscribeButton": "S'abonner",
+            "unsubscribeButton": "Se désabonner"
           }
         },
         "searchBar": {
