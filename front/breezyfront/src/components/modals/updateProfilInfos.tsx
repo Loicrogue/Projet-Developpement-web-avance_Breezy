@@ -72,15 +72,15 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
             value: formData.bio,
             onChange: handleChange,
         },
-        {
-            name: 'pp',
-            label: t('pages.profilRegister.picture'),
-            type: 'file',
-            required: false,
-            placeholder: t('pages.profilRegister.addPicture'),
-            value: formData.pp,
-            onChange: handleChange,
-        },
+        // {
+        //     name: 'pp',
+        //     label: t('pages.profilRegister.picture'),
+        //     type: 'file',
+        //     required: false,
+        //     placeholder: t('pages.profilRegister.addPicture'),
+        //     value: formData.pp,
+        //     onChange: handleChange,
+        // },
     ];
 
     return <FormComponent title={t('pages.profilRegister.saveConfigButton')} showTitle={false} formData={formData} fields={fields} onChange={handleChange} onSubmit={handleSubmit} />;
