@@ -9,6 +9,7 @@ import userRoutes from "./routes/userRoutes";
 import postRoutes from "./routes/postRoutes";
 import profilRoutes from "./routes/profilRoutes";
 import messageRoutes from "./routes/messageRoutes";
+import notificationRoutes from "./routes/notificationRoutes"
 import morgan from "morgan";
 import path from "path";
 
@@ -29,6 +30,7 @@ app.use('/user', userRoutes);
 app.use('/post', postRoutes);
 app.use('/profil', profilRoutes);
 app.use('/message', messageRoutes);
+app.use('/notification', notificationRoutes);
 
 const server = http.createServer(app);
 server.listen(8071, () => {

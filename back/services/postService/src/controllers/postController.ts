@@ -1,5 +1,5 @@
 import Post from "../models/postModel";
-import LikesPost from "../models/likesPostModel";
+import LikesPost from "../models/likesPostModel"; 
 
 const createPost = async (req: any, res: any) => {
   try {
@@ -208,6 +208,7 @@ const getPaginatedPosts = async (req: any, res: any) => {
 const toggleLike = async (req: any, res: any) => {
   try {
     const { postId, userId, increment, pseudo, at, profilPicture } = req.body;
+    let status: number;
 
     const post = await Post.findById(postId);
     if (!post) return res.status(404).json({ message: "Post not found" });
@@ -231,11 +232,13 @@ const toggleLike = async (req: any, res: any) => {
           profilPicture,
         });
         post.nbLike += 1;
+        status = 200;
       }
     } else {
       if (alreadyLikedIndex !== -1) {
         likesDoc.likedBy.splice(alreadyLikedIndex, 1);
         post.nbLike = Math.max(0, post.nbLike - 1);
+        status = 201;
       }
     }
 
@@ -244,7 +247,7 @@ const toggleLike = async (req: any, res: any) => {
     post.markModified("likedBy");
     await post.save();
 
-    return res.json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
+    return res.status(status).json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
   } catch (err: any) {
     console.error(err);
     return res
