@@ -1,13 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 // Hooks custom
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 import { useCheckIfFirstLogin } from '../hooks/useCheckIfFirstLogin';
-import { getProfilInfos, subscribe } from '../services/profilService';
-import type { profilInfos } from '../types/ProfilType';
-import type { PostType } from '../types/PostType';
 import UpdateProfilInfos from '../components/modals/updateProfilInfos';
 import DetailsPostModal from '../components/modals/detailsPostModal.tsx';
 import ResponsePostModal from '../components/modals/responsePostModal.tsx';
@@ -16,17 +13,10 @@ import ModalComponent from '../components/ModalComponent';
 import TraductionComponent from '../components/traductionComponent';
 import ThemeComponent from '../components/themeComponent';
 import MenuComponent from '../components/menuComponent';
-import Post from '../components/postComponent';
-import { useGetAllPost } from '../hooks/useGetAllPost.ts';
-import { createPost, findPostById } from '../services/postService.ts';
-import type { FormDataPost } from '../types/FormDataPost.ts';
 import SignOutComponent from '../components/signOutComponent.tsx';
 import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
-import type { UserType } from '../types/UserType.ts';
-import type { LinkedUser } from '../types/LinkedUserType.ts';
-import { useGetListSubscriber } from '../hooks/useGetListSubscriber.ts';
-import { useGetDataProfile } from '../hooks/useGetDataProfile.ts';
 import { usePostsLogic } from '../hooks/usePostsLogic.ts';
+import PostsList from '../components/PostsList.tsx';
 
 const Profil = () => {
     // Validation et premiers accès
@@ -38,8 +28,6 @@ const Profil = () => {
 
     // Traduction
     const { t } = useTranslation();
-    const [responsePostRegister, setResponsePostRegister] = useState<PostType[]>([]);
-    const [showBrouillon, setShowBrouillon] = useState(false); // toggle entre brouillon/publication
 
     const {
         isModalOpen,
@@ -67,15 +55,13 @@ const Profil = () => {
         responseProfilInfosRegister,
         handleSubscribe,
         listSubscribers,
-    } = usePostsLogic({ userId: user.connectedUser?.id_authentication });
+    } = usePostsLogic({ userId: user.connectedUser?.id_authentication, showAbonnes: false });
 
     if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
         connectedUser.pseudo = responseProfilInfosRegister.pseudo;
         connectedUser.at = responseProfilInfosRegister.at;
     }
-
-    const accessToken: string | null = localStorage.getItem('accessToken');
 
     const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -141,52 +127,19 @@ const Profil = () => {
                                 <div className="flex-1 overflow-y-auto scrollbar-child-container-breezy whitespace-pre-wrap break-words px-3 w-full text-sm min-h-[60px]">
                                     {responseProfilInfosRegister?.bio?.replace(/(\r\n|\n|\r)/gm, '')}
                                 </div>
-                                <div className="flex justify-end px-3 gap-3">
-                                    <button
-                                        className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
-                                        ${!showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => setShowBrouillon(false)}
-                                        style={{ minWidth: '110px' }}
-                                    >
-                                        {t('pages.profil.middleBar.secondTopBox.postedStateButton')}
-                                    </button>
-                                    <button
-                                        className={`border-green-breezy border-2 rounded-md p-2 cursor-pointer transition duration-300
-                                        ${showBrouillon ? 'bg-green-breezy text-white font-bold' : 'text-breezy hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => setShowBrouillon(true)}
-                                        style={{ minWidth: '110px' }}
-                                    >
-                                        {t('pages.profil.middleBar.secondTopBox.draftStateButton')}
-                                    </button>
-                                </div>
                             </div>
                             {/*Posts*/}
                             <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    {posts
-                                        .filter((post) => post.isPublished !== showBrouillon) // filtre en fonction de l'état
-                                        .map((post) => (
-                                            <Post
-                                                key={post._id}
-                                                _id={post._id}
-                                                id_parent={post.id_parent}
-                                                id_authentication={post.id_authentication}
-                                                content={post.content}
-                                                nbLike={post.nbLike}
-                                                datePost={post.datePost}
-                                                dateLastModif={post.dateLastModif}
-                                                isPublished={post.isPublished}
-                                                creator={post.creator}
-                                                medias={post.medias}
-                                                reports={post.reports}
-                                                connectedUser={connectedUser}
-                                                isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
-                                                onClick={(e: React.MouseEvent<HTMLElement>) => {
-                                                    openDetailsModal(e, post);
-                                                }}
-                                                handleSubscribe={handleSubscribe}
-                                            />
-                                        ))}
+                                    <PostsList
+                                        posts={posts.filter((post) => post.isPublished)}
+                                        onOpenDetails={openDetailsModal}
+                                        onImageClick={setSelectedImage}
+                                        onOpenResponse={openResponseModal}
+                                        listSubscribers={listSubscribers}
+                                        connectedUser={connectedUser}
+                                        handleSubscribe={handleSubscribe}
+                                    />
                                 </div>
                             </div>
                         </div>

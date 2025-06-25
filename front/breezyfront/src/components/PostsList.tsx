@@ -2,34 +2,44 @@
 import type { PostsListProps } from '../types/PostsList.ts';
 import React from 'react';
 
-export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenResponse, listSubscribers, connectedUser, handleSubscribe }: PostsListProps) {
+export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenResponse, listSubscribers, connectedUser, handleSubscribe, isResponse }: PostsListProps) {
     return (
         <>
-            {posts.map((post) => (
-                <Post
-                    key={post._id}
-                    _id={post._id}
-                    id_parent={post.id_parent}
-                    id_authentication={post.id_authentication}
-                    content={post.content}
-                    tags={post.tags}
-                    nbLike={post.nbLike}
-                    datePost={post.datePost}
-                    dateLastModif={post.dateLastModif}
-                    isPublished={post.isPublished}
-                    creator={post.creator}
-                    medias={post.medias}
-                    reports={post.reports}
-                    onClick={(e) => onOpenDetails(e, post)}
-                    connectedUser={connectedUser}
-                    isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
-                    onImageClick={onImageClick}
-                    onOpenResponse={() => onOpenResponse(post)}
-                    handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
-                        handleSubscribe(e, connectedUser, post.creator);
-                    }}
-                />
-            ))}
+            {posts.map((post) => {
+                const postElement = (
+                    <Post
+                        key={post._id}
+                        _id={post._id}
+                        id_parent={post.id_parent}
+                        id_authentication={post.id_authentication}
+                        content={post.content}
+                        tags={post.tags}
+                        nbLike={post.nbLike}
+                        datePost={post.datePost}
+                        dateLastModif={post.dateLastModif}
+                        isPublished={post.isPublished}
+                        creator={post.creator}
+                        medias={post.medias}
+                        reports={post.reports}
+                        onClick={(e) => onOpenDetails(e, post)}
+                        connectedUser={connectedUser}
+                        isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
+                        onImageClick={onImageClick}
+                        onOpenResponse={() => onOpenResponse(post)}
+                        handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
+                            handleSubscribe(e, connectedUser, post.creator);
+                        }}
+                    />
+                );
+
+                return isResponse ? (
+                    <div key={post._id} className="ml-4 border-l-2 border-gray-300 pl-4 mt-2">
+                        {postElement}
+                    </div>
+                ) : (
+                    postElement
+                );
+            })}
         </>
     );
 }

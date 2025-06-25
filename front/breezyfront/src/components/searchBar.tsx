@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useSearch } from '../hooks/useSearch';
 import type { SearchBarProps } from '../types/SearchType';
-import { useTranslation } from "react-i18next";
+import { useTranslation } from 'react-i18next';
 
 export const SearchBar: React.FC<SearchBarProps> = ({
     onSelect,
@@ -19,10 +19,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         setWritten(e.target.value);
     };
 
-    const handleClick = (postId: number, type: string) => {
+    const handleClick = (postId: number, type: string, name: string) => {
         setWritten('');
         setIsFocused(false);
-        onSelect(postId, type);
+        onSelect(postId, type, name);
     };
 
     useEffect(() => {
@@ -53,12 +53,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                         <li className="px-4 py-2 text-gray-500 italic">{t('pages.home.middleBar.secondTopBox.messageBase')}</li>
                     ) : searchResults.length > 0 ? (
                         searchResults.map((result, index) => (
-                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                            <li key={`${result.id}-${index}`} onClick={() => handleClick(result.id, result.type, result.name)} className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
                                 {result.name}
                             </li>
                         ))
                     ) : (
-                        <li className="px-4 py-2 text-gray-500 italic">{t('pages.home.middleBar.secondTopBox.noResult')}&quot;{written}&quot;</li>
+                        <li className="px-4 py-2 text-gray-500 italic">
+                            {t('pages.home.middleBar.secondTopBox.noResult')}&quot;{written}&quot;
+                        </li>
                     )}
                 </ul>
             )}

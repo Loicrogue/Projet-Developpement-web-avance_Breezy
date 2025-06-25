@@ -1,14 +1,14 @@
-import React, { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import React, { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { PostType } from '../../types/PostType';
-import Post from "../postComponent";
-import { useGetAllChildrenPost } from "../../hooks/useGetAllChildrenPost";
-import type { UserType } from "../../types/UserType";
-import { useDecodeToken } from "../../hooks/useGetDecodeToken";
-import { useGetDataProfile } from "../../hooks/useGetDataProfile";
-import type { LinkedUser } from "../../types/LinkedUserType";
-import ModalComponent from "../ModalComponent";
-import { ArrowUpIcon } from "@heroicons/react/24/solid";
-import PostsList from "../PostsList";
+import Post from '../postComponent';
+import { useGetAllChildrenPost } from '../../hooks/useGetAllChildrenPost';
+import type { UserType } from '../../types/UserType';
+import { useDecodeToken } from '../../hooks/useGetDecodeToken';
+import { useGetDataProfile } from '../../hooks/useGetDataProfile';
+import type { LinkedUser } from '../../types/LinkedUserType';
+import ModalComponent from '../ModalComponent';
+import { ArrowUpIcon } from '@heroicons/react/24/solid';
+import PostsList from '../PostsList';
 
 type ModalProps = {
     isOpen: boolean;
@@ -23,13 +23,13 @@ type ModalProps = {
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;
 };
 
-function DetailsPostModal({isOpen, onClose, postType, onOpenResponseModal, onOpenDetailsModal, setSelectedPost, backChange, isSub, handleSubscribe, listSubscribers}: ModalProps) {
+function DetailsPostModal({ isOpen, postType, onOpenResponseModal, onOpenDetailsModal, backChange, handleSubscribe, listSubscribers }: ModalProps) {
     const { posts, fetchPosts } = useGetAllChildrenPost();
     const { connectedUser } = useDecodeToken();
 
     const { responseProfilInfosRegister } = useGetDataProfile();
 
-    if(connectedUser && responseProfilInfosRegister){
+    if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
         connectedUser.pseudo = responseProfilInfosRegister.pseudo;
         connectedUser.at = responseProfilInfosRegister.at;
@@ -63,38 +63,40 @@ function DetailsPostModal({isOpen, onClose, postType, onOpenResponseModal, onOpe
                     </button>
                 </div>
             )}
-            <div className="ml-4 border-l-2 border-gray-300 pl-4 mt-2">
-                <Post
-                    key={postType._id}
-                    _id={postType._id}
-                    id_parent={postType.id_parent}
-                    id_authentication={postType.id_authentication}
-                    content={postType.content}
-                    tags={postType.tags}
-                    nbLike={postType.nbLike}
-                    datePost={postType.datePost}
-                    dateLastModif={postType.dateLastModif}
-                    isPublished={postType.isPublished}
-                    creator={postType.creator}
-                    medias={postType.medias}
-                    reports={postType.reports}
-                    onClick={() => {}}
-                    onImageClick={openImageModal}
-                    onOpenResponse={onOpenResponseModal}
-                    connectedUser={connectedUser}
-                    isSub={listSubscribers?.some((s) => s.id_authentication === postType.creator.id_authentication) || false}
-                    handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>)=>{handleSubscribe(e, connectedUser, postType.creator)}}
-                />
-            </div>
+            <Post
+                key={postType._id}
+                _id={postType._id}
+                id_parent={postType.id_parent}
+                id_authentication={postType.id_authentication}
+                content={postType.content}
+                tags={postType.tags}
+                nbLike={postType.nbLike}
+                datePost={postType.datePost}
+                dateLastModif={postType.dateLastModif}
+                isPublished={postType.isPublished}
+                creator={postType.creator}
+                medias={postType.medias}
+                reports={postType.reports}
+                onClick={() => {}}
+                onImageClick={openImageModal}
+                onOpenResponse={onOpenResponseModal}
+                connectedUser={connectedUser}
+                isSub={listSubscribers?.some((s) => s.id_authentication === postType.creator.id_authentication) || false}
+                handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
+                    handleSubscribe(e, connectedUser, postType.creator);
+                }}
+            />
             <div id="listPostResponse" className="mt-4">
-                <PostsList posts={posts}
-                    onOpenDetails={onOpenDetailsModal} 
-                    onImageClick={setSelectedImage} 
-                    onOpenResponse={onOpenResponseModal} 
-                    listSubscribers={listSubscribers} 
-                    connectedUser={connectedUser} 
-                    handleSubscribe={handleSubscribe}>
-                </PostsList>
+                <PostsList
+                    posts={posts}
+                    onOpenDetails={onOpenDetailsModal}
+                    onImageClick={setSelectedImage}
+                    onOpenResponse={onOpenResponseModal}
+                    listSubscribers={listSubscribers}
+                    connectedUser={connectedUser}
+                    handleSubscribe={handleSubscribe}
+                    isResponse={true}
+                ></PostsList>
             </div>
 
             {/* Modale image fullscreen avec ModalComponent comme dans Home */}

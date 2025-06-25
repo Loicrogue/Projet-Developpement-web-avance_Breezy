@@ -103,7 +103,7 @@ const Post: React.FC<PostType> = ({
     };
 
     useEffect(() => {
-        fetchLikeStatus();
+        fetchLikeStatus().catch(console.error);
     }, [_id, nbLike, userId]);
 
     const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; type: string }[]>([]);
@@ -164,7 +164,7 @@ const Post: React.FC<PostType> = ({
     };
 
     useEffect(() => {
-        processContent(content);
+        processContent(content).catch(console.error);
     }, [content]);
 
     const datePostDayjs = dayjs(datePost);
@@ -198,7 +198,12 @@ const Post: React.FC<PostType> = ({
                     className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover"
                 />
                 <div className="flex flex-col w-full relative">
-                    <button className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300">
+                    <button
+                        onClick={(e: React.MouseEvent<HTMLElement>) => {
+                            e.stopPropagation();
+                        }}
+                        className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300"
+                    >
                         <EllipsisHorizontalIcon className="size-7" />
                     </button>
                     <div className="flex gap-2 items-center">
@@ -252,6 +257,32 @@ const Post: React.FC<PostType> = ({
                             })}
                         </span>
                     </div>
+                    <div
+                        className="mt-3 grid gap-2"
+                        style={{
+                            gridTemplateColumns: medias.length === 1 ? '1fr' : medias.length === 2 ? '1fr 1fr' : 'repeat(2, 1fr)',
+                            gridTemplateRows: medias.length === 3 ? '1fr 1fr' : undefined,
+                        }}
+                    >
+                        {medias.map((media, index) => {
+                            const imageUrl = import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia;
+
+                            return (
+                                <img
+                                    key={media.pathMedia}
+                                    src={imageUrl}
+                                    alt={`media-${index}`}
+                                    className={`rounded-xl object-cover w-full cursor-pointer ${
+                                        medias.length === 1 ? 'h-[400px]' : medias.length === 2 ? 'h-[250px]' : medias.length === 3 ? (index === 0 ? 'col-span-2 h-[250px]' : 'h-[125px]') : 'h-[125px]'
+                                    }`}
+                                    onClick={(e) => {
+                                        e.stopPropagation(); // évite l'ouverture de DetailsPostModal
+                                        onImageClick?.(imageUrl); // appel de la fonction avec l'URL correcte
+                                    }}
+                                />
+                            );
+                        })}
+                    </div>
                     <div className="flex gap-3">
                         <div className="flex items-center mt-2">
                             <button
@@ -269,7 +300,7 @@ const Post: React.FC<PostType> = ({
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    toggleLike(_id);
+                                    toggleLike(_id).catch(console.error);
                                 }}
                                 aria-label={likedPosts[_id] ? 'Unlike' : 'Like'}
                                 className="focus:outline-none"
@@ -282,17 +313,12 @@ const Post: React.FC<PostType> = ({
                             </button>
                             <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
                         </div>
-                        <div>
-                            {medias.map((media) => (
-                                <img key={media.pathMedia} src={import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia} />
-                            ))}
-                        </div>
                     </div>
                 </div>
             </div>
             <span className="border-gray-300 border-1 mt-5" />
             {isModalOpenUser && selectedUserId && (
-                <ModalComponent isOpen={isModalOpenUser} height="70%" width="50%" onClose={() => setisModalOpenUser(false)}>
+                <ModalComponent isOpen={isModalOpenUser} height="90%" width="50%" onClose={() => setisModalOpenUser(false)}>
                     <div className="flex justify-center">
                         <span className="text-2xl font-bold"></span>
                     </div>
@@ -301,7 +327,7 @@ const Post: React.FC<PostType> = ({
             )}
 
             {isModalOpenTag && selectedTag && (
-                <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                <ModalComponent isOpen={isModalOpenTag} height="90%" width="50%" onClose={() => setisModalOpenTag(false)}>
                     <div className="flex justify-center">
                         <span className="text-2xl font-bold"></span>
                     </div>

@@ -50,7 +50,7 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
         setFormDataResponse,
         handleSubmitResponsePost,
         posts,
-    } = usePostsLogic({ userId: idUser });
+    } = usePostsLogic({ userId: idUser, showAbonnes: false });
 
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);

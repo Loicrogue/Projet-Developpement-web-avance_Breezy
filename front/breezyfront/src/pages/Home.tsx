@@ -52,6 +52,8 @@ const Home = () => {
         isModalOpen2,
         setIsModalOpen2,
         setSelectedImage,
+        selectedImage,
+        closeImageModal,
         accessToken,
         selectedPost,
         setSelectedPost,
@@ -230,6 +232,8 @@ const Home = () => {
     };
 
     const handleSearchSelect = (id: number, type: string, name: string) => {
+        console.log('type', type);
+        console.log('name', name);
         if (type === 'user') {
             setSelectedResultSearchBarUser(id);
             setIsModalOpen3(true);
@@ -462,8 +466,16 @@ const Home = () => {
                         </ModalComponent>
                     )}
 
+                    {selectedImage && (
+                        <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
+                            <div className="flex justify-center items-center w-full h-full">
+                                <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
+                            </div>
+                        </ModalComponent>
+                    )}
+
                     {isModalOpen3 && selectedResultSearchBar !== undefined && (
-                        <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
+                        <ModalComponent isOpen={isModalOpen3} height="90%" width="50%" onClose={() => setIsModalOpen3(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
@@ -472,7 +484,7 @@ const Home = () => {
                     )}
 
                     {isModalOpenTag && selectedResultSearchBarTag && (
-                        <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>
+                        <ModalComponent isOpen={isModalOpenTag} height="90%" width="50%" onClose={() => setisModalOpenTag(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>
                             </div>
