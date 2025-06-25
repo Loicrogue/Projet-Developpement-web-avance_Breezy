@@ -7,7 +7,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import morgan from "morgan";
-import messageRoutes from "./routes/messageRoutes";
+import notificationRoutes from "./routes/notificationRoutes";
 
 dotenv.config();
 
@@ -23,7 +23,7 @@ app.use(compression());
 app.use(cookieParser());
 app.use(bodyParser.json());
 
-app.use('/message', messageRoutes);
+app.use('/notification', notificationRoutes);
 
 const server = http.createServer(app);
 
@@ -34,8 +34,8 @@ mongoose
     .then(() => {
         console.log("connected to mongoose");
 
-        server.listen(8087, () => {
-            console.log('server running on http://localhost:8087')
+        server.listen(8088, () => {
+            console.log('server running on http://localhost:8088')
         }) 
     })
     .catch((err: any) => {

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
-import axios from "axios"
+import axios from "axios";
+import notificationController from "../controllers/notificationController";
 dotenv.config();
 
 const getProfilInfos = async (req: any, res: any) => {
@@ -37,7 +38,7 @@ const subscribe = async (req: any, res: any) => {
             connectedUser : req.body.connectedUser, 
             creator : req.body.creator
         });
-        if(responseF.status != 201){
+        if(responseF.status != 201 && responseF.status != 200){
             res.status(responseF.status).json(responseF.data);
         }
 
@@ -47,6 +48,10 @@ const subscribe = async (req: any, res: any) => {
         });
         if(responseS.status != 201){
             res.status(responseS.status).json(responseS.data);
+        }
+
+        if(responseF.status == 201){ // code abo
+            notificationController.createNotification(req.body.creator.id_authentication, "subscribe", req.body.connectedUser.pseudo, req.body.connectedUser.pathProfilPicture, req.body.connectedUser.id_authentication);
         }
 
         res.status(200).json("ok");

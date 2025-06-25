@@ -57,6 +57,17 @@ services:
       - 27019:27017
     volumes:
       - mongoMessage:/data/db
+
+  mongoNotification: 
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      MONGO_INITDB_DATABASE: mongoNotification
+    ports:
+      - 27020:27017
+    volumes:
+      - mongoNotification:/data/db
 volumes:
   mssql_auth:
   mssql_user:
@@ -65,4 +76,6 @@ volumes:
   mongoPost:
     driver: local
   mongoMessage:
+    driver: local
+  mongoNotification:
     driver: local

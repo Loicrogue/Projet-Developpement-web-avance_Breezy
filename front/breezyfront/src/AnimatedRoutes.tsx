@@ -8,6 +8,7 @@ import UserForm from './pages/UserForm';
 import Profil from './pages/Profil';
 import Home from './pages/Home.tsx';
 import Messages from "./pages/Messages.tsx";
+import NotificationP from "./pages/Notification.tsx"
 import React from 'react';
 
 function AnimatedRoutes() {
@@ -22,6 +23,7 @@ function AnimatedRoutes() {
                 <Route path="/profil-register" element={<UserForm />} />
                 <Route path="/profil" element={<Profil />} />
                 <Route path="/messages" element={<Messages />} />
+                <Route path="/notifications" element={<NotificationP />} />
                 <Route path="*" element={<NotFound />} />
             </Routes>
         </AnimatePresence>

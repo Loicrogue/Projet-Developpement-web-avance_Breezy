@@ -247,9 +247,6 @@ const Home = () => {
         setIsModalOpen3(true);
     }
 
-    console.log("postsSub", postsSub)
-    
-
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
             <div className="absolute inset-0 bg-container-breezy shadow-xl rounded-xl m-5">
@@ -472,7 +469,7 @@ const Home = () => {
                             </div>
                             <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
                         </ModalComponent>
-                    )}
+                    )} 
 
                     {isModalOpenTag && selectedResultSearchBarTag && (
                         <ModalComponent isOpen={isModalOpenTag} height="70%" width="50%" onClose={() => setisModalOpenTag(false)}>

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import axios from "axios";
+import notificationController from "./notificationController";
 
 dotenv.config();
 
@@ -189,6 +190,15 @@ const toggleLike = async (req: any, res: any) => {
       req.body,
       { headers: req.headers },
     );
+    if(result.status == 200){
+
+      const responseUser = await axios.get(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
+          {params: {id_authentication : req.decodeToken.id_authentication}}
+      );
+
+      const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`, {params: {_id: req.body.postId}});
+      notificationController.createNotification(result.data[0].creator.id_authentication, "like", responseUser.data.pseudo, responseUser.data.pp, req.decodeToken.id_authentication);
+    }
     res.status(200).json(result.data);
   } catch (err) {
     res.status(500).json(err?.response?.data || err.message || err);
