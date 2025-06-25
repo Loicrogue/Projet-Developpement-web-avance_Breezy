@@ -44,6 +44,8 @@ const Home = () => {
     const { t } = useTranslation();
     const navigate = useNavigate();
 
+    const [showAbonnes, setAbonnes] = useState(false);
+
     const {
         isModalOpen,
         setIsModalOpen,
@@ -73,9 +75,8 @@ const Home = () => {
         handleSubscribe,
         isIconGrowing,
         setIsIconGrowing,
-        loadPostsSub,
-        postsSub
-    } = usePostsLogic({ userId: 0 });  
+        resetPagination,
+    } = usePostsLogic({ userId: 0, showAbonnes: showAbonnes });
 
     if (connectedUser && responseProfilInfosRegister) {
         connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
@@ -84,8 +85,6 @@ const Home = () => {
     }
 
     // States principaux
-    const [showAbonnes, setAbonnes] = useState(false);
-
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
 
@@ -245,10 +244,9 @@ const Home = () => {
         e.preventDefault();
         setSelectedResultSearchBarUser(id_authentication);
         setIsModalOpen3(true);
-    }
+    };
 
-    console.log("postsSub", postsSub)
-    
+    console.log('posts', posts);
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
@@ -263,14 +261,20 @@ const Home = () => {
                                     <button
                                         className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${!showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => setAbonnes(false)}
+                                        onClick={() => {
+                                            resetPagination();
+                                            setAbonnes(false);
+                                        }}
                                     >
                                         {t('pages.home.middleBar.firstTopBox.flux')}
                                     </button>
                                     <button
                                         className={`border-green-breezy text-breezy border-2 rounded-md m-3 p-1 w-full cursor-pointer transition-[background-color,color,font-weight] duration-300
                                         ${showAbonnes ? 'bg-green-breezy text-white font-bold' : 'text-black hover:bg-green-breezy hover:text-white hover:font-bold'}`}
-                                        onClick={() => {setAbonnes(true); loadPostsSub()}}
+                                        onClick={() => {
+                                            resetPagination();
+                                            setAbonnes(true);
+                                        }}
                                     >
                                         {t('pages.home.middleBar.firstTopBox.followers')}
                                     </button>
@@ -302,10 +306,15 @@ const Home = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" data-showAbo={showAbonnes} id="scrollableDiv" ref={scrollableDivRef}>
+                            <div
+                                className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto"
+                                data-showabo={showAbonnes ? 'true' : 'false'}
+                                id="scrollableDiv"
+                                ref={scrollableDivRef}
+                            >
                                 <div id="listPost">
                                     <PostsList
-                                        posts={posts}
+                                        posts={posts.filter((post) => post.isPublished)}
                                         filterCondition={showAbonnes}
                                         onOpenDetails={openDetailsModal}
                                         onImageClick={setSelectedImage}
@@ -313,17 +322,7 @@ const Home = () => {
                                         listSubscribers={listSubscribers}
                                         connectedUser={connectedUser}
                                         handleSubscribe={handleSubscribe}
-                                    ></PostsList>
-                                    <PostsList
-                                        posts={postsSub}
-                                        filterCondition={!showAbonnes}
-                                        onOpenDetails={openDetailsModal}
-                                        onImageClick={setSelectedImage}
-                                        onOpenResponse={openResponseModal}
-                                        listSubscribers={listSubscribers}
-                                        connectedUser={connectedUser}
-                                        handleSubscribe={handleSubscribe}
-                                    ></PostsList>
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -336,7 +335,7 @@ const Home = () => {
                                             alt="Profile"
                                             className="bg-green-breezy w-24 h-24 rounded-full object-cover"
                                         />
-                                        <div className='flex flex-col'>
+                                        <div className="flex flex-col">
                                             <span className="text-3xl text-breezy font-semibold mt-3 max-w-full" title={responseProfilInfosRegister?.pseudo}>
                                                 {responseProfilInfosRegister?.pseudo}
                                             </span>
@@ -347,10 +346,10 @@ const Home = () => {
                                     </div>
 
                                     <div className="flex justify-start space-x-10 text-md px-3">
-                                        <div className='text-breezy'>
+                                        <div className="text-breezy">
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
                                         </div>
-                                        <div className='text-breezy'>
+                                        <div className="text-breezy">
                                             {t('pages.home.rightSideBar.profilBox.subscribers')} <span className="font-bold">{responseProfilInfosRegister?.nbSubcriber}</span>
                                         </div>
                                     </div>
@@ -368,7 +367,7 @@ const Home = () => {
                                 </button>
                             </div>
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
-                                <span className='text-xl text-breezy'>{t('pages.home.rightSideBar.profilesFollowedBox.title')}</span>
+                                <span className="text-xl text-breezy">{t('pages.home.rightSideBar.profilesFollowedBox.title')}</span>
                                 <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-child-container-breezy bg-child-child-container-breezy rounded-xl">
                                     <div className="flex flex-col flex-grow items-start mt-4 px-3 gap-2 w-full">
                                         {listSubscribers && listSubscribers.length > 0 ? (
@@ -385,9 +384,7 @@ const Home = () => {
                                                 </React.Fragment>
                                             ))
                                         ) : (
-                                            <span className="text-breezy text-center mt-5 w-full">
-                                                {t('pages.home.rightSideBar.profilesFollowedBox.noFollowers')}
-                                            </span>
+                                            <span className="text-breezy text-center mt-5 w-full">{t('pages.home.rightSideBar.profilesFollowedBox.noFollowers')}</span>
                                         )}
                                     </div>
                                 </div>
@@ -465,7 +462,7 @@ const Home = () => {
                         </ModalComponent>
                     )}
 
-                    {isModalOpen3 && selectedResultSearchBar && (
+                    {isModalOpen3 && selectedResultSearchBar !== undefined && (
                         <ModalComponent isOpen={isModalOpen3} height="70%" width="50%" onClose={() => setIsModalOpen3(false)}>
                             <div className="flex justify-center">
                                 <span className="text-2xl font-bold"></span>

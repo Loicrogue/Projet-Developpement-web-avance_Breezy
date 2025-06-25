@@ -6,13 +6,32 @@ import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/o
 import dayjs from 'dayjs';
 import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
-import { usePostsLogic } from '../hooks/usePostsLogic';
 import ViewPostsFromTag from './modals/viewPostsFromTag';
 import { useDecodeToken } from '../hooks/useGetDecodeToken';
 import { useGetDataProfile } from '../hooks/useGetDataProfile';
-import { getLikeStatus, likePost } from '../services/postService';
+import { getLikeStatus, likePost, searchTags } from '../services/postService';
+import { searchUsers } from '../services/userService.ts';
 
-const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, tags, nbLike, datePost, dateLastModif, isPublished, creator, medias, reports, connectedUser, isSub, onClick, onImageClick, onOpenResponse, handleSubscribe }) => {
+const Post: React.FC<PostType> = ({
+    _id,
+    id_parent,
+    id_authentication,
+    content,
+    tags,
+    nbLike,
+    datePost,
+    dateLastModif,
+    isPublished,
+    creator,
+    medias,
+    reports,
+    connectedUser,
+    isSub,
+    onClick,
+    onImageClick,
+    onOpenResponse,
+    handleSubscribe,
+}) => {
     const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
 
@@ -87,9 +106,62 @@ const Post: React.FC<PostType> = ({ _id, id_parent, id_authentication, content, 
         fetchLikeStatus();
     }, [_id, nbLike, userId]);
 
-    const { parsedContent, processContent, displayUserProfil, displayPostsByTag, isModalOpenUser, isModalOpenTag, setisModalOpenUser, setisModalOpenTag, selectedUserId, selectedTag } = usePostsLogic({
-        userId: 0,
-    });
+    const [parsedContent, setParsedContent] = useState<{ word: string; id?: number; type: string }[]>([]);
+
+    const processContent = async (content: string) => {
+        const words = content.split(' ');
+        const results: { word: string; id?: number; type: string }[] = [];
+
+        for (const word of words) {
+            if (word.startsWith('@')) {
+                const users = await searchUsers(word.slice(1));
+
+                if (users.length == 1) {
+                    const user = users[0];
+                    results.push({
+                        word,
+                        id: user.id,
+                        type: 'user',
+                    });
+                } else {
+                    results.push({ word, type: 'basic' });
+                }
+            } else if (word.startsWith('#')) {
+                const result = await searchTags(word.slice(1));
+                const tags = result.tags;
+
+                if (tags.length == 1) {
+                    results.push({
+                        word,
+                        type: 'tag',
+                    });
+                } else {
+                    results.push({ word, type: 'basic' });
+                }
+            } else {
+                results.push({ word, type: 'basic' });
+            }
+        }
+        setParsedContent(results);
+    };
+
+    const [selectedUserId, setSelectedUserId] = useState<number>();
+    const [selectedTag, setSelectedTag] = useState<string>();
+
+    const [isModalOpenUser, setisModalOpenUser] = useState(false);
+    const [isModalOpenTag, setisModalOpenTag] = useState(false);
+
+    const displayUserProfil = (e: React.MouseEvent<HTMLElement>, id: number) => {
+        e.stopPropagation();
+        setisModalOpenUser(true);
+        setSelectedUserId(id);
+    };
+
+    const displayPostsByTag = (e: React.MouseEvent<HTMLElement>, name: string) => {
+        e.stopPropagation();
+        setisModalOpenTag(true);
+        setSelectedTag(name);
+    };
 
     useEffect(() => {
         processContent(content);

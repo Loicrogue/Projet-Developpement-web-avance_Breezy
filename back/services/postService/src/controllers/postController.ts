@@ -283,38 +283,47 @@ const getPaginatedPostsSubscribe = async (req: any, res: any) => {
   try {
     const limit = parseInt(req.query.limit) || 20;
     const before = req.query.before;
+    const lastId = req.query.lastId;
 
-    const listSubscribers = JSON.parse(req.query.jsonArray); // tableau d'objets
-    const idAuthentications = listSubscribers.map((s: any) => s.id_authentication);
+    const listSubscribers = JSON.parse(req.query.jsonArray || "[]");
 
-    const query: any = {};
-
-    if (before) {
-      const beforeDate = new Date(before);
-      query.$or = [
-        { datePost: { $lt: beforeDate } },
-        { datePost: beforeDate, _id: { $lt: req.query.lastId } },
-      ];
+    if (!Array.isArray(listSubscribers) || listSubscribers.length === 0) {
+      return res
+        .status(400)
+        .json({ message: "Liste de créateurs invalide ou vide" });
     }
 
-    const posts = await Post.find({
-      id_parent: null,
-      "creator.id_authentication": { $in: idAuthentications },
-      ...query
-    })
-    .sort({ datePost: -1, _id: -1 })
-    .limit(limit);
+    const idAuthentications = listSubscribers.map(
+      (s: any) => s.id_authentication,
+    );
 
-    console.log("posts", posts)
+    const query: any = {
+      $and: [
+        { id_parent: null },
+        { "creator.id_authentication": { $in: idAuthentications } },
+      ],
+    };
+
+    if (before && lastId) {
+      const beforeDate = new Date(before);
+      query.$and.push({
+        $or: [
+          { datePost: { $lt: beforeDate } },
+          { datePost: beforeDate, _id: { $lt: lastId } },
+        ],
+      });
+    }
+
+    const posts = await Post.find(query)
+      .sort({ datePost: -1, _id: -1 })
+      .limit(limit);
 
     res.status(200).json(posts);
   } catch (err: any) {
-    console.log(err);
-    res.status(500).json(err);
+    console.error(err);
+    res.status(500).json({ message: "Erreur serveur", error: err });
   }
 };
-
-
 
 export default {
   createPost,

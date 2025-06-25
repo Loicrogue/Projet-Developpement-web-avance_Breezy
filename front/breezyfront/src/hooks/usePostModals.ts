@@ -8,8 +8,6 @@ export const usePostModals = (accessToken: string | null) => {
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
     const [isModalOpenUser, setisModalOpenUser] = useState(false);
     const [isModalOpenTag, setisModalOpenTag] = useState(false);
-    const [selectedUserId, setSelectedUserId] = useState<number>();
-    const [selectedTag, setSelectedTag] = useState<string>();
 
     const [isIconGrowing, setIsIconGrowing] = useState(false);
 
@@ -37,17 +35,6 @@ export const usePostModals = (accessToken: string | null) => {
         setIsResponseModalOpen(true);
     };
 
-    const displayUserProfil = (e: React.MouseEvent<HTMLElement>, id : number) => {
-        e.stopPropagation();
-        setisModalOpenUser(true);
-        setSelectedUserId(id);
-    }
-    const displayPostsByTag = (e: React.MouseEvent<HTMLElement>, name : string) => {
-        e.stopPropagation();
-        setisModalOpenTag(true);
-        setSelectedTag(name);
-    }
-
     return {
         selectedPost,
         setSelectedPost,
@@ -58,16 +45,10 @@ export const usePostModals = (accessToken: string | null) => {
         backChange,
         openDetailsModal,
         openResponseModal,
-        displayUserProfil, 
-        displayPostsByTag,
         isModalOpenUser,
         isModalOpenTag,
-        selectedUserId,
-        selectedTag,
         setisModalOpenUser,
         setisModalOpenTag,
-        setSelectedUserId,
-        setSelectedTag,
         isIconGrowing,
         setIsIconGrowing
     };
