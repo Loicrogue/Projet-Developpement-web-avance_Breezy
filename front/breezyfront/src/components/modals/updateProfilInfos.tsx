@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import FormComponent from '../formComponent';
 import type { FieldProps } from '../../types/FieldProps';
-import { saveProfilInfos } from '../../services/profilService';
+import { updateProfil } from '../../services/profilService';
 import type { profilInfos } from '../../types/ProfilType';
 import { useTranslation } from 'react-i18next';
 
-type saveProfilInfosProps = {
+type UpdateProfilInfosProps = {
     actualProfilInfos: profilInfos;
     onClose: () => void;
 };
 
-const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps) => {
+const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProps) => {
     const [formData, setFormData] = useState<{ [key: string]: string }>({});
     const {t} = useTranslation();
 
@@ -18,9 +18,13 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps)
         if (actualProfilInfos) {
             setFormData({
                 pseudo: actualProfilInfos.pseudo || '',
-                at: actualProfilInfos.at || '',
                 bio: actualProfilInfos.bio || '',
                 pp: actualProfilInfos.pp || '',
+                // birthday: actualProfilInfos.birthday
+                //     ? typeof actualProfilInfos.birthday === 'string'
+                //         ? actualProfilInfos.birthday
+                //         : (actualProfilInfos.birthday as Date).toISOString().split('T')[0]
+                //     : ''
             });
         }
     }, [actualProfilInfos]);
@@ -33,12 +37,12 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps)
     const handleSubmit = async (e: React.FormEvent) => {
         try {
             e.preventDefault();
-            await saveProfilInfos(formData);
+            await updateProfil(formData);
             alert(t('pages.profilRegister.alertMessage'));
             onClose();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            console.error(error);
+            console.log(error);
             if (error.response) alert(error.response.data.error);
         }
         setFormData({});
@@ -54,15 +58,15 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps)
             value: formData.pseudo,
             onChange: handleChange,
         },
-        {
-            name: 'at',
-            label: t('pages.profilRegister.arobase'),
-            type: 'text',
-            required: true,
-            placeholder: '@',
-            value: formData.at,
-            onChange: handleChange,
-        },
+        // {
+        //     name: 'birthday',
+        //     label: t('pages.profilRegister.birthday'),
+        //     type: 'date',
+        //     required: true,
+        //     placeholder: '',
+        //     value: formData.birthday,
+        //     onChange: handleChange,
+        // },
         {
             name: 'bio',
             label: t('pages.profilRegister.description'),

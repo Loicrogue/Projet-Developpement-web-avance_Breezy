@@ -79,6 +79,37 @@ const getProfilInfos = async (req: any, res: any) => {
     }
 }
 
+const updateProfil = async(req: any, res: any) => {
+    try{
+        const updateFields: any = {
+            pathProfilPicture: req.body.pp,
+            pseudo: req.body.pseudo,
+            atPseudo: req.body.at,
+            descriptionU: req.body.bio,
+            brithdayU: req.body.birthday
+        };
+
+        const profil : any = await Profil.findOneAndUpdate(
+            { id_authentication: req.body.id_authentication },
+            { $set: updateFields },
+            { new: true }
+        );
+        if (!profil) {
+            return res.status(404).json("Profil not found");
+        }
+
+        res.status(200).json({
+            pseudo: profil.pseudo,
+            at: profil.atPseudo,
+            bio: profil.descriptionU,
+            pp: profil.pathProfilPicture,
+        });
+    }catch(err: any){
+        console.error("Error in getProfilInfos:", err);
+        res.status(500).json(err);
+    }
+}
+
 const createConv = async (req: any, res: any) => {
     const saveProfilInfosWithConv = async (user1Id: number, user2: any, idConversation: string, seen: boolean): Promise<any> => {
         try {
@@ -287,6 +318,7 @@ export default {
     createProfil,
     saveProfilInfos,
     getProfilInfos,
+    updateProfil,
     updateFollower,
     updateSubscriber,
     getListSubscribers,

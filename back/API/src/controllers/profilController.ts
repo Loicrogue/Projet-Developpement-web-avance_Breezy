@@ -19,6 +19,20 @@ const getProfilInfos = async (req: any, res: any) => {
     }
 };
 
+const updateProfil = async (req: any, res: any) => {
+    try{
+        const response = await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/updateProfil`,
+           {...req.body, id_authentication: req.decodeToken.id_authentication}
+        );
+        // const response2 = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/token`, req.body);
+        //         res.status(response.status).json(response.data);
+        res.status(response.status).json(response.data);
+    }
+    catch(err: any){
+        res.status(500).json(err.response.data);
+    }
+};
+
 const saveProfilInfos = async (req: any, res: any) => {
     try{
         const response = await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/saveProfilInfos`,
@@ -123,5 +137,5 @@ const createConv = async (req: any, res: any) => {
     }
 };
 
-export default {getProfilInfos, saveProfilInfos, subscribe, getListSubscribers, createConv};
+export default {getProfilInfos, saveProfilInfos, updateProfil, subscribe, getListSubscribers, createConv};
 
