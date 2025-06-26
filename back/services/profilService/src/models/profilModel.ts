@@ -2,6 +2,10 @@ import mongoose from "mongoose";
 import {linkedUserSchema} from "./linkedUserSchema"
 
 const MessageSchema = new mongoose.Schema({
+    id_conversation: {
+        type: String,
+        required: true
+    },
     lastMessage: {
         type: String,
         required: false

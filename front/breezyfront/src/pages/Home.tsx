@@ -233,8 +233,6 @@ const Home = () => {
     };
 
     const handleSearchSelect = (id: number, type: string, name: string) => {
-        console.log('type', type);
-        console.log('name', name);
         if (type === 'user') {
             setSelectedResultSearchBarUser(id);
             setIsModalOpen3(true);
