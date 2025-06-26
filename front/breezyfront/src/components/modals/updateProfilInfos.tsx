@@ -38,7 +38,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: UpdateProfilInfosProp
         try {
             e.preventDefault();
             await updateProfil(formData);
-            alert(t('pages.profilRegister.alertMessage'));
+            // alert(t('pages.profilRegister.alertMessage'));
             onClose();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
