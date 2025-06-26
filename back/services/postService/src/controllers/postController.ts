@@ -14,7 +14,6 @@ const createPost = async (req: any, res: any) => {
         mentions.push(word.slice(1, word.length));
       }
     });
-
     const newPost = new Post({
       id_authentication: req.body.decodeJWT.id_authentication,
       id_parent: req.body.id_parent == "" || null ? null : req.body.id_parent,
@@ -28,7 +27,7 @@ const createPost = async (req: any, res: any) => {
       creator: {
         id_authentication: req.body.decodeJWT.id_authentication,
         at: req.body.creator.at,
-        pathProfilPicture: req.body.creator.pp,
+        pathProfilPicture: req.body.creator.pp ? req.body.creator.pp : 'no-pp.jpg',
         pseudo: req.body.creator.pseudo,
       },
       medias: req.body.fileName

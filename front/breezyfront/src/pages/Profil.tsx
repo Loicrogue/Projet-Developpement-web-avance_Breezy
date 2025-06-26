@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
@@ -17,12 +17,20 @@ import SignOutComponent from '../components/signOutComponent.tsx';
 import { useDecodeToken } from '../hooks/useGetDecodeToken.ts';
 import { usePostsLogic } from '../hooks/usePostsLogic.ts';
 import PostsList from '../components/PostsList.tsx';
+import EditPostModal from '../components/modals/editPostModal.tsx';
+import { searchUsers } from '../services/userService.ts';
+import { editPost, searchTags } from '../services/postService.ts';
+import type { SearchResultFill } from '../types/SearchType.ts';
+import type { PostType } from '../types/PostType.ts';
+import type { FormDataPost } from '../types/FormDataPost.ts';
 
 const Profil = () => {
     // Validation et premiers accès
     useCheckValidateJWT();
     useCheckIfFirstLogin();
     const { connectedUser } = useDecodeToken();
+    const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
+    const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);
 
     const user = useDecodeToken();
 
@@ -35,6 +43,7 @@ const Profil = () => {
         isModalOpen2,
         setIsModalOpen2,
         selectedImage,
+        accessToken,
         setSelectedImage,
         closeImageModal,
         selectedPost,
@@ -46,6 +55,12 @@ const Profil = () => {
         backChange,
         openDetailsModal,
         openResponseModal,
+        isEditModalOpen,
+        setIsEditModalOpen,
+        openEditModal,
+        setPosts,
+        formDataEdit,
+        setFormDataEdit,
         posts,
         formDataResponse,
         setFormDataResponse,
@@ -69,6 +84,16 @@ const Profil = () => {
         setFormDataResponse((prev) => ({ ...prev, [name]: value }));
     };
 
+    const fillPreviewResponse = (nameEntry: string, start: number, end: number, e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            const value = e.target.value;
+            const newValue = value.slice(0, start) + nameEntry + value.slice(end);
+            setFormDataResponse((prev) => ({
+                ...prev,
+                [e.target.name]: newValue,
+            }));
+            setIsTagOrUserTrigger(false);
+        };
+
     const handleChangeResponseImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
@@ -85,6 +110,118 @@ const Profil = () => {
         setIsModalOpen2(false); // Fermer le modal
         await refetchDataProfile;
     };
+
+    const handleChangeEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            const { name, value } = e.target;
+            contentFormat(e, value);
+            setFormDataEdit((prev) => ({ ...prev, [name]: value }));
+        };
+    
+    const handleChangeImgEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+            setFormDataEdit((prev) => ({ ...prev, [name]: file, isOldImage: false }));
+        }
+    };
+
+    const contentFormat = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value: string) => {
+        if (value == '') {
+            setIsTagOrUserTrigger(false);
+        } else {
+            //Take the cursor position
+            const cursorPosition = e.target.selectionStart;
+            if (cursorPosition) {
+                let i = cursorPosition;
+                //Get the first letter of the word beeing written
+                while (i > 0) {
+                    if (value[i - 1] == ' ') break;
+                    i--;
+                }
+                //If the first letter refer to a tag or a mention
+                if (value[i] == '@' || value[i] == '#') {
+                    let j = cursorPosition;
+                    //Check when the word end
+                    while (j < value.length) {
+                        if (value[j - 1] == ' ') break;
+                        j++;
+                    }
+                    const word = value.slice(i + 1, j);
+
+                    if (value[i] == '@') {
+                        const getResults = async () => {
+                            const result = await searchUsers(word);
+                            if (result.length != 0) setIsTagOrUserTrigger(true);
+                            const resultsArray = result.map((result) => ({
+                                name: result.name,
+                                start: i,
+                                end: j,
+                                inputRef: e,
+                            }));
+                            setSearchResults(resultsArray);
+                        };
+                        getResults().catch(console.error);
+                    }
+                    if (value[i] == '#') {
+                        const getResults = async () => {
+                            const results = await searchTags(word);
+                            const result = results.tags;
+                            if (result.length != 0) setIsTagOrUserTrigger(true);
+                            const resultsArray = result.map((result) => ({
+                                name: result.name,
+                                start: i,
+                                end: j,
+                                inputRef: e,
+                            }));
+                            setSearchResults(resultsArray);
+                        };
+                        getResults().catch(console.error);
+                    } else {
+                        setIsTagOrUserTrigger(false);
+                    }
+                } else {
+                    setIsTagOrUserTrigger(false);
+                }
+            }
+        }
+    };
+
+    const handleSubmitEdit = async (e: React.FormEvent) => {
+            try {
+                e.preventDefault();
+                if (!accessToken) return;
+                const response = await editPost(null, formDataEdit.content, formDataEdit.isOldImage, formDataEdit.image, formDataEdit.id, accessToken);
+                const newEditPost = (response as { post: PostType }).post;
+                setPosts((prevPosts) => prevPosts.map((p) => (p._id === newEditPost._id ? newEditPost : p)));
+                setIsEditModalOpen(false);
+    
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            } catch (error: any) {
+                console.log(error);
+                if (error.response) alert(error.response.data.error);
+                else alert(error.message || 'Une erreur inconnue est survenue');
+            }
+            setFormDataEdit({ content: '', image: null, id: null, isOldImage: false });
+        };
+        
+
+    useEffect(() => {
+        if (!isEditModalOpen || !selectedPost) return;
+
+        const loadImageAsFile = async () => {
+            const isOldImage = !!selectedPost.medias;
+
+            setFormDataEdit({
+                id: selectedPost._id,
+                content: selectedPost.content,
+                image: null,
+                isOldImage: isOldImage,
+            });
+        };
+
+        loadImageAsFile().catch(console.error);
+    }, [isEditModalOpen, selectedPost]);
+        
 
     return (
         <div className="fixed inset-0 bg-background-breezy overflow-auto">
@@ -136,6 +273,7 @@ const Profil = () => {
                                         posts={posts.filter((post) => post.isPublished)}
                                         onOpenDetails={openDetailsModal}
                                         onImageClick={setSelectedImage}
+                                        onOpenEdit={openEditModal}
                                         onOpenResponse={openResponseModal}
                                         listSubscribers={listSubscribers}
                                         connectedUser={connectedUser}
@@ -185,6 +323,7 @@ const Profil = () => {
                                 postType={selectedPost}
                                 onOpenDetailsModal={openDetailsModal}
                                 onOpenResponseModal={openResponseModal}
+                                onOpenEditModal={openEditModal}
                                 setSelectedPost={setSelectedPost}
                                 backChange={backChange}
                                 listSubscribers={listSubscribers}
@@ -213,6 +352,28 @@ const Profil = () => {
                                 handleChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponsePost(e)}
                                 handleSubmit={(e: React.FormEvent) => handleSubmitResponsePost(e)}
                                 handleChangeImg={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => handleChangeResponseImg(e)}
+                                handleSubscribe={handleSubscribe}
+                                isTagOrUserTrigger={isTagOrUserTrigger}
+                                searchResults={searchResults}
+                                fillPreviewResponse={fillPreviewResponse}
+                            />
+                        </ModalComponent>
+                    )}
+
+                    {selectedPost && (
+                        <ModalComponent isOpen={isEditModalOpen} height="75%" width="50%" onClose={() => setIsEditModalOpen(false)}>
+                            <EditPostModal
+                                isOpen={isEditModalOpen}
+                                onClose={() => setIsEditModalOpen(false)}
+                                postType={selectedPost}
+                                formData={formDataEdit}
+                                isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                                handleChange={handleChangeEdit}
+                                handleSubmit={handleSubmitEdit}
+                                handleChangeImg={handleChangeImgEdit}
+                                isTagOrUserTrigger={isTagOrUserTrigger}
+                                searchResults={searchResults}
+                                fillPreviewResponse={fillPreviewResponse}
                                 handleSubscribe={handleSubscribe}
                             />
                         </ModalComponent>

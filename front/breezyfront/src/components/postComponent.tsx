@@ -322,7 +322,7 @@ const Post: React.FC<PostType> = ({
                             >
                                 <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
-                            <span className="ms-1">TODO</span>
+                            
                              { creator.id_authentication == user.connectedUser?.id_authentication && (<button
                                 onClick={(e) => {
                                     e.stopPropagation();
