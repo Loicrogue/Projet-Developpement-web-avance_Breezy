@@ -1,0 +1,193 @@
+{
+  "pages": {
+    "settings": {
+      "title": "Einstellungen",
+      "language": "Sprache:",
+      "languageOptions": {
+        "fr": "Französisch",
+        "en": "Englisch",
+        "es": "Spanisch",
+        "it": "Italienisch",
+        "al": "Deutsch"
+      },
+      "theme": "Thema:",
+      "themeOptions": {
+        "light": "Hell",
+        "dark": "Dunkel"
+      },
+      "logOut": "Abmelden",
+      "logOutMessage": "Du bist dabei, die Anwendung zu verlassen! Möchtest du fortfahren?"
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "message": "Die Seite, die du suchst, existiert noch nicht. Aber keine Sorge, deine Lieblingsingenieure arbeiten mit Hochdruck daran ;)",
+      "backButton": "Zurück zur Startseite"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "mailAddress": "E-Mail-Adresse",
+      "password": "Passwort",
+      "createButton": "Erstellen",
+      "welcomeTitle": "Willkommen",
+      "yesAccount": "Bereits ein Konto?",
+      "connectButton": "Anmelden"
+    },
+    "login": {
+      "title": "Anmelden",
+      "mailAddress": "E-Mail-Adresse",
+      "password": "Passwort",
+      "loginButton": "Anmelden",
+      "welcomeTitle": "Willkommen zurück",
+      "noAccount": "Noch kein Konto?",
+      "createAccountButton": "Konto erstellen"
+    },
+    "profilRegister": {
+      "title": "Profilinformationen ändern",
+      "titleCreateProfile": "Profil erstellen",
+      "picture": "Profilbild",
+      "addPicture": "Bild hinzufügen",
+      "nickname": "Spitzname",
+      "arobase": "@At-Zeichen",
+      "required": "(erforderlich)",
+      "description": "Beschreibung",
+      "descriptionPlaceHolder": "Ich bin ...",
+      "location": "Adresse",
+      "locationPlaceholder": "Friedensstraße 123, Paris",
+      "birthday": "Geburtstag",
+      "saveConfigButton": "Konfiguration speichern",
+      "alertMessage": "Profil erfolgreich aktualisiert!"
+    },
+    "home": {
+      "leftSideBar": {
+        "home": "Startseite",
+        "profile": "Profil",
+        "notifications": "Benachrichtigungen",
+        "messages": "Nachrichten"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "flux": "Feed",
+          "followers": "Follower"
+        },
+        "secondTopBox": {
+          "searchBarPlaceholder": "Suchen...",
+          "messageBase": "Versuche, nach Personen zu suchen",
+          "noResult": "Keine Ergebnisse für "
+        },
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "Folgen",
+            "unsubscribeButton": "Nicht mehr folgen"
+          }
+        }
+      },
+      "rightSideBar": {
+        "profilBox": {
+          "followers": "Follower: ",
+          "subscribers": "Abonniert: ",
+          "addAPost": "Beitrag hinzufügen"
+        },
+        "profilesFollowedBox": {
+          "title": "Gefolgte Profile",
+          "noFollowers": "Keine Profile gefolgt..."
+        }
+      },
+      "addAPost": {
+        "title": "Beitrag hinzufügen",
+        "media": "Medien",
+        "addMediaButton": "Medien hinzufügen...",
+        "selectionnedMedia": "Ausgewählte Datei: ",
+        "content": "Inhalt",
+        "contentPlaceHolder": "Inhalt hinzufügen...",
+        "draftButton": "Entwurf",
+        "publishButton": "Veröffentlichen"
+      },
+      "flowOfPostsModal": {
+        "subscribeButton": "Folgen",
+        "unsubscribeButton": "Nicht mehr folgen",
+        "commentButton": "Kommentieren"
+      },
+      "addAPostModal": {
+        "subscribeButton": "Folgen",
+        "unsubscribeButton": "Nicht mehr folgen",
+        "media": "Medien",
+        "addMediaButton": "Medien hinzufügen",
+        "content": "Inhalt",
+        "draftButton": "Entwurf",
+        "publishButton": "Veröffentlichen"
+      },
+      "viewProfilModal": {
+        "subscribeButton": "Folgen",
+        "unsubscribeButton": "Nicht mehr folgen"
+      },
+      "responsePostModal": {
+        "content": "Inhalt",
+        "contentPlaceHolder": "Inhalt hinzufügen...",
+        "media": "Medien",
+        "addMediaButton": "Medien hinzufügen...",
+        "publishButton": "Veröffentlichen"
+      }
+    },
+    "profil": {
+      "leftSideBar": {
+        "home": "Startseite",
+        "profile": "Profil",
+        "notifications": "Benachrichtigungen",
+        "messages": "Nachrichten"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "followers": "Follower: ",
+          "subscribers": "Abonniert: ",
+          "modifyProfil": "Profil bearbeiten"
+        },
+        "secondTopBox": {
+          "postedStateButton": "Veröffentlicht",
+          "draftStateButton": "Entwürfe"
+        },
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "Folgen",
+            "unsubscribeButton": "Nicht mehr folgen"
+          }
+        },
+        "searchBar": {
+          "searchBarPlaceholder": "Suchen..."
+        }
+      },
+      "rightSideBar": {
+        "ago": "Vor"
+      }
+    },
+    "notifications": {
+      "leftSideBar": {
+        "title": "Startseite",
+        "Profile": "Profil",
+        "Notifications": "Benachrichtigungen",
+        "Messages": "Nachrichten"
+      },
+      "middleBar": {
+        "follow": "folgt dir jetzt.",
+        "like": "hat deinen Beitrag geliked.",
+        "message": "hat dir eine Nachricht geschickt."
+      }
+    },
+    "messages": {
+      "leftSideBar": {
+        "home": "Startseite",
+        "profile": "Profil",
+        "notifications": "Benachrichtigungen",
+        "messages": "Nachrichten"
+      },
+      "middleBar": {
+        "messagePlaceHolder": "Nachricht schreiben...",
+        "sendButton": "Senden"
+      },
+      "rightSideBar": {
+        "loadingConv": "Konversationen werden geladen...",
+        "seen": "Gesehen",
+        "newMessage": "Neue Nachricht"
+      }
+    }
+  }
+}

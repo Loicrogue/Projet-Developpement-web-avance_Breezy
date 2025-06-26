@@ -1,0 +1,193 @@
+{
+  "pages": {
+    "settings": {
+      "title": "Configuración",
+      "language": "Idioma:",
+      "languageOptions": {
+        "fr": "Francés",
+        "en": "Inglés",
+        "es": "Español",
+        "it": "Italiano",
+        "al": "Alemán"
+      },
+      "theme": "Tema:",
+      "themeOptions": {
+        "light": "Claro",
+        "dark": "Oscuro"
+      },
+      "logOut": "Cerrar sesión",
+      "logOutMessage": "¡Vas a salir de la aplicación! ¿Deseas continuar?"
+    },
+    "notFound": {
+      "title": "Página no encontrada",
+      "message": "La página que buscas aún no existe, ¡pero no te preocupes, tus ingenieros favoritos están trabajando duro en ello ;)",
+      "backButton": "Volver a la página principal"
+    },
+    "register": {
+      "title": "Crear una cuenta",
+      "mailAddress": "Dirección de correo",
+      "password": "Contraseña",
+      "createButton": "Crear",
+      "welcomeTitle": "Bienvenido",
+      "yesAccount": "¿Ya tienes una cuenta?",
+      "connectButton": "Iniciar sesión"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "mailAddress": "Dirección de correo",
+      "password": "Contraseña",
+      "loginButton": "Iniciar sesión",
+      "welcomeTitle": "Bienvenido de nuevo",
+      "noAccount": "¿Aún no tienes una cuenta?",
+      "createAccountButton": "Crear una cuenta"
+    },
+    "profilRegister": {
+      "title": "Cambiar información del perfil",
+      "titleCreateProfile": "Crear perfil",
+      "picture": "Foto de perfil",
+      "addPicture": "Añadir una foto",
+      "nickname": "Apodo",
+      "arobase": "@Arroba",
+      "required": "(obligatorio)",
+      "description": "Descripción",
+      "descriptionPlaceHolder": "Soy ...",
+      "location": "Dirección",
+      "locationPlaceholder": "Calle de la Paz 123, París",
+      "birthday": "Cumpleaños",
+      "saveConfigButton": "Guardar configuración",
+      "alertMessage": "¡Perfil actualizado con éxito!"
+    },
+    "home": {
+      "leftSideBar": {
+        "home": "Página principal",
+        "profile": "Perfil",
+        "notifications": "Notificaciones",
+        "messages": "Mensajes"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "flux": "Flujo",
+          "followers": "Seguidores"
+        },
+        "secondTopBox": {
+          "searchBarPlaceholder": "Buscar...",
+          "messageBase": "Intenta buscar personas",
+          "noResult": "Sin resultados para "
+        },
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "Seguir",
+            "unsubscribeButton": "Dejar de seguir"
+          }
+        }
+      },
+      "rightSideBar": {
+        "profilBox": {
+          "followers": "Seguidores: ",
+          "subscribers": "Siguiendo: ",
+          "addAPost": "Añadir una publicación"
+        },
+        "profilesFollowedBox": {
+          "title": "Perfiles seguidos",
+          "noFollowers": "Ningún perfil seguido..."
+        }
+      },
+      "addAPost": {
+        "title": "Añadir una publicación",
+        "media": "Multimedia",
+        "addMediaButton": "Añadir multimedia...",
+        "selectionnedMedia": "Archivo seleccionado: ",
+        "content": "Contenido",
+        "contentPlaceHolder": "Añadir contenido...",
+        "draftButton": "Borrador",
+        "publishButton": "Publicar"
+      },
+      "flowOfPostsModal": {
+        "subscribeButton": "Seguir",
+        "unsubscribeButton": "Dejar de seguir",
+        "commentButton": "Comentar"
+      },
+      "addAPostModal": {
+        "subscribeButton": "Seguir",
+        "unsubscribeButton": "Dejar de seguir",
+        "media": "Multimedia",
+        "addMediaButton": "Añadir multimedia",
+        "content": "Contenido",
+        "draftButton": "Borrador",
+        "publishButton": "Publicar"
+      },
+      "viewProfilModal": {
+        "subscribeButton": "Seguir",
+        "unsubscribeButton": "Dejar de seguir"
+      },
+      "responsePostModal": {
+        "content": "Contenido",
+        "contentPlaceHolder": "Añadir contenido...",
+        "media": "Multimedia",
+        "addMediaButton": "Añadir multimedia...",
+        "publishButton": "Publicar"
+      }
+    },
+    "profil": {
+      "leftSideBar": {
+        "home": "Página principal",
+        "profile": "Perfil",
+        "notifications": "Notificaciones",
+        "messages": "Mensajes"
+      },
+      "middleBar": {
+        "firstTopBox": {
+          "followers": "Seguidores: ",
+          "subscribers": "Siguiendo: ",
+          "modifyProfil": "Modificar perfil"
+        },
+        "secondTopBox": {
+          "postedStateButton": "Publicados",
+          "draftStateButton": "Borradores"
+        },
+        "flowOfPosts": {
+          "post": {
+            "subscribeButton": "Seguir",
+            "unsubscribeButton": "Dejar de seguir"
+          }
+        },
+        "searchBar": {
+          "searchBarPlaceholder": "Buscar..."
+        }
+      },
+      "rightSideBar": {
+        "ago": "Hace"
+      }
+    },
+    "notifications": {
+      "leftSideBar": {
+        "title": "Página principal",
+        "Profile": "Perfil",
+        "Notifications": "Notificaciones",
+        "Messages": "Mensajes"
+      },
+      "middleBar": {
+        "follow": "te ha seguido.",
+        "like": "le ha gustado tu publicación.",
+        "message": "te ha enviado un mensaje."
+      }
+    },
+    "messages": {
+      "leftSideBar": {
+        "home": "Página principal",
+        "profile": "Perfil",
+        "notifications": "Notificaciones",
+        "messages": "Mensajes"
+      },
+      "middleBar": {
+        "messagePlaceHolder": "Escribir un mensaje...",
+        "sendButton": "Enviar"
+      },
+      "rightSideBar": {
+        "loadingConv": "Cargando conversaciones...",
+        "seen": "Visto",
+        "newMessage": "Nuevo mensaje"
+      }
+    }
+  }
+}

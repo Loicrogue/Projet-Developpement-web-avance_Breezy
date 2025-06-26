@@ -6,6 +6,9 @@ import { useState } from 'react';
 const languages = [
   { code: 'fr', labelKey: 'pages.settings.languageOptions.fr' },
   { code: 'en', labelKey: 'pages.settings.languageOptions.en' },
+  { code: 'es', labelKey: 'pages.settings.languageOptions.es' },
+  { code: 'it', labelKey: 'pages.settings.languageOptions.it' },
+  { code: 'al', labelKey: 'pages.settings.languageOptions.al' },
 ];
 
 export default function LanguageSelector() {
