@@ -333,22 +333,19 @@ const Home = () => {
                         <div className="flex flex-col gap-4 h-full w-[20%]">
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                 <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-container-breezy">
-                                    <div className="flex flex-row items-start mt-2 px-3 gap-4">
-                                        <img
-                                            src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
-                                            alt="Profile"
-                                            className="bg-green-breezy w-24 h-24 rounded-full object-cover"
-                                        />
-                                        <div className="flex flex-col">
-                                            <span className="text-3xl text-breezy font-semibold mt-3 max-w-full" title={responseProfilInfosRegister?.pseudo}>
-                                                {responseProfilInfosRegister?.pseudo}
-                                            </span>
-                                            <span className="text-sm text-gray-500 max-w-full" title={responseProfilInfosRegister?.at}>
-                                                @{responseProfilInfosRegister?.at}
-                                            </span>
-                                        </div>
+                                    <img
+                                        src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
+                                        alt="Profile"
+                                        className="bg-green-breezy w-24 h-24 rounded-full object-cover"
+                                    />
+                                    <div className="flex flex-col">
+                                        <span className="text-3xl text-breezy font-semibold mt-1 max-w-full" title={responseProfilInfosRegister?.pseudo}>
+                                            {responseProfilInfosRegister?.pseudo}
+                                        </span>
+                                        <span className="text-sm text-gray-500 max-w-full" title={responseProfilInfosRegister?.at}>
+                                            @{responseProfilInfosRegister?.at}
+                                        </span>
                                     </div>
-
                                     <div className="flex justify-start space-x-10 text-md px-3">
                                         <div className="text-breezy">
                                             {t('pages.home.rightSideBar.profilBox.followers')} <span className="font-bold">{responseProfilInfosRegister?.nbFollower}</span>
