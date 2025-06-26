@@ -233,14 +233,23 @@ const toggleLike = async (req: any, res: any) => {
       req.body,
       { headers: req.headers },
     );
-    if(result.status == 200){
-
-      const responseUser = await axios.get(`${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
-          {params: {id_authentication : req.decodeToken.id_authentication}}
+    if (result.status == 200) {
+      const responseUser = await axios.get(
+        `${process.env.LINK_PROFIL_SERVICE}/profil/getProfilInfos`,
+        { params: { id_authentication: req.decodeToken.id_authentication } },
       );
 
-      const result = await axios.get(`${process.env.LINK_POST_SERVICE}/post/findPostById`, {params: {_id: req.body.postId}});
-      notificationController.createNotification(result.data[0].creator.id_authentication, "like", responseUser.data.pseudo, responseUser.data.pp, req.decodeToken.id_authentication);
+      const result = await axios.get(
+        `${process.env.LINK_POST_SERVICE}/post/findPostById`,
+        { params: { _id: req.body.postId } },
+      );
+      notificationController.createNotification(
+        result.data[0].creator.id_authentication,
+        "like",
+        responseUser.data.pseudo,
+        responseUser.data.pp,
+        req.decodeToken.id_authentication,
+      );
     }
     res.status(200).json(result.data);
   } catch (err) {
@@ -257,9 +266,9 @@ const getLikeStatus = async (req: any, res: any) => {
       {
         params: { postId, userId },
         headers: {
-          'Cache-Control': 'no-cache',
-          'Pragma': 'no-cache',
-          'Expires': '0',
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+          Expires: "0",
         },
       },
     );
@@ -282,7 +291,10 @@ const getPaginatedPostsSubscribe = async (req: any, res: any) => {
 
     return res.status(200).json(result.data);
   } catch (err: any) {
-    console.error("Erreur dans getPaginatedPostsSubscribe:", err?.response?.data || err);
+    console.error(
+      "Erreur dans getPaginatedPostsSubscribe:",
+      err?.response?.data || err,
+    );
     return res.status(500).json({
       error:
         err?.response?.data?.error ||
@@ -291,6 +303,34 @@ const getPaginatedPostsSubscribe = async (req: any, res: any) => {
   }
 };
 
+const getPaginatedPostsByTags = async (req: any, res: any) => {
+  try {
+    const { limit, before, lastId, tags } = req.query;
+
+    if (!tags) {
+      return res.status(400).json({ error: "Paramètre 'tags' requis" });
+    }
+
+    const result = await axios.get(
+      `${process.env.LINK_POST_SERVICE}/post/getPaginatedPostsByTags`,
+      {
+        params: { limit, before, lastId, tags },
+      },
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error(
+      "Erreur dans getPaginatedPostsByTags:",
+      err?.response?.data || err,
+    );
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la récupération des posts par tags",
+    });
+  }
+};
 
 export default {
   createPost,
@@ -306,4 +346,5 @@ export default {
   getLikeStatus,
   toggleLike,
   editPost,
+  getPaginatedPostsByTags,
 };

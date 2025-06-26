@@ -6,10 +6,12 @@ import {
     getPostByUserIdApi,
     searchTagsApi,
     getPaginatedPostsApi,
-    getPaginatedPostsByUserApi, getPaginatedPostsSubscribeApi,
+    getPaginatedPostsByUserApi,
+    getPaginatedPostsSubscribeApi,
     likePostApi,
     getLikeStatusApi,
     editPostApi,
+    getPaginatedPostsByTagsApi,
 } from '../api/postAPI';
 import type { UserType } from '../types/UserType';
 
@@ -28,7 +30,7 @@ export async function createPost(id_parent: string | null, content: string, imag
     return response.data;
 }
 
-export async function editPost(id_parent: string | null, content: string, isOldImage : boolean, image: File | null, id: string | null, accessToken: string) {
+export async function editPost(id_parent: string | null, content: string, isOldImage: boolean, image: File | null, id: string | null, accessToken: string) {
     const response = await editPostApi(id_parent, content, isOldImage, image, id, accessToken);
     return response.data;
 }
@@ -70,5 +72,10 @@ export async function getLikeStatus(postId: string, userId: string): Promise<boo
 
 export async function getPaginatedPostsSubscribe(listSubscribers: UserType[], limit = 20, before: string | null = null, lastId: string | null = null) {
     const response = await getPaginatedPostsSubscribeApi(listSubscribers, limit, before, lastId);
+    return response.data;
+}
+
+export async function getPaginatedPostsByTags(tags: string | string[], limit = 20, before: string | null = null, lastId: string | null = null) {
+    const response = await getPaginatedPostsByTagsApi(tags, limit, before, lastId);
     return response.data;
 }

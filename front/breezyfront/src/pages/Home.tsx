@@ -120,7 +120,6 @@ const Home = () => {
         setFormDataResponse((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
-
     const handleChangeEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         contentFormat(e, value);
@@ -223,7 +222,7 @@ const Home = () => {
             setFormDataResponse((prev) => ({ ...prev, [name]: file }));
         }
     };
-    
+
     const handleChangeImgEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
@@ -236,17 +235,17 @@ const Home = () => {
         if (!isEditModalOpen || !selectedPost) return;
 
         const loadImageAsFile = async () => {
-            const isOldImage = selectedPost.medias ? true : false;
-            
+            const isOldImage = !!selectedPost.medias;
+
             setFormDataEdit({
-            id: selectedPost._id,
-            content: selectedPost.content,
-            image: null,
-            isOldImage: isOldImage
+                id: selectedPost._id,
+                content: selectedPost.content,
+                image: null,
+                isOldImage: isOldImage,
             });
         };
 
-    loadImageAsFile();
+        loadImageAsFile().catch(console.error);
     }, [isEditModalOpen, selectedPost]);
 
     // Fonction de récupération des infos profil
@@ -267,26 +266,26 @@ const Home = () => {
             if (error.response) alert(error.response.data.error);
             else alert(error.message || 'Une erreur inconnue est survenue');
         }
-        setFormData({ content: '', image: null, id:null });
+        setFormData({ content: '', image: null, id: null });
     };
-    
+
     const handleSubmitEdit = async (e: React.FormEvent) => {
-    try {
-        e.preventDefault();
-        if (!accessToken) return;
-        const response = await editPost(null, formDataEdit.content, formDataEdit.isOldImage, formDataEdit.image, formDataEdit.id, accessToken);
-        const newEditPost = (response as { post: PostType }).post;
-        setPosts((prevPosts) => prevPosts.map((p) => (p._id === newEditPost._id ? newEditPost : p)));
-        setIsEditModalOpen(false);
-        
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-        console.log(error);
-        if (error.response) alert(error.response.data.error);
-        else alert(error.message || 'Une erreur inconnue est survenue');
-    }
-    setFormData({ content: '', image: null, id: null });
-};
+        try {
+            e.preventDefault();
+            if (!accessToken) return;
+            const response = await editPost(null, formDataEdit.content, formDataEdit.isOldImage, formDataEdit.image, formDataEdit.id, accessToken);
+            const newEditPost = (response as { post: PostType }).post;
+            setPosts((prevPosts) => prevPosts.map((p) => (p._id === newEditPost._id ? newEditPost : p)));
+            setIsEditModalOpen(false);
+
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        } catch (error: any) {
+            console.log(error);
+            if (error.response) alert(error.response.data.error);
+            else alert(error.message || 'Une erreur inconnue est survenue');
+        }
+        setFormData({ content: '', image: null, id: null });
+    };
 
     // Handlers formulaire réponse post
 
@@ -367,7 +366,6 @@ const Home = () => {
                             </div>
                             <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
-                                    
                                     <PostsList
                                         posts={posts.filter((post) => post.isPublished)}
                                         filterCondition={showAbonnes}
@@ -386,11 +384,13 @@ const Home = () => {
                         <div className="flex flex-col gap-4 h-full w-[20%]">
                             <div className="flex-1 rounded-xl shadow-xl bg-child-container-breezy overflow-hidden p-4 flex flex-col gap-4">
                                 <div className="flex flex-col gap-4 flex-grow overflow-auto scrollbar-child-container-breezy">
-                                    <img
-                                        src={responseProfilInfosRegister?.pp ? import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp : ''}
-                                        alt="Profile"
-                                        className="bg-green-breezy w-24 h-24 rounded-full object-cover"
-                                    />
+                                    {responseProfilInfosRegister && (
+                                        <img
+                                            src={import.meta.env.VITE_LINK_USER_SERVICE + responseProfilInfosRegister.pp}
+                                            alt="Profile"
+                                            className="bg-green-breezy w-24 h-24 rounded-full object-cover"
+                                        />
+                                    )}
                                     <div className="flex flex-col">
                                         <span className="text-3xl text-breezy font-semibold mt-1 max-w-full" title={responseProfilInfosRegister?.pseudo}>
                                             {responseProfilInfosRegister?.pseudo}
@@ -563,18 +563,11 @@ const Home = () => {
                     {selectedImage && (
                         <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
                             <div className="flex justify-center items-center w-full h-full">
-                            {selectedImage.slice(-3) == "mp4" 
-                                ? 
-                                <video
-                                    src={selectedImage}
-                                    className="max-w-full max-h-[90vh] rounded-xl"
-                                    controls
-                                    muted
-                                    playsInline
-                                />
-                                : 
-                                <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
-                            }
+                                {selectedImage.slice(-3) == 'mp4' ? (
+                                    <video src={selectedImage} className="max-w-full max-h-[90vh] rounded-xl" controls muted playsInline />
+                                ) : (
+                                    <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
+                                )}
                             </div>
                         </ModalComponent>
                     )}

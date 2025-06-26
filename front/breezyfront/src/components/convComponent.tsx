@@ -5,16 +5,10 @@ import type { convType } from '../types/ProfilType';
 const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick, ppTargetUser }) => {
     const { t } = useTranslation();
 
-    // console.log(targetUser)
-
     return (
         <div id={_id} key={_id} onClick={onClick} className="flex px-4 py-3 hover:bg-green-breezy/20 transition-all cursor-pointer">
             {/* Avatar */}
-            <img
-                src={ppTargetUser ? import.meta.env.VITE_LINK_USER_SERVICE + ppTargetUser : ''}
-                alt="Profile"
-                className="w-14 h-14 rounded-full object-cover mr-4 border border-gray-300"
-            />
+            <img src={ppTargetUser ? import.meta.env.VITE_LINK_USER_SERVICE + ppTargetUser : ''} alt="Profile" className="w-14 h-14 rounded-full object-cover mr-4 border border-gray-300" />
 
             {/* Message content */}
             <div className="flex-1 border-b border-gray-200 pb-3">

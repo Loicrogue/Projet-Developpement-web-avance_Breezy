@@ -91,7 +91,6 @@ const Post: React.FC<PostType> = ({
 
     const fetchLikeStatus = async () => {
         if (!userId || userId === 'undefined') {
-            console.warn('UserId non défini, on skip la récupération du like status');
             return;
         }
 

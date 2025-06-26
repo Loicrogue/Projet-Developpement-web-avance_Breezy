@@ -70,6 +70,10 @@ router.get(
   postController.getPaginatedPostsSubscribe,
 );
 
-
+router.get(
+  "/getPaginatedPostsByTags",
+  isCorrectTokenMiddleWare(),
+  postController.getPaginatedPostsByTags,
+);
 
 export default router;

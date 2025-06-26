@@ -1,5 +1,5 @@
 import Post from "../models/postModel";
-import LikesPost from "../models/likesPostModel"; 
+import LikesPost from "../models/likesPostModel";
 
 const createPost = async (req: any, res: any) => {
   try {
@@ -59,7 +59,7 @@ const editPost = async (req: any, res: any) => {
     });
 
     let updatedPost;
-    if (req.body.isOldImage){
+    if (req.body.isOldImage) {
       updatedPost = await Post.findByIdAndUpdate(
         req.body.id,
         {
@@ -68,7 +68,7 @@ const editPost = async (req: any, res: any) => {
           mentions,
           dateLastModif: Date.now(),
         },
-        { new: true }
+        { new: true },
       );
     } else {
       updatedPost = await Post.findByIdAndUpdate(
@@ -78,9 +78,11 @@ const editPost = async (req: any, res: any) => {
           tags,
           mentions,
           dateLastModif: Date.now(),
-          medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [] 
+          medias: req.body.fileName
+            ? [{ pathMedia: req.body.fileName, order: 1 }]
+            : [],
         },
-        { new: true }
+        { new: true },
       );
     }
 
@@ -294,7 +296,9 @@ const toggleLike = async (req: any, res: any) => {
     post.markModified("likedBy");
     await post.save();
 
-    return res.status(status).json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
+    return res
+      .status(status)
+      .json({ nbLike: post.nbLike, likedBy: likesDoc.likedBy });
   } catch (err: any) {
     console.error(err);
     return res
@@ -375,6 +379,51 @@ const getPaginatedPostsSubscribe = async (req: any, res: any) => {
   }
 };
 
+const getPaginatedPostsByTags = async (req: any, res: any) => {
+  try {
+    const limit = parseInt(req.query.limit) || 20;
+    const before = req.query.before;
+    const lastId = req.query.lastId;
+    const tags = req.query.tags;
+
+    if (!tags) {
+      return res.status(400).json({ message: "Paramètre 'tags' requis" });
+    }
+
+    // On s'attend à recevoir les tags en chaîne séparée par des virgules, ex: "tag1,tag2"
+    const tagsArray = Array.isArray(tags)
+      ? tags
+      : tags.split(",").map((tag: string) => tag.trim());
+
+    // Construire la requête avec $and
+    const query: any = {
+      $and: [
+        { id_parent: null },
+        { tags: { $in: tagsArray } }, // filtre sur les tags
+      ],
+    };
+
+    if (before && lastId) {
+      const beforeDate = new Date(before);
+      query.$and.push({
+        $or: [
+          { datePost: { $lt: beforeDate } },
+          { datePost: beforeDate, _id: { $lt: lastId } },
+        ],
+      });
+    }
+
+    const posts = await Post.find(query)
+      .sort({ datePost: -1, _id: -1 })
+      .limit(limit);
+
+    res.status(200).json(posts);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
 export default {
   createPost,
   findAllPost,
@@ -388,4 +437,5 @@ export default {
   toggleLike,
   getLikeStatus,
   editPost,
+  getPaginatedPostsByTags,
 };

@@ -50,12 +50,12 @@ export const createPostApi = (id_parent: string | null, content: string, image: 
 export const editPostApi = (id_parent: string | null, content: string, isOldImage: boolean, image: File | null, id: string | null, accessToken: string) => {
     const formData = new FormData();
     formData.append('id_parent', id_parent ?? '');
-    if(id) formData.append('id', id);
+    if (id) formData.append('id', id);
     formData.append('content', content);
     if (image) {
         formData.append('file', image);
     } else {
-        if(isOldImage) formData.append('isOldImage', 'true')
+        if (isOldImage) formData.append('isOldImage', 'true');
     }
     return client.put('post/editPost', formData, {
         headers: {
@@ -143,6 +143,16 @@ export const getPaginatedPostsSubscribeApi = (listSubscribers: UserType[], limit
     const jsonArray = JSON.stringify(listSubscribers);
     return client.get<PostType[]>('post/getPaginatedPostsSubscribe', {
         params: { limit, before, lastId, jsonArray },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
+            'Content-Type': 'application/json',
+        },
+    });
+};
+
+export const getPaginatedPostsByTagsApi = (tags: string | string[], limit: number, before?: string | null, lastId?: string | null) => {
+    return client.get<PostType[]>('post/getPaginatedPostsByTags', {
+        params: { tags, limit, before, lastId },
         headers: {
             Authorization: 'Bearer ' + localStorage.getItem('accessToken'),
             'Content-Type': 'application/json',

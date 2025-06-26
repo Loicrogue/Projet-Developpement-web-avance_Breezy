@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { subscribe } from '../services/profilService';
-import { createPost, getPaginatedPosts, getPaginatedPostsByUser, getPaginatedPostsSubscribe, searchTags } from '../services/postService';
+import { createPost, getPaginatedPosts, getPaginatedPostsByTags, getPaginatedPostsByUser, getPaginatedPostsSubscribe } from '../services/postService';
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
@@ -69,16 +69,15 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         isOldImage: false,
         content: '',
         image: null,
-        id: null
+        id: null,
     });
 
     // Scroll infini
     const scrollableDivRef = useRef<HTMLDivElement>(null);
 
     const closeDetailsModal = () => {
-        console.log('closeDetailsModal');
-        refetchDataProfile().then(console.error);
-        refetchListSubscribers().then(console.error);
+        refetchDataProfile().catch(console.error);
+        refetchListSubscribers().catch(console.error);
     };
 
     // Réinitialiser pagination si userId change
@@ -97,7 +96,16 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
 
         if (showAbonnes == false) {
             if (userId === 0) {
-                return getPaginatedPosts(8, before, lastId);
+                if (tags === true && tagName) {
+                    try {
+                        return getPaginatedPostsByTags(tagName, 8, before, lastId);
+                    } catch (err) {
+                        console.error('Erreur dans fetchPage (tags):', err);
+                        return [];
+                    }
+                } else {
+                    return getPaginatedPosts(8, before, lastId);
+                }
             } else {
                 return getPaginatedPostsByUser(userId, 8, before, lastId);
             }
@@ -105,15 +113,6 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
             if (listSubscribers) {
                 return getPaginatedPostsSubscribe(listSubscribers, 8, before, lastId);
             } else {
-                return [];
-            }
-        } else if (tags === true && tagName) {
-            try {
-                console.log('searchTags');
-                const result = await searchTags(tagName);
-                return result.posts;
-            } catch (err) {
-                console.error('Erreur dans fetchPage (tags):', err);
                 return [];
             }
         } else {

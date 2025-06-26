@@ -38,7 +38,7 @@ const updateProfilInfos = ({ actualProfilInfos, onClose }: saveProfilInfosProps)
             onClose();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
-            console.log(error);
+            console.error(error);
             if (error.response) alert(error.response.data.error);
         }
         setFormData({});
