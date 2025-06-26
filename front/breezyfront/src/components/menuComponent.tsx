@@ -1,7 +1,6 @@
 ﻿import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ParametersComponent from './parametersComponent';
-import React from 'react';
 import { useNotifNbChecker } from '../hooks/useNotifNbChecker';
 
 const MenuComponent = ({ onParametersClick }: { onParametersClick: () => void }) => {
@@ -26,9 +25,11 @@ const MenuComponent = ({ onParametersClick }: { onParametersClick: () => void })
                     const activeClasses = 'bg-green-breezy rounded-3xl text-white font-bold';
 
                     return (
-                        <span key={path} className={`${baseClasses} ${isActive ? activeClasses : ''} text-center`} onClick={() => navigate(path)}>
-                            {label}
-                            {(path == "/notifications" && nbNotif && nbNotif > 0) && <span className="bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">{nbNotif}</span>}
+                        <span key={path} className={`${baseClasses} ${isActive ? activeClasses : ''} text-center flex items-center gap-1`} onClick={() => navigate(path)}>
+                            <span>{label}</span>
+                            {path === '/notifications' && nbNotif && nbNotif > 0 && (
+                                <span className="bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">{nbNotif}</span>
+                            )}
                         </span>
                     );
                 })}

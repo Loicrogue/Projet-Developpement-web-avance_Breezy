@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { subscribe } from '../services/profilService';
-import { createPost, getPaginatedPosts, getPaginatedPostsByUser, getPaginatedPostsSubscribe } from '../services/postService';
+import { createPost, getPaginatedPosts, getPaginatedPostsByUser, getPaginatedPostsSubscribe, searchTags } from '../services/postService';
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
@@ -11,10 +11,12 @@ import type { LinkedUser } from '../types/LinkedUserType.ts';
 import { useGetListSubscriber } from './useGetListSubscriber.ts';
 import { useDecodeToken } from './useGetDecodeToken.ts';
 
-export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean }) {
+export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean; tags?: boolean; tagName?: string }) {
     // ID utilisateur pour filtrer (profil)
     const userId = options?.userId;
     const showAbonnes = options?.showAbonnes;
+    const tags = options?.tags;
+    const tagName = options?.tagName;
     const { connectedUser } = useDecodeToken();
 
     // Modals
@@ -64,9 +66,9 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
     const scrollableDivRef = useRef<HTMLDivElement>(null);
 
     const closeDetailsModal = () => {
-        console.log("closeDetailsModal");
-        refetchDataProfile();
-        refetchListSubscribers();
+        console.log('closeDetailsModal');
+        refetchDataProfile().then(console.error);
+        refetchListSubscribers().then(console.error);
     };
 
     // Réinitialiser pagination si userId change
@@ -75,7 +77,7 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         setBefore(null);
         setLastId(null);
         setHasMore(true);
-    }, [userId, showAbonnes]);
+    }, [userId, showAbonnes, tags]);
 
     // Choix dynamique de la méthode d’API
     const fetchPage = async () => {
@@ -85,16 +87,27 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
 
         if (showAbonnes == false) {
             if (userId === 0) {
-                return getPaginatedPosts(5, before, lastId);
+                return getPaginatedPosts(8, before, lastId);
             } else {
-                return getPaginatedPostsByUser(userId, 5, before, lastId);
+                return getPaginatedPostsByUser(userId, 8, before, lastId);
             }
-        } else {
+        } else if (showAbonnes == true) {
             if (listSubscribers) {
-                return getPaginatedPostsSubscribe(listSubscribers, 5, before, lastId);
+                return getPaginatedPostsSubscribe(listSubscribers, 8, before, lastId);
             } else {
                 return [];
             }
+        } else if (tags === true && tagName) {
+            try {
+                console.log('searchTags');
+                const result = await searchTags(tagName);
+                return result.posts;
+            } catch (err) {
+                console.error('Erreur dans fetchPage (tags):', err);
+                return [];
+            }
+        } else {
+            return [];
         }
     };
 
@@ -114,7 +127,7 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         try {
             const newPosts = await fetchPage();
 
-            if (newPosts.length < 5) setHasMore(false);
+            if (newPosts.length < 8) setHasMore(false);
 
             if (newPosts.length > 0) {
                 const lastPost = newPosts[newPosts.length - 1];
@@ -137,7 +150,7 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         if (userId !== undefined && (!showAbonnes || (showAbonnes && listSubscribers))) {
             loadPosts().catch(console.error);
         }
-    }, [userId, showAbonnes]);
+    }, [userId, showAbonnes, tags]);
 
     // Scroll infini
     useEffect(() => {
@@ -230,6 +243,6 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         isIconGrowing,
         setIsIconGrowing,
         resetPagination,
-        closeDetailsModal
+        closeDetailsModal,
     };
 }

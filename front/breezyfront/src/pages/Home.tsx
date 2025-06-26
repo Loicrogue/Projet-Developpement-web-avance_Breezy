@@ -307,12 +307,7 @@ const Home = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div
-                                className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto"
-                                data-showabo={showAbonnes ? 'true' : 'false'}
-                                id="scrollableDiv"
-                                ref={scrollableDivRef}
-                            >
+                            <div className="scrollbar-child-container-breezy flex-9 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto" id="scrollableDiv" ref={scrollableDivRef}>
                                 <div id="listPost">
                                     <PostsList
                                         posts={posts.filter((post) => post.isPublished)}
@@ -516,6 +511,7 @@ const Home = () => {
                                 closeDetailsModal();
                                 setisModalOpenTag(false);
                             }}
+                            canScroll={false}
                         >
                             <ViewPostsFromTag name={selectedResultSearchBarTag} />
                         </ModalComponent>
