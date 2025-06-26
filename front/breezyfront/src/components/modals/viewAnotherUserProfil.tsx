@@ -50,7 +50,14 @@ const ViewAnotherUserProfil: React.FC<ViewAnotherUserProfilProps> = ({ idUser })
         handleSubmitResponsePost,
         posts,
         closeDetailsModal,
+        responseProfilInfosRegister,
     } = usePostsLogic({ userId: idUser, showAbonnes: false });
+
+    if (connectedUser && responseProfilInfosRegister) {
+        connectedUser.pathProfilPicture = responseProfilInfosRegister.pp;
+        connectedUser.pseudo = responseProfilInfosRegister.pseudo;
+        connectedUser.at = responseProfilInfosRegister.at;
+    }
 
     const [isTagOrUserTrigger, setIsTagOrUserTrigger] = useState(false);
     const [searchResults, setSearchResults] = useState<SearchResultFill[]>([]);

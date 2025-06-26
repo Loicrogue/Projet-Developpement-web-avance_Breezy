@@ -503,9 +503,6 @@ const Home = () => {
                                 setIsModalOpen3(false);
                             }}
                         >
-                            <div className="flex justify-center">
-                                <span className="text-2xl font-bold"></span>
-                            </div>
                             <ViewAnotherUserProfil idUser={selectedResultSearchBar} />
                         </ModalComponent>
                     )}
@@ -520,9 +517,6 @@ const Home = () => {
                                 setisModalOpenTag(false);
                             }}
                         >
-                            <div className="flex justify-center">
-                                <span className="text-2xl font-bold"></span>
-                            </div>
                             <ViewPostsFromTag name={selectedResultSearchBarTag} />
                         </ModalComponent>
                     )}

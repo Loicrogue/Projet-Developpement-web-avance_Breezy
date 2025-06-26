@@ -18,6 +18,10 @@ const MessageSchema = new mongoose.Schema({
         type: linkedUserSchema,
         required: false
     },
+    ppTargetUser: {
+        type: String,
+        required: false
+    }
 }); 
 
 const ProfilSchema = new mongoose.Schema({

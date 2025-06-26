@@ -1,30 +1,34 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import type { convType } from '../types/ProfilType';
 
-const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick }) => {
+const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick, ppTargetUser }) => {
     const { t } = useTranslation();
+
+    // console.log(targetUser)
+
     return (
-        <div id={_id} key={_id} className="flex text-breezy m-[1vw] flex-col justify-between p-2 rounded-xl " onClick={onClick}>
-            <div className="flex items-start gap-4 cursor-pointer rounded-xl">
-                <img src={targetUser && targetUser.pathProfilPicture ? import.meta.env.VITE_LINK_USER_SERVICE + targetUser.pathProfilPicture : ''} alt="Profile" className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover" />
-                <div className="flex flex-col w-full max-w-4xl relative">
-                    <div className="flex gap-2 items-center">
-                        <span className="text-xl font-semibold">{lastMessage}</span>
-                        <span className="text-sm text-gray-500">{seen}</span>
-                    </div>
-                    <div className="flex items-center mt-1">
-                        <span className="text-sm text-gray-500">@{targetUser.at}</span>
-                        <span
-                        className={`text-sm ${seen ? 'text-gray-500' : 'text-red-500 font-semibold'}`}
-                        >
-                        {seen ? 'Vu' : 'Nouveau message'}
-                        </span>
-                    </div>
+        <div id={_id} key={_id} onClick={onClick} className="flex px-4 py-3 hover:bg-green-breezy/20 transition-all cursor-pointer">
+            {/* Avatar */}
+            <img
+                src={ppTargetUser ? import.meta.env.VITE_LINK_USER_SERVICE + ppTargetUser : ''}
+                alt="Profile"
+                className="w-14 h-14 rounded-full object-cover mr-4 border border-gray-300"
+            />
+
+            {/* Message content */}
+            <div className="flex-1 border-b border-gray-200 pb-3">
+                {/* Top row: Name + Seen status */}
+                <div className="flex justify-between items-center mb-1">
+                    <h3 className="text-lg font-semibold truncate">@{targetUser?.at}</h3>
+                    <span className={`text-sm ${seen ? 'text-gray-400' : 'text-green-breezy font-medium'}`}>{seen ? t('Seen') : t('New message')}</span>
+                </div>
+
+                {/* Bottom row: Last message preview */}
+                <div className="flex justify-between items-center text-sm text-gray-700">
+                    <p className="truncate max-w-[80%]">{lastMessage}</p>
                 </div>
             </div>
-            <span className="border-gray-300 border-1 mt-5" />
         </div>
     );
 };

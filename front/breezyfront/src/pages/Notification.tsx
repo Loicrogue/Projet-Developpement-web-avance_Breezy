@@ -48,6 +48,11 @@ const Notification = () => {
                                                         <span className="font-bold">{notif.nameNotif}</span> a aimé votre post.
                                                     </span>
                                                 )}
+                                                {notif.typeNotif == 'message' && (
+                                                    <span>
+                                                        <span className="font-bold">{notif.nameNotif}</span> vous a envoyé un message.
+                                                    </span>
+                                                )}
                                             </div>
                                         </div>
                                     ))}

@@ -8,6 +8,7 @@ export interface convType {
     seen: boolean;
     targetUser: LinkedUser;
     onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+    ppTargetUser: string;
 }
 
 export interface profilInfos {

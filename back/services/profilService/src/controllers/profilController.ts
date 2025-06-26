@@ -1,10 +1,10 @@
-import { LinkedUserType } from "types/linkedUserType";
+import {LinkedUserType} from "types/linkedUserType";
 import Profil from "../models/profilModel";
 import Subscriber from "../models/subscriberModel";
-import { v4 as uuidv4 } from 'uuid';
+import {v4 as uuidv4} from 'uuid';
 
-const createProfil = async(req: any, res: any) => {
-    try{
+const createProfil = async (req: any, res: any) => {
+    try {
         const newTask = new Profil({
             id_authentication: req.body.id_authentication,
             nbSubcriber: 0,
@@ -19,26 +19,25 @@ const createProfil = async(req: any, res: any) => {
         });
         await newTask.save();
         res.status(201).send("Profil created");
-    }
-    catch(err: any){
+    } catch (err: any) {
         console.error("Error in createProfil:", err);
         res.status(500).json(err);
     }
 }
 
-const saveProfilInfos = async(req: any, res: any) => {
-    try{
+const saveProfilInfos = async (req: any, res: any) => {
+    try {
         const updateFields: any = {
-            pathProfilPicture: req.body.fileName ? req.body.fileName : "no-pp.jpg", 
+            pathProfilPicture: req.body.fileName ? req.body.fileName : "no-pp.jpg",
             pseudo: req.body.pseudo,
             atPseudo: req.body.at,
             descriptionU: req.body.bio,
         };
 
         const profil = await Profil.findOneAndUpdate(
-            { id_authentication: req.body.id_authentication }, // condition de recherche
-            { $set: updateFields },                   // champs à modifier
-            { new: true } // retourne le document mis à jour
+            {id_authentication: req.body.id_authentication}, // condition de recherche
+            {$set: updateFields},                   // champs à modifier
+            {new: true} // retourne le document mis à jour
         );
 
         if (!profil) {
@@ -50,16 +49,15 @@ const saveProfilInfos = async(req: any, res: any) => {
             bio: profil.descriptionU,
             pp: profil.pathProfilPicture,
         });
-    }
-    catch(err: any){
+    } catch (err: any) {
         console.error("Error in saveProfileInfos:", err);
         res.status(500).json(err);
     }
 }
 
-const getProfilInfos = async(req: any, res: any) => {
-    try{
-        const profil : any = await Profil.findOne({ id_authentication: req.query.id_authentication });
+const getProfilInfos = async (req: any, res: any) => {
+    try {
+        const profil: any = await Profil.findOne({id_authentication: req.query.id_authentication});
         if (!profil) {
             return res.status(404).json("Profil not found");
         }
@@ -74,18 +72,17 @@ const getProfilInfos = async(req: any, res: any) => {
             followers: profil.followers,
             conversations: profil.conversations
         });
-    }catch(err: any){
+    } catch (err: any) {
         console.log(err);
         console.error("Error in getProfilInfos:", err);
         res.status(500).json(err);
     }
 }
 
-const createConv = async(req: any, res: any) => {
-
-    const saveProfilInfosWithConv = async (user1Id: number, user2: any, idConversation: string, seen:boolean): Promise<any> => {
+const createConv = async (req: any, res: any) => {
+    const saveProfilInfosWithConv = async (user1Id: number, user2: any, idConversation: string, seen: boolean): Promise<any> => {
         try {
-            const profil = await Profil.findOne({ id_authentication: user1Id });
+            const profil = await Profil.findOne({id_authentication: user1Id});
 
             if (!profil) {
                 console.warn(`Profil ${user1Id} non trouvé`);
@@ -104,17 +101,17 @@ const createConv = async(req: any, res: any) => {
                     pseudo: user2.pseudo
                 }
             }
-            
+
             convs.push(newConv);
-            
+
             const updatedProfil = await Profil.findOneAndUpdate(
-                { id_authentication: user1Id },
-                { $set: { conversations: convs } },
-                { new: true }
+                {id_authentication: user1Id},
+                {$set: {conversations: convs}},
+                {new: true}
             );
 
-            const added : any = await Profil.findOne({ id_authentication: user1Id });
-            
+            const added: any = await Profil.findOne({id_authentication: user1Id});
+
             return added.conversations;
 
         } catch (err) {
@@ -124,36 +121,66 @@ const createConv = async(req: any, res: any) => {
     };
 
     const idConv: string = uuidv4();
-    const ok1 : [] = await saveProfilInfosWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv, false);
-    const ok2 : [] = await saveProfilInfosWithConv(req.body.currentUser.id_authentication, req.body.targetUser, idConv, true);
+
+    let ok1: [] = [];
+    let ok2: [] = [];
+
+    if (req.body.targetUser.id_authentication == req.body.currentUser.id_authentication) {
+        ok1 = await saveProfilInfosWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv, false);
+    } else {
+        ok1 = await saveProfilInfosWithConv(req.body.targetUser.id_authentication, req.body.currentUser, idConv, false);
+        ok2 = await saveProfilInfosWithConv(req.body.currentUser.id_authentication, req.body.targetUser, idConv, true);
+    }
 
     if (!ok1 || !ok2) {
-        res.status(500).json({ error: "Erreur lors de la mise à jour des profils" });
+        res.status(500).json({error: "Erreur lors de la mise à jour des profils"});
     }
-    res.status(200).json({conv : ok2[ok2.length-1]});
+    res.status(200).json({conv: ok2[ok2.length - 1]});
 }
 
 const updateFollower = async (req: any, res: any) => {
+    console.log("updateFollower")
     try {
-
-        const profil = await Profil.findOne({ id_authentication: req.body.creator.id_authentication });
+        const profil = await Profil.findOne({id_authentication: req.body.creator.id_authentication});
         if (!profil) throw new Error("Profil non trouvé");
+        console.log("ICI 1");
 
-        const profilSub = await Profil.findOne({ id_authentication: req.body.connectedUser.id_authentication });
+        const profilSub = await Profil.findOne({id_authentication: req.body.connectedUser.id_authentication});
         if (!profilSub) throw new Error("Profil Sub non trouvé");
+        console.log("ICI 2");
 
         const alreadySub = profil.followers.some((f: any) => f.id_authentication === req.body.connectedUser.id_authentication);
+
+        console.log("ICI 3");
+
+
         if (alreadySub) {
-            profil.followers.pull({ id_authentication: req.body.connectedUser.id_authentication });
+            profil.followers.pull({id_authentication: req.body.connectedUser.id_authentication});
+
+            console.log("ICI 4");
+
+
             profil.nbFollower = Math.max(0, profil.nbFollower - 1);
+
+            console.log("ICI 5");
+
+
             await profil.save();
 
+            console.log("ICI 6");
+
             profilSub.nbSubcriber = Math.max(0, profilSub.nbSubcriber - 1);
+
+            console.log("ICI 7");
+
+            console.log("profilSub", profilSub)
+
             await profilSub.save();
 
+            console.log("ICI 8");
+
             return res.status(200).json("Désabonné avec succès");
-        }
-        else{
+        } else {
             const newFollower: LinkedUserType = {
                 id_authentication: req.body.connectedUser.id_authentication,
                 at: req.body.connectedUser.at,
@@ -175,9 +202,10 @@ const updateFollower = async (req: any, res: any) => {
     }
 };
 
-const updateSubscriber = async(req: any, res: any) => {
-    try{
-        let subscribe = await Subscriber.findOne({ id_authentication: req.body.connectedUser.id_authentication });
+const updateSubscriber = async (req: any, res: any) => {
+    try {
+        console.log("updateSubscriber", req.body);
+        let subscribe = await Subscriber.findOne({id_authentication: req.body.connectedUser.id_authentication});
         if (!subscribe) {
             subscribe = new Subscriber({
                 id_authentication: req.body.connectedUser.id_authentication,
@@ -189,10 +217,9 @@ const updateSubscriber = async(req: any, res: any) => {
         const alreadySub = subscribe.subscribers.some((f: any) => f.id_authentication === req.body.creator.id_authentication);
 
         if (alreadySub) {
-                subscribe.subscribers.pull({ id_authentication: req.body.creator.id_authentication });
-                await subscribe.save();
-        }
-        else{
+            subscribe.subscribers.pull({id_authentication: req.body.creator.id_authentication});
+            await subscribe.save();
+        } else {
             const newSubscriber: LinkedUserType = {
                 id_authentication: req.body.creator.id_authentication,
                 at: req.body.creator.at,
@@ -205,36 +232,35 @@ const updateSubscriber = async(req: any, res: any) => {
         }
 
         res.status(201).send("ok");
-    }
-    catch(err: any){
+    } catch (err: any) {
         console.error("Error in updateSubscriber:", err);
         res.status(500).json(err);
     }
 }
 
-const getListSubscribers = async(req: any, res: any) => {
-    try{
-        const subscribers : any = await Subscriber.findOne({ id_authentication: req.query.id_authentication });
+const getListSubscribers = async (req: any, res: any) => {
+    try {
+        const subscribers: any = await Subscriber.findOne({id_authentication: req.query.id_authentication});
         if (!subscribers) {
             return res.status(200).json(null);
         }
         res.status(200).json({
             subscribers
         });
-    }catch(err: any){
+    } catch (err: any) {
         console.error("Error in getListSubscribers:", err);
         res.status(500).json(err);
     }
 }
 
-const toggleView = async(req: any, res: any) => {
+const toggleView = async (req: any, res: any) => {
     try {
-
+        console.log("toggleView")
         const targetUser = req.body.targetUserId;
         const convId = req.body.convId;
         const view = req.body.view;
 
-        const profil = await Profil.findOne({ id_authentication: targetUser });
+        const profil = await Profil.findOne({id_authentication: targetUser});
 
         const index = profil.conversations.findIndex(
             (c) => c.id_conversation === req.body.convId
@@ -253,13 +279,13 @@ const toggleView = async(req: any, res: any) => {
                 pseudo: tagretConv.targetUser.pseudo
             }
         }
-        
+
         const updatedProfil = await Profil.findOneAndUpdate(
-            { id_authentication: targetUser, "conversations.id_conversation": convId },
-            { $set: { "conversations.$": updatedConv } },
-            { new: true }
+            {id_authentication: targetUser, "conversations.id_conversation": convId},
+            {$set: {"conversations.$": updatedConv}},
+            {new: true}
         );
-        
+
         res.status(200).json(updatedProfil);
     } catch (err) {
         console.error("Erreur saveProfilInfosWithConv :", err);
@@ -267,5 +293,14 @@ const toggleView = async(req: any, res: any) => {
     }
 };
 
-export default {createProfil, saveProfilInfos, getProfilInfos, updateFollower, updateSubscriber, getListSubscribers, createConv, toggleView};
+export default {
+    createProfil,
+    saveProfilInfos,
+    getProfilInfos,
+    updateFollower,
+    updateSubscriber,
+    getListSubscribers,
+    createConv,
+    toggleView
+};
 
