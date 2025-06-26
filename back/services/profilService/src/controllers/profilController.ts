@@ -241,22 +241,10 @@ const toggleView = async(req: any, res: any) => {
         );
 
         const tagretConv = profil.conversations[index]
-
-        const updatedConv = {
-            id_conversation: convId,
-            lastMessage: tagretConv.lastMessage,
-            seen: view,
-            targetUser: {
-                id_authentication: tagretConv.targetUser.id_authentication,
-                at: tagretConv.targetUser.at,
-                profilPicture: tagretConv.targetUser.pathProfilPicture,
-                pseudo: tagretConv.targetUser.pseudo
-            }
-        }
         
         const updatedProfil = await Profil.findOneAndUpdate(
             { id_authentication: targetUser, "conversations.id_conversation": convId },
-            { $set: { "conversations.$": updatedConv } },
+            { $set: { "conversations.$.seen": view } },
             { new: true }
         );
         
