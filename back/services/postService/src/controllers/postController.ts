@@ -44,6 +44,53 @@ const createPost = async (req: any, res: any) => {
   }
 };
 
+const editPost = async (req: any, res: any) => {
+  try {
+    const wordsTab: string[] = req.body.content.split(" ");
+    let tags: string[] = [];
+    let mentions: string[] = [];
+    wordsTab.forEach((word) => {
+      if (word[0] == "#") {
+        tags.push(word.slice(1, word.length));
+      }
+      if (word[0] == "@") {
+        mentions.push(word.slice(1, word.length));
+      }
+    });
+
+    let updatedPost;
+    if (req.body.isOldImage){
+      updatedPost = await Post.findByIdAndUpdate(
+        req.body.id,
+        {
+          content: req.body.content,
+          tags,
+          mentions,
+          dateLastModif: Date.now(),
+        },
+        { new: true }
+      );
+    } else {
+      updatedPost = await Post.findByIdAndUpdate(
+        req.body.id,
+        {
+          content: req.body.content,
+          tags,
+          mentions,
+          dateLastModif: Date.now(),
+          medias: req.body.fileName ? [{ pathMedia: req.body.fileName, order: 1 }] : [] 
+        },
+        { new: true }
+      );
+    }
+
+    res.status(200).json({ post: updatedPost });
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).json(err);
+  }
+};
+
 const findAllPost = async (req: any, res: any) => {
   try {
     const listPost = await Post.find({
@@ -340,4 +387,5 @@ export default {
   getPaginatedPostsSubscribe,
   toggleLike,
   getLikeStatus,
+  editPost,
 };

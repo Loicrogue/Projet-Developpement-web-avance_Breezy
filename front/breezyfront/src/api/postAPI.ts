@@ -47,6 +47,23 @@ export const createPostApi = (id_parent: string | null, content: string, image: 
     });
 };
 
+export const editPostApi = (id_parent: string | null, content: string, isOldImage: boolean, image: File | null, id: string | null, accessToken: string) => {
+    const formData = new FormData();
+    formData.append('id_parent', id_parent ?? '');
+    if(id) formData.append('id', id);
+    formData.append('content', content);
+    if (image) {
+        formData.append('file', image);
+    } else {
+        if(isOldImage) formData.append('isOldImage', 'true')
+    }
+    return client.put('post/editPost', formData, {
+        headers: {
+            Authorization: 'Bearer ' + accessToken,
+        },
+    });
+};
+
 export const searchTagsApi = (query: string) =>
     client.get<SearchResultTags>('post/searchTags', {
         params: { query: query },

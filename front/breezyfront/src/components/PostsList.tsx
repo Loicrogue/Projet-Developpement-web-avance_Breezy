@@ -2,7 +2,7 @@
 import type { PostsListProps } from '../types/PostsList.ts';
 import React from 'react';
 
-export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenResponse, listSubscribers, connectedUser, handleSubscribe, isResponse, closeDetailsModal }: PostsListProps) {
+export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenResponse, onOpenEdit, listSubscribers, connectedUser, handleSubscribe, isResponse, closeDetailsModal }: PostsListProps) {
     return (
         <>
             {posts.map((post) => {
@@ -26,6 +26,7 @@ export default function PostsList({ posts, onOpenDetails, onImageClick, onOpenRe
                         isSub={listSubscribers?.some((s) => s.id_authentication === post.creator.id_authentication) || false}
                         onImageClick={onImageClick}
                         onOpenResponse={() => onOpenResponse(post)}
+                        onOpenEdit={() => onOpenEdit(post)}
                         handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
                             return handleSubscribe(e, connectedUser, post.creator);
                         }}

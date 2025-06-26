@@ -27,7 +27,7 @@ const CreatePostModal: React.FC<CreatePostModalProps> = ({ onPostCreated, handle
     const fields: FieldProps[] = [
         {
             name: 'content',
-            label: t('pages.home.addAPost.content'),
+            label: "t('pages.home.addAPost.content')",
             type: 'textarea',
             required: true,
             placeholder: t('pages.home.addAPost.contentPlaceHolder'),

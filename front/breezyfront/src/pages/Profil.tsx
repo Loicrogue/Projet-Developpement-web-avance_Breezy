@@ -221,8 +221,19 @@ const Profil = () => {
                     {selectedImage && (
                         <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
                             <div className="flex justify-center items-center w-full h-full">
+                            {selectedImage.slice(-3) == "mp4" 
+                                ? 
+                                <video
+                                    src={selectedImage}
+                                    className="max-w-full max-h-[90vh] rounded-xl"
+                                    controls
+                                    muted
+                                    playsInline
+                                />
+                                : 
                                 <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
-                            </div>
+                            }
+                        </div>
                         </ModalComponent>
                     )}
                 </motion.div>

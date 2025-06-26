@@ -4,6 +4,14 @@ export type FormDataPost = {
   [key: string]: string | File | null;
 };
 
+export type FormDataEdit = {
+  id: string | null;
+  content: string;
+  isOldImage: boolean; 
+  image: File | null;
+  [key: string]: string | File | null | boolean;
+};
+
 export type FormDataInfoUserPost = {
   pseudo: string;
   at: string;

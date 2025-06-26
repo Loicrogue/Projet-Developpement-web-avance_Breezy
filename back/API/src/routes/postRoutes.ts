@@ -13,6 +13,13 @@ router.post(
   decodeTokenMiddleware(),
   postController.createPost,
 );
+router.put(
+  "/editPost",
+  upload.single("file"),
+  isCorrectTokenMiddleWare(),
+  decodeTokenMiddleware(),
+  postController.editPost,
+);
 router.get(
   "/findAllPost",
   isCorrectTokenMiddleWare(),

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import type { PostType } from '../types/PostType';
 import { useTranslation } from 'react-i18next';
-import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
+import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid, PencilIcon } from '@heroicons/react/24/solid';
 import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 import ModalComponent from './ModalComponent';
@@ -30,6 +30,7 @@ const Post: React.FC<PostType> = ({
     onClick,
     onImageClick,
     onOpenResponse,
+    onOpenEdit,
     handleSubscribe,
     closeDetailsModal,
 }) => {
@@ -37,7 +38,7 @@ const Post: React.FC<PostType> = ({
     const [likesCount, setLikesCount] = useState<{ [key: string]: number }>({});
 
     const user = useDecodeToken();
-
+    
     const { responseProfilInfosRegister } = useGetDataProfile();
 
     if (connectedUser && responseProfilInfosRegister) {
@@ -266,21 +267,49 @@ const Post: React.FC<PostType> = ({
                     >
                         {medias.map((media, index) => {
                             const imageUrl = import.meta.env.VITE_LINK_USER_SERVICE + media.pathMedia;
-
-                            return (
-                                <img
-                                    key={media.pathMedia}
-                                    src={imageUrl}
-                                    alt={`media-${index}`}
-                                    className={`rounded-xl object-cover w-full cursor-pointer ${
-                                        medias.length === 1 ? 'h-[400px]' : medias.length === 2 ? 'h-[250px]' : medias.length === 3 ? (index === 0 ? 'col-span-2 h-[250px]' : 'h-[125px]') : 'h-[125px]'
-                                    }`}
-                                    onClick={(e) => {
-                                        e.stopPropagation(); // évite l'ouverture de DetailsPostModal
-                                        onImageClick?.(imageUrl); // appel de la fonction avec l'URL correcte
-                                    }}
-                                />
-                            );
+                            const term = media.pathMedia.slice(-3)
+                            if(term == "mp4"){
+                                return (
+                                    <video
+                                        key={media.pathMedia}
+                                        src={imageUrl}
+                                        className={`rounded-xl object-cover w-full cursor-pointer ${
+                                            medias.length === 1
+                                                ? 'h-[400px]'
+                                                : medias.length === 2
+                                                ? 'h-[250px]'
+                                                : medias.length === 3
+                                                ? index === 0
+                                                    ? 'col-span-2 h-[250px]'
+                                                    : 'h-[125px]'
+                                                : 'h-[125px]'
+                                        }`}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            onImageClick?.(imageUrl);
+                                        }}
+                                        controls
+                                        muted
+                                        playsInline
+                                    />
+                                );
+                            }else{
+                                return (
+                                    <img
+                                        key={media.pathMedia}
+                                        src={imageUrl}
+                                        alt={`media-${index}`}
+                                        className={`rounded-xl object-cover w-full cursor-pointer ${
+                                            medias.length === 1 ? 'h-[400px]' : medias.length === 2 ? 'h-[250px]' : medias.length === 3 ? (index === 0 ? 'col-span-2 h-[250px]' : 'h-[125px]') : 'h-[125px]'
+                                        }`}
+                                        onClick={(e) => {
+                                            e.stopPropagation(); // Ã©vite l'ouverture de DetailsPostModal
+                                            onImageClick?.(imageUrl); // appel de la fonction avec l'URL correcte
+                                        }}
+                                    />
+                                );
+                            }
+                            
                         })}
                     </div>
                     <div className="flex gap-3">
@@ -295,6 +324,15 @@ const Post: React.FC<PostType> = ({
                                 <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
                             <span className="ms-1">TODO</span>
+                             { creator.id_authentication == user.connectedUser?.id_authentication && (<button
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onOpenEdit?.();
+                                }}
+                                aria-label="Répondre"
+                            >
+                                <PencilIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
+                            </button>)}
                         </div>
                         <div className="flex items-center mt-2">
                             <button

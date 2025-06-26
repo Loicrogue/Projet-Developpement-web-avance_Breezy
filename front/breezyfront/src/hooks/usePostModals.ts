@@ -6,6 +6,7 @@ export const usePostModals = (accessToken: string | null) => {
     const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isResponseModalOpen, setIsResponseModalOpen] = useState(false);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [isModalOpenUser, setisModalOpenUser] = useState(false);
     const [isModalOpenTag, setisModalOpenTag] = useState(false);
 
@@ -35,6 +36,14 @@ export const usePostModals = (accessToken: string | null) => {
         setIsResponseModalOpen(true);
     };
 
+    const openEditModal = (post?: PostType) => {
+        if (post ) {
+            setSelectedPost(post);
+        }
+        setIsDetailsModalOpen(false);
+        setIsEditModalOpen(true);
+    }
+
     return {
         selectedPost,
         setSelectedPost,
@@ -42,9 +51,12 @@ export const usePostModals = (accessToken: string | null) => {
         setIsDetailsModalOpen,
         isResponseModalOpen,
         setIsResponseModalOpen,
+        isEditModalOpen, 
+        setIsEditModalOpen,
         backChange,
         openDetailsModal,
         openResponseModal,
+        openEditModal,
         isModalOpenUser,
         isModalOpenTag,
         setisModalOpenUser,

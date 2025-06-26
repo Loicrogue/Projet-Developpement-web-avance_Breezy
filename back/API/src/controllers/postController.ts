@@ -47,6 +47,49 @@ const createPost = async (req: any, res: any) => {
   }
 };
 
+const editPost = async (req: any, res: any) => {
+  try {
+    const resultUser = await axios.get(
+      `${process.env.LINK_USER_SERVICE}/user/getUserById`,
+      {
+        params: {
+          id_authentication: req.decodeToken.id_authentication,
+        },
+      },
+    );
+
+    const bodyToSend: any = {
+      ...req.body,
+      decodeJWT: req.decodeToken,
+      creator: resultUser.data,
+      fileName: req.savedFilename,
+    };
+
+    const result = await axios.put(
+      `${process.env.LINK_POST_SERVICE}/post/editPost`,
+      bodyToSend,
+      {
+        headers: {
+          Authorization: req.headers.authorization,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    return res.status(200).json(result.data);
+  } catch (err: any) {
+    console.error(
+      "Erreur dans createPost:",
+      err?.response?.data || err.message || err,
+    );
+    return res.status(500).json({
+      error:
+        err?.response?.data?.error ||
+        "Erreur serveur lors de la création du post",
+    });
+  }
+};
+
 const findAllPost = async (req: any, res: any) => {
   try {
     const result = await axios.get(
@@ -261,5 +304,6 @@ export default {
   getPaginatedPostsByUser,
   getPaginatedPostsSubscribe,
   getLikeStatus,
-  toggleLike
+  toggleLike,
+  editPost,
 };
