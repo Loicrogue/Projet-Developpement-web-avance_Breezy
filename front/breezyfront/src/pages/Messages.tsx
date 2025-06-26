@@ -184,7 +184,7 @@ const Messages = () => {
                                             lastMessage={conv.lastMessage}
                                             seen={conv.seen}
                                             targetUser={conv.targetUser}
-                                            ppTargetUser={conv.ppTargetUser}
+                                            ppTargetUser={conv.targetUser.pathProfilPicture}
                                             onClick={() => {
                                                 console.log('chaque conv',conv);
                                                 setSearchbarIdRegister({

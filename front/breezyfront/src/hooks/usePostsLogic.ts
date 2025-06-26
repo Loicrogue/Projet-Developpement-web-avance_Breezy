@@ -209,23 +209,6 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         setFormDataResponse({ content: '', image: null });
     };
 
-    const handleSubmitEditPost = async (e: React.FormEvent) => {
-        try {
-            e.preventDefault();
-            if (!accessToken || !selectedPost) return;
-
-            await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
-
-            setIsEditModalOpen(false);
-            setIsDetailsModalOpen(true);
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } catch (error: any) {
-            if (error.response) alert(error.response.data.error);
-        }
-
-        setFormDataResponse({ content: '', image: null });
-    };
-
     return {
         isModalOpen,
         setIsModalOpen,

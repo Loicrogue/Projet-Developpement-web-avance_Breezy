@@ -114,6 +114,13 @@ const Home = () => {
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
 
+    const handleChangeResponse = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        contentFormat(e, value);
+        setFormDataResponse((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
+    };
+
+
     const handleChangeEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         contentFormat(e, value);
@@ -209,6 +216,14 @@ const Home = () => {
         }
     };
 
+    const handleChangeImgResponse = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+            setFormDataResponse((prev) => ({ ...prev, [name]: file }));
+        }
+    };
+    
     const handleChangeImgEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
             const file = e.target.files[0];
@@ -515,9 +530,9 @@ const Home = () => {
                                 postType={selectedPost}
                                 formData={formDataResponse}
                                 isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
-                                handleChange={handleChange}
+                                handleChange={handleChangeResponse}
                                 handleSubmit={handleSubmitResponsePost}
-                                handleChangeImg={handleChangeImg}
+                                handleChangeImg={handleChangeImgResponse}
                                 isTagOrUserTrigger={isTagOrUserTrigger}
                                 searchResults={searchResults}
                                 fillPreviewResponse={fillPreviewResponse}
