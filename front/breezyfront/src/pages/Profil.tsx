@@ -83,7 +83,7 @@ const Profil = () => {
 
     const handleFormSubmit = async () => {
         setIsModalOpen2(false); // Fermer le modal
-        await refetchDataProfile;
+        await refetchDataProfile();
     };
 
     return (
