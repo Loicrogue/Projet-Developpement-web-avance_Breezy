@@ -322,16 +322,6 @@ const Post: React.FC<PostType> = ({
                             >
                                 <ChatBubbleOvalLeftEllipsisIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
                             </button>
-                            <span className="ms-1">TODO</span>
-                             { creator.id_authentication == user.connectedUser?.id_authentication && (<button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onOpenEdit?.();
-                                }}
-                                aria-label="Répondre"
-                            >
-                                <PencilIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
-                            </button>)}
                         </div>
                         <div className="flex items-center mt-2">
                             <button
@@ -349,6 +339,17 @@ const Post: React.FC<PostType> = ({
                                 )}
                             </button>
                             <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
+                        </div>
+                        <div className='flex items-center mt-2'>
+                            { creator.id_authentication == user.connectedUser?.id_authentication && (<button
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onOpenEdit?.();
+                                }}
+                                aria-label="Répondre"
+                            >
+                                <PencilIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
+                            </button>)}
                         </div>
                     </div>
                 </div>

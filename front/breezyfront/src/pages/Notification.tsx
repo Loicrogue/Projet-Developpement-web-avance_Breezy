@@ -7,10 +7,13 @@ import { useGetNotifs } from '../hooks/useGetNotifs';
 import ModalComponent from '../components/ModalComponent';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil';
 import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
+import TraductionComponent from '../components/traductionComponent';
+import ThemeComponent from '../components/themeComponent';
+import SignOutComponent from '../components/signOutComponent';
 
 const Notification = () => {
     useCheckValidateJWT();
-    const { setIsModalOpen, closeDetailsModal } = usePostsLogic({ userId: 0 });
+    const { isModalOpen, setIsModalOpen, closeDetailsModal } = usePostsLogic({ userId: 0 });
     const { notifs } = useGetNotifs();
     const [isModalOpen3, setIsModalOpen3] = useState(false);
     const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>();
@@ -76,6 +79,11 @@ const Notification = () => {
                         </ModalComponent>
                     )}
                 </motion.div>
+                <ModalComponent isOpen={isModalOpen} height="auto" width="50%" onClose={() => setIsModalOpen(false)}>
+                    <TraductionComponent />
+                    <ThemeComponent />
+                    <SignOutComponent />
+                </ModalComponent>
             </div>
         </div>
     );
