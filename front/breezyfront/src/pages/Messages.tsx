@@ -175,6 +175,11 @@ const Messages = () => {
                             <SearchBar searchUsers={true} searchTags={false} onSelect={handleSearchSelect} />
                             <div id="listPost">
                                 {loading && <p>{t('pages.messages.rightSideBar.loadingConv')}</p>}
+                                {!loading && convsRegister.length === 0 && (
+                                    <p className="text-center text-breezy mt-4">
+                                        {t('pages.messages.rightSideBar.noConv')}
+                                    </p>
+                                )}
                                 {!loading &&
                                     convsRegister.map((conv) => (
                                         <Conv
@@ -186,7 +191,7 @@ const Messages = () => {
                                             targetUser={conv.targetUser}
                                             ppTargetUser={conv.targetUser.pathProfilPicture}
                                             onClick={() => {
-                                                console.log('chaque conv',conv);
+                                                console.log('chaque conv', conv);
                                                 setSearchbarIdRegister({
                                                     convId: conv.id_conversation,
                                                     targetUserId: conv.targetUser.id_authentication,

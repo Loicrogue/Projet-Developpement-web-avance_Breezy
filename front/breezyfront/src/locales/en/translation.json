@@ -184,6 +184,7 @@
         "sendButton": "Send"
       },
       "rightSideBar": {
+        "noConv": "Search for people to chat...",
         "loadingConv": "Loading conversation...",
         "seen": "Seen",
         "newMessage": "Nouveau message"

@@ -184,6 +184,7 @@
         "sendButton": "Envoyer"
       },
       "rightSideBar": {
+        "noConv": "Rechercher des personnes pour discuter...",
         "loadingConv": "Chargement des conversations...",
         "seen": "Vu",
         "newMessage": "Nouveau message"

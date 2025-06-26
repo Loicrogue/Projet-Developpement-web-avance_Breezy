@@ -184,6 +184,7 @@
         "sendButton": "Invia"
       },
       "rightSideBar": {
+        "noConv": "Cerca persone con cui chattare..",
         "loadingConv": "Caricamento conversazioni...",
         "seen": "Visto",
         "newMessage": "Nuovo messaggio"
