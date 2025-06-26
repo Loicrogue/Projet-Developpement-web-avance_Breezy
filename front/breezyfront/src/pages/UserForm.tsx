@@ -137,7 +137,7 @@ const UserForm = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -30 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute top-1/2 left-1/2 w-1/2 h-3/4 -translate-x-1/2 -translate-y-1/2"
+                    className="absolute top-1/2 left-1/2 w-1/2 h-auto -translate-x-1/2 -translate-y-1/2"
                 >
                     <div className="flex h-full rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                         <div className="w-full flex flex-col items-center justify-center p-8">

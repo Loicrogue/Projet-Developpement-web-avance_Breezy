@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import FormComponent from '../components/formComponent';
 import type { FieldProps } from '../types/FieldProps';
 import { register } from '../services/authService';
@@ -21,6 +21,13 @@ const Register = () => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
     };
+
+    // Focus dès que le composant est monté
+    useEffect(() => {
+        const mail = document.querySelector('input[name="mail"]') as HTMLTextAreaElement | null;
+        mail?.focus();
+    }, []);
+
 
     const handleSubmit = async (e: React.FormEvent) => {
         try {

@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import type { FieldProps } from '../types/FieldProps';
 import { useTranslation } from 'react-i18next';
 
-const Field: React.FC<FieldProps> = ({name, label, type = 'text', value, required = false, placeholder = '', onChange }) => {
+const Field: React.FC<FieldProps> = ({ name, label, type = 'text', value, required = false, placeholder = '', onChange }) => {
     const [fileName, setFileName] = useState<string>('');
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files.length > 0) {
@@ -37,16 +37,12 @@ const Field: React.FC<FieldProps> = ({name, label, type = 'text', value, require
                     >
                         {placeholder || t('pages.home.addAPost.addMediaButton')}
                     </label>
-                    <input
-                        id={name}
-                        name={name}
-                        type="file"
-                        onChange={handleFileChange}
-                        required={required}
-                        className="hidden"
-                    />
+                    <input id={name} name={name} type="file" onChange={handleFileChange} required={required} className="hidden" />
                     {fileName && (
-                        <p className="text-sm text-breezy mt-2">{t('pages.home.addAPost.selectionnedMedia')}{fileName}</p>
+                        <div className="text-sm text-breezy mt-2">
+                            <span>{t('pages.home.addAPost.selectionnedMedia')}</span>
+                            <span className="block break-words">{fileName}</span>
+                        </div>
                     )}
                 </div>
             ) : (

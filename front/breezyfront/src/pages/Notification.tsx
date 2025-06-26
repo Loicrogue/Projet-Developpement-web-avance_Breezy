@@ -10,7 +10,7 @@ import { useCheckValidateJWT } from '../hooks/useCheckValidateJWT';
 
 const Notification = () => {
     useCheckValidateJWT();
-    const { setIsModalOpen,  closeDetailsModal, } = usePostsLogic({ userId: 0 });
+    const { setIsModalOpen, closeDetailsModal } = usePostsLogic({ userId: 0 });
     const { notifs } = useGetNotifs();
     const [isModalOpen3, setIsModalOpen3] = useState(false);
     const [selectedResultSearchBar, setSelectedResultSearchBarUser] = useState<number>();
@@ -28,28 +28,30 @@ const Notification = () => {
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }} className="absolute inset-0 p-5">
                     <div className="flex h-full">
                         <MenuComponent onParametersClick={() => setIsModalOpen(true)} />
-                        <div className="w-full h-[88%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto relative ml-4 scrollbar-child-container-breezy" id="listNotification">
-                            {notifs &&
-                                notifs.map((notif) => (
-                                    <div
-                                        key={notif._id}
-                                        className="cursor-pointer p-4 m-3 bg-child-child-container-breezy rounded-xl shadow hover:bg-green-breezy/10 transition duration-300"
-                                        onClick={(e) => handleOpenProfilFromSub(e, notif.id_reference)}
-                                    >
-                                        <div className="text-breezy text-md font-medium">
-                                            {notif.typeNotif === 'subscribe' && (
-                                                <span>
-                                                    <span className="font-bold">{notif.nameNotif}</span> s’est abonné à vous.
-                                                </span>
-                                            )}
-                                            {notif.typeNotif === 'like' && (
-                                                <span>
-                                                    <span className="font-bold">{notif.nameNotif}</span> a aimé votre post.
-                                                </span>
-                                            )}
+                        <div className="flex-1 flex flex-col gap-4 px-4 min-h-0 min-w-0">
+                            <div className="scrollbar-child-container-breezy flex-2 rounded-xl shadow-xl bg-child-container-breezy overflow-y-auto">
+                                {notifs &&
+                                    notifs.map((notif) => (
+                                        <div
+                                            key={notif._id}
+                                            className="cursor-pointer p-4 m-3 bg-child-child-container-breezy rounded-xl shadow hover:bg-green-breezy/10 transition duration-300"
+                                            onClick={(e) => handleOpenProfilFromSub(e, notif.id_reference)}
+                                        >
+                                            <div className="text-breezy text-md font-medium">
+                                                {notif.typeNotif === 'subscribe' && (
+                                                    <span>
+                                                        <span className="font-bold">{notif.nameNotif}</span> s’est abonné à vous.
+                                                    </span>
+                                                )}
+                                                {notif.typeNotif === 'like' && (
+                                                    <span>
+                                                        <span className="font-bold">{notif.nameNotif}</span> a aimé votre post.
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    ))}
+                            </div>
                         </div>
                     </div>
                     {isModalOpen3 && selectedResultSearchBar && (
