@@ -157,14 +157,14 @@ const Messages = () => {
                                                 required
                                                 value={messageToSend}
                                                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMessageToSend(e.target.value)}
-                                                placeholder="Écrire un message..."
+                                                placeholder={t('pages.messages.middleBar.messagePlaceHolder')}
                                                 className="flex-1 px-4 py-2 text-breezy rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-breezy"
                                             />
                                             <button
                                                 type="submit"
                                                 className="bg-green-breezy border-2 border-green-breezy text-white px-4 py-2 rounded-full cursor-pointer hover:bg-white hover:text-green-breezy transition-all"
                                             >
-                                                Envoyer
+                                                {t('pages.messages.middleBar.sendButton')}
                                             </button>
                                         </form>
                                     </>
@@ -174,7 +174,7 @@ const Messages = () => {
                         <div className="relative w-[25%] h-[90%] self-end rounded-xl shadow-xl bg-child-container-breezy overflow-hidden">
                             <SearchBar searchUsers={true} searchTags={false} onSelect={handleSearchSelect} />
                             <div id="listPost">
-                                {loading && <p>Chargement des conversations...</p>}
+                                {loading && <p>{t('pages.messages.rightSideBar.loadingConv')}</p>}
                                 {!loading &&
                                     convsRegister.map((conv) => (
                                         <Conv

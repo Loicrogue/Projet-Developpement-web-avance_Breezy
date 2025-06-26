@@ -164,7 +164,9 @@
         "Messages": "Messages"
       },
       "middleBar": {
-        "ago": "Il y a"
+        "follow": "s'est abonné à vous.",
+        "like": "a aimé votre post.",
+        "message": "vous a envoyé un message."
       }
     },
     "messages": {
@@ -174,8 +176,14 @@
         "notifications": "Notifications",
         "messages": "Messages"
       },
+      "middleBar": {
+        "messagePlaceHolder": "Écrire un message...",
+        "sendButton": "Envoyer"
+      },
       "rightSideBar": {
-        "ago": "Il y a"
+        "loadingConv": "Chargement des conversations...",
+        "seen": "Vu",
+        "newMessage": "Nouveau message"
       }
     }
   }

@@ -164,7 +164,9 @@
         "Messages": "Messages"
       },
       "middleBar": {
-        "ago": "ago"
+        "follow": "subscribed to you.",
+        "like": "liked your post.",
+        "message": "sent you a message."
       }
     },
     "messages": {
@@ -174,8 +176,14 @@
         "notifications": "Notifications",
         "messages": "Messages"
       },
+      "middleBar": {
+        "messagePlaceHolder": "Write a message...",
+        "sendButton": "Send"
+      },
       "rightSideBar": {
-        "ago": "ago"
+        "loadingConv": "Loading conversation...",
+        "seen": "Seen",
+        "newMessage": "Nouveau message"
       }
     }
   }

@@ -14,8 +14,11 @@ const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick,
             <div className="flex-1 border-b border-gray-200 pb-3">
                 {/* Top row: Name + Seen status */}
                 <div className="flex justify-between items-center mb-1">
-                    <h3 className="text-lg font-semibold truncate">@{targetUser?.at}</h3>
-                    <span className={`text-sm ${seen ? 'text-gray-400' : 'text-green-breezy font-medium'}`}>{seen ? t('Seen') : t('New message')}</span>
+                    <div className='flex flex-col'>
+                        <span className="text-2xl text-breezy font-semibold truncate">{targetUser?.pseudo}</span>
+                        <span className=" text-breezy font-semibold truncate">@{targetUser?.at}</span>
+                    </div>
+                    <span className={`text-sm ${seen ? 'text-gray-400' : 'text-green-breezy font-medium'}`}>{seen ? t('pages.messages.rightSideBar.seen') : t('pages.messages.rightSideBar.newMessage')}</span>
                 </div>
 
                 {/* Bottom row: Last message preview */}
