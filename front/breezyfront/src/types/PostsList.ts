@@ -9,6 +9,7 @@ export type PostsListProps = {
     onOpenDetails: (e: React.MouseEvent<HTMLElement>, post: PostType) => void;
     onImageClick: (imageUrl: string) => void;
     onOpenResponse: (post: PostType) => void;
+    onOpenEdit: (post: PostType) => void;
     listSubscribers: UserType[] | undefined;
     connectedUser: UserType | undefined
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;

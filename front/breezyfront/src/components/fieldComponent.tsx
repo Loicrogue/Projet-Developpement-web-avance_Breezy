@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { FieldProps } from '../types/FieldProps';
 import { useTranslation } from 'react-i18next';
 
@@ -15,6 +15,19 @@ const Field: React.FC<FieldProps> = ({name, label, type = 'text', value, require
         onChange(e);
     };
 
+    useEffect(() => {
+        if (type === 'file' && value) {
+            
+            if (typeof value === 'object' && value !== null && 'name' in value) {
+                setFileName(value.name);
+            } else if (typeof value === 'string') {
+                setFileName(value);
+            }
+        } else {
+            setFileName('');
+        }
+    }, []);
+
     return (
         <div className="mb-5">
             <label className="block font-bold text-breezy">{label} :</label>
@@ -23,7 +36,7 @@ const Field: React.FC<FieldProps> = ({name, label, type = 'text', value, require
                 <textarea
                     id={name}
                     name={name}
-                    value={value}
+                    value={typeof value === 'string' ? value : ''}
                     onChange={onChange}
                     placeholder={placeholder}
                     required={required}

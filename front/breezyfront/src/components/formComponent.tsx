@@ -1,12 +1,12 @@
 import React from 'react';
 import Field from './fieldComponent';
 import type { FieldProps } from '../types/FieldProps';
-import type { FormDataPost, FormDataInfoUserPost } from '../types/FormDataPost';
+import type { FormDataPost, FormDataInfoUserPost, FormDataEdit } from '../types/FormDataPost';
 
 interface RegisterFormProps {
     title: string;
     showTitle: boolean;
-    formData: FormDataPost | FormDataInfoUserPost;
+    formData: FormDataPost | FormDataInfoUserPost | FormDataEdit;
     fields: FieldProps[];
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
     onChangeImg: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
@@ -21,9 +21,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ title, showTitle, formData,
         <form onSubmit={onSubmit}>
             {showTitle && <h2>{title}</h2>}
             <div className={gridClass}>
-                {fields.map(({ name, label, type = 'text', required = false, placeholder }, i) => {
-                    const value = formData[name];
-
+                {fields.map(({ name, label, type = 'text', required = false, placeholder, value}, i) => {
+                    const value_ = formData[name] ? formData[name] : value;
                     return (
                         <Field
                             key={i}
@@ -32,8 +31,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ title, showTitle, formData,
                             type={type}
                             required={required}
                             placeholder={placeholder}
+                            //value={value}
                             onChange={type === 'file' ? onChangeImg : onChange}
-                            {...(type !== 'file' && { value: (value as string) || '' })}
+                            {...({ value: (value_ as string) || '' })}
                         />
                     );
                 })}

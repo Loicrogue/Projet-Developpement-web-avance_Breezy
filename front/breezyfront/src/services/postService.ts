@@ -9,6 +9,7 @@ import {
     getPaginatedPostsByUserApi, getPaginatedPostsSubscribeApi,
     likePostApi,
     getLikeStatusApi,
+    editPostApi,
 } from '../api/postAPI';
 import type { UserType } from '../types/UserType';
 
@@ -24,6 +25,11 @@ export async function findAllChildrenPost(accessToken: string, id_authentication
 
 export async function createPost(id_parent: string | null, content: string, image: File | null, accessToken: string) {
     const response = await createPostApi(id_parent, content, image, accessToken);
+    return response.data;
+}
+
+export async function editPost(id_parent: string | null, content: string, isOldImage : boolean, image: File | null, id: string | null, accessToken: string) {
+    const response = await editPostApi(id_parent, content, isOldImage, image, id, accessToken);
     return response.data;
 }
 

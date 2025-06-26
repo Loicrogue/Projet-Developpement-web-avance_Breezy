@@ -10,6 +10,11 @@ router.post(
   requiredFieldBody(["decodeJWT", "content"]),
   postController.createPost,
 );
+router.put(
+  "/editPost",
+  requiredFieldBody(["decodeJWT", "content"]),
+  postController.editPost,
+);
 router.get("/findAllPost", postController.findAllPost);
 router.get("/findAllChildrenPost", postController.findAllChildrenPost);
 router.get("/findPostById", postController.findPostById);

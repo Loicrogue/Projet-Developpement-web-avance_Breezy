@@ -15,6 +15,7 @@ type ModalProps = {
     onClose: () => void;
     postType: PostType;
     onOpenResponseModal: () => void;
+    onOpenEditModal: () => void;
     onOpenDetailsModal: (e: React.MouseEvent<HTMLElement>, post: PostType) => void;
     setSelectedPost: Dispatch<SetStateAction<PostType | null>>;
     isSub: boolean;
@@ -23,7 +24,7 @@ type ModalProps = {
     handleSubscribe: (e: React.MouseEvent<HTMLButtonElement>, connectedUser: UserType | undefined, creator: LinkedUser) => void;
 };
 
-function DetailsPostModal({ isOpen, postType, onOpenResponseModal, onOpenDetailsModal, backChange, handleSubscribe, listSubscribers }: ModalProps) {
+function DetailsPostModal({ isOpen, postType, onOpenResponseModal, onOpenEditModal, onOpenDetailsModal, backChange, handleSubscribe, listSubscribers }: ModalProps) {
     const { posts, fetchPosts } = useGetAllChildrenPost();
     const { connectedUser } = useDecodeToken();
 
@@ -80,6 +81,7 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, onOpenDetails
                 onClick={() => {}}
                 onImageClick={openImageModal}
                 onOpenResponse={onOpenResponseModal}
+                onOpenEdit={onOpenEditModal}
                 connectedUser={connectedUser}
                 isSub={listSubscribers?.some((s) => s.id_authentication === postType.creator.id_authentication) || false}
                 handleSubscribe={(e: React.MouseEvent<HTMLButtonElement>) => {
@@ -92,6 +94,7 @@ function DetailsPostModal({ isOpen, postType, onOpenResponseModal, onOpenDetails
                     onOpenDetails={onOpenDetailsModal}
                     onImageClick={setSelectedImage}
                     onOpenResponse={onOpenResponseModal}
+                    onOpenEdit={onOpenEditModal}
                     listSubscribers={listSubscribers}
                     connectedUser={connectedUser}
                     handleSubscribe={handleSubscribe}

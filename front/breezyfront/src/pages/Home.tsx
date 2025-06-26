@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { MagnifyingGlassIcon, ArrowPathIcon } from '@heroicons/react/24/solid';
@@ -21,7 +21,7 @@ import MenuComponent from '../components/menuComponent';
 import CreatePostModal from '../components/modals/createPostModal';
 import DetailsPostModal from '../components/modals/detailsPostModal';
 import ResponsePostModal from '../components/modals/responsePostModal';
-import { createPost, searchTags } from '../services/postService.ts';
+import { createPost, searchTags, editPost } from '../services/postService.ts';
 import { SearchBar } from '../components/searchBar';
 import ViewAnotherUserProfil from '../components/modals/viewAnotherUserProfil.tsx';
 import type { FormDataPost } from '../types/FormDataPost.ts';
@@ -35,6 +35,7 @@ import ViewPostsFromTag from '../components/modals/viewPostsFromTag.tsx';
 import PostsList from '../components/PostsList.tsx';
 import { useNavigate } from 'react-router-dom';
 import SignOutComponent from '../components/signOutComponent.tsx';
+import EditPostModal from '../components/modals/editPostModal.tsx';
 
 const Home = () => {
     // Validation et premiers accès
@@ -61,13 +62,18 @@ const Home = () => {
         setIsDetailsModalOpen,
         isResponseModalOpen,
         setIsResponseModalOpen,
+        isEditModalOpen,
+        setIsEditModalOpen,
         backChange,
         openDetailsModal,
         openResponseModal,
+        openEditModal,
         posts,
         setPosts,
         formDataResponse,
         setFormDataResponse,
+        formDataEdit,
+        setFormDataEdit,
         scrollableDivRef,
         handleSubmitResponsePost,
         responseProfilInfosRegister,
@@ -96,6 +102,7 @@ const Home = () => {
     const [isModalOpen3, setIsModalOpen3] = useState(false);
 
     const [formData, setFormData] = useState<FormDataPost>({
+        id: null,
         content: '',
         image: null,
     });
@@ -104,6 +111,12 @@ const Home = () => {
         const { name, value } = e.target;
         contentFormat(e, value);
         setFormData((prev) => ({ ...prev, [name]: value })); // On copie tout l'éat précédent et on modifier la clef
+    };
+
+    const handleChangeEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        contentFormat(e, value);
+        setFormDataEdit((prev) => ({ ...prev, [name]: value }));
     };
 
     const contentFormat = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, value: string) => {
@@ -195,6 +208,31 @@ const Home = () => {
         }
     };
 
+    const handleChangeImgEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
+            const file = e.target.files[0];
+            const { name } = e.target;
+            setFormDataEdit((prev) => ({ ...prev, [name]: file, isOldImage: false }));
+        }
+    };
+
+    useEffect(() => {
+        if (!isEditModalOpen || !selectedPost) return;
+
+        const loadImageAsFile = async () => {
+            const isOldImage = selectedPost.medias ? true : false;
+            
+            setFormDataEdit({
+            id: selectedPost._id,
+            content: selectedPost.content,
+            image: null,
+            isOldImage: isOldImage
+            });
+        };
+
+    loadImageAsFile();
+    }, [isEditModalOpen, selectedPost]);
+
     // Fonction de récupération des infos profil
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -213,23 +251,28 @@ const Home = () => {
             if (error.response) alert(error.response.data.error);
             else alert(error.message || 'Une erreur inconnue est survenue');
         }
-        setFormData({ content: '', image: null });
+        setFormData({ content: '', image: null, id:null });
     };
+    
+    const handleSubmitEdit = async (e: React.FormEvent) => {
+    try {
+        e.preventDefault();
+        if (!accessToken) return;
+        const response = await editPost(null, formDataEdit.content, formDataEdit.isOldImage, formDataEdit.image, formDataEdit.id, accessToken);
+        const newEditPost = (response as { post: PostType }).post;
+        setPosts((prevPosts) => prevPosts.map((p) => (p._id === newEditPost._id ? newEditPost : p)));
+        setIsEditModalOpen(false);
+        
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+        console.log(error);
+        if (error.response) alert(error.response.data.error);
+        else alert(error.message || 'Une erreur inconnue est survenue');
+    }
+    setFormData({ content: '', image: null, id: null });
+};
 
     // Handlers formulaire réponse post
-    const handleChangeResponsePost = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        contentFormat(e, value);
-        setFormDataResponse((prev) => ({ ...prev, [name]: value }));
-    };
-
-    const handleChangeResponseImg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        if (e.target instanceof HTMLInputElement && e.target.files && e.target.files.length > 0) {
-            const file = e.target.files[0];
-            const { name } = e.target;
-            setFormDataResponse((prev) => ({ ...prev, [name]: file }));
-        }
-    };
 
     const handleSearchSelect = (id: number, type: string, name: string) => {
         if (type === 'user') {
@@ -313,12 +356,14 @@ const Home = () => {
                                 ref={scrollableDivRef}
                             >
                                 <div id="listPost">
+                                    
                                     <PostsList
                                         posts={posts.filter((post) => post.isPublished)}
                                         filterCondition={showAbonnes}
                                         onOpenDetails={openDetailsModal}
                                         onImageClick={setSelectedImage}
                                         onOpenResponse={openResponseModal}
+                                        onOpenEdit={openEditModal}
                                         listSubscribers={listSubscribers}
                                         connectedUser={connectedUser}
                                         handleSubscribe={handleSubscribe}
@@ -434,6 +479,7 @@ const Home = () => {
                                 postType={selectedPost}
                                 onOpenDetailsModal={openDetailsModal}
                                 onOpenResponseModal={openResponseModal}
+                                onOpenEditModal={openEditModal}
                                 setSelectedPost={setSelectedPost}
                                 backChange={backChange}
                                 listSubscribers={listSubscribers}
@@ -451,9 +497,28 @@ const Home = () => {
                                 postType={selectedPost}
                                 formData={formDataResponse}
                                 isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
-                                handleChange={handleChangeResponsePost}
+                                handleChange={handleChange}
                                 handleSubmit={handleSubmitResponsePost}
-                                handleChangeImg={handleChangeResponseImg}
+                                handleChangeImg={handleChangeImg}
+                                isTagOrUserTrigger={isTagOrUserTrigger}
+                                searchResults={searchResults}
+                                fillPreviewResponse={fillPreviewResponse}
+                                handleSubscribe={handleSubscribe}
+                            />
+                        </ModalComponent>
+                    )}
+
+                    {selectedPost && (
+                        <ModalComponent isOpen={isEditModalOpen} height="75%" width="50%" onClose={() => setIsEditModalOpen(false)}>
+                            <EditPostModal
+                                isOpen={isEditModalOpen}
+                                onClose={() => setIsEditModalOpen(false)}
+                                postType={selectedPost}
+                                formData={formDataEdit}
+                                isSub={listSubscribers?.some((s) => s.id_authentication === selectedPost.creator.id_authentication) || false}
+                                handleChange={handleChangeEdit}
+                                handleSubmit={handleSubmitEdit}
+                                handleChangeImg={handleChangeImgEdit}
                                 isTagOrUserTrigger={isTagOrUserTrigger}
                                 searchResults={searchResults}
                                 fillPreviewResponse={fillPreviewResponse}
@@ -465,7 +530,18 @@ const Home = () => {
                     {selectedImage && (
                         <ModalComponent isOpen={!!selectedImage} height="auto" width="50%" onClose={closeImageModal}>
                             <div className="flex justify-center items-center w-full h-full">
+                            {selectedImage.slice(-3) == "mp4" 
+                                ? 
+                                <video
+                                    src={selectedImage}
+                                    className="max-w-full max-h-[90vh] rounded-xl"
+                                    controls
+                                    muted
+                                    playsInline
+                                />
+                                : 
                                 <img src={selectedImage} alt="media-fullscreen" className="max-w-full max-h-[90vh] rounded-xl" />
+                            }
                             </div>
                         </ModalComponent>
                     )}

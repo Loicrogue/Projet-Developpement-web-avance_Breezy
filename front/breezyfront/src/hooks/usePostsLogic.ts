@@ -4,7 +4,7 @@ import { createPost, getPaginatedPosts, getPaginatedPostsByUser, getPaginatedPos
 import { usePostModals } from './usePostModals.ts';
 
 import type { PostType } from '../types/PostType';
-import type { FormDataPost } from '../types/FormDataPost';
+import type { FormDataEdit, FormDataPost } from '../types/FormDataPost';
 import { useGetDataProfile } from './useGetDataProfile.ts';
 import type { UserType } from '../types/UserType.ts';
 import type { LinkedUser } from '../types/LinkedUserType.ts';
@@ -33,9 +33,12 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         setIsDetailsModalOpen,
         isResponseModalOpen,
         setIsResponseModalOpen,
+        setIsEditModalOpen,
+        isEditModalOpen,
         backChange,
         openDetailsModal,
         openResponseModal,
+        openEditModal,
         isModalOpenUser,
         isModalOpenTag,
         setisModalOpenUser,
@@ -58,6 +61,13 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
     const [formDataResponse, setFormDataResponse] = useState<FormDataPost>({
         content: '',
         image: null,
+    });
+
+    const [formDataEdit, setFormDataEdit] = useState<FormDataEdit>({
+        isOldImage: false,
+        content: '',
+        image: null,
+        id: null
     });
 
     // Scroll infini
@@ -180,6 +190,23 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         setFormDataResponse({ content: '', image: null });
     };
 
+    const handleSubmitEditPost = async (e: React.FormEvent) => {
+        try {
+            e.preventDefault();
+            if (!accessToken || !selectedPost) return;
+
+            await createPost(selectedPost._id, formDataResponse.content, formDataResponse.image, accessToken);
+
+            setIsEditModalOpen(false);
+            setIsDetailsModalOpen(true);
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        } catch (error: any) {
+            if (error.response) alert(error.response.data.error);
+        }
+
+        setFormDataResponse({ content: '', image: null });
+    };
+
     return {
         isModalOpen,
         setIsModalOpen,
@@ -194,10 +221,13 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         isDetailsModalOpen,
         setIsDetailsModalOpen,
         isResponseModalOpen,
+        setIsEditModalOpen,
+        isEditModalOpen,
         setIsResponseModalOpen,
         backChange,
         openDetailsModal,
         openResponseModal,
+        openEditModal,
         posts,
         setPosts,
         loading,
@@ -210,6 +240,8 @@ export function usePostsLogic(options?: { userId?: number; showAbonnes?: boolean
         setLastId,
         formDataResponse,
         setFormDataResponse,
+        formDataEdit,
+        setFormDataEdit,
         loadPosts,
         scrollableDivRef,
         handleSubmitResponsePost,
