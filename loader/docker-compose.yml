@@ -46,7 +46,19 @@ services:
         - 27018:27017
       volumes:
         - mongoPost:/data/db
-
+  post-service:
+    build:
+      context: ../back/services/postService
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8083"
+    env_file:
+      - ../back/services/postService/.env
+    depends_on:
+      - mongoPost
+    environment:
+      MONGO_URI: mongodb://root:root@mongoPost:27017/mongoPost?authSource=admin
+    
   mongoMessage: 
     image: mongo:7.0
     environment:

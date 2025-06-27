@@ -24,8 +24,9 @@ const updateProfil = async (req: any, res: any) => {
         const response = await axios.put(`${process.env.LINK_PROFIL_SERVICE}/profil/updateProfil`,
            {...req.body, id_authentication: req.decodeToken.id_authentication}
         );
-        // const response2 = await axios.post(`${process.env.LINK_AUTH_SERVICE}/auth/token`, req.body);
-        //         res.status(response.status).json(response.data);
+        await axios.put(`${process.env.LINK_USER_SERVICE}/user/updateUser`,
+           {...req.body, id_authentication: req.decodeToken.id_authentication}
+        );
         res.status(response.status).json(response.data);
     }
     catch(err: any){

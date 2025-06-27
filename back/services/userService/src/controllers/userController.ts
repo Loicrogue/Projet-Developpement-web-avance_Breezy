@@ -24,6 +24,28 @@ const createUser = async(req: any, res: any) => {
     }
 }
 
+
+
+const updateUser = async (req: any, res: any) => {
+    console.log("req", req.body)
+  try {
+    const { id_authentication, pseudo } = req.body;
+
+    const profil = await userDB.findOne({ where: { id_authentication } });
+
+    if (!profil) {
+      return res.status(404).json("Profil not found");
+    }
+
+    await profil.update({ pseudo });
+
+    res.status(200).json("ok");
+  } catch (err) {
+    console.error("Error in updateUser:", err);
+    res.status(500).json(err);
+  }
+};
+
 const saveUserInfos = async(req: any, res: any) => {
     try{
         await userDB.update(
@@ -122,4 +144,4 @@ const searchUsers = async(req: any, res: any) => {
     }
 }
 
-export default {createUser, saveUserInfos, checkIfFirstLogin, getUserById, searchUsers};
+export default {createUser, saveUserInfos, checkIfFirstLogin, getUserById, searchUsers, updateUser};

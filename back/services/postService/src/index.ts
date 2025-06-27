@@ -30,7 +30,7 @@ const server = http.createServer(app);
 const MONGO_URL = `mongodb://${process.env.MONGO_INITDB_ROOT_USERNAME}:${process.env.MONGO_INITDB_ROOT_USERNAME}@${process.env.MONGO_INITDB_ROOT_ACCES}/${process.env.MONGO_INITDB_ROOT_NAME}?authSource=admin`
 
 mongoose
-    .connect(MONGO_URL)
+    .connect(process.env.MONGO_URI)
     .then(() => {
         console.log("connected to mongoose");
 
