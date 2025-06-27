@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import type { PostType } from '../types/PostType';
 import { useTranslation } from 'react-i18next';
-import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
-import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon, PencilIcon } from '@heroicons/react/24/outline';
+import { HeartIcon as HeartIconSolid, PencilIcon } from '@heroicons/react/24/solid';
+import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
@@ -198,14 +198,27 @@ const Post: React.FC<PostType> = ({
                     className="bg-green-breezy w-16 h-16 min-w-16 min-h-16 rounded-full object-cover"
                 />
                 <div className="flex flex-col w-full relative">
-                    <button
-                        onClick={(e: React.MouseEvent<HTMLElement>) => {
+                    {/*<button*/}
+                    {/*    onClick={(e: React.MouseEvent<HTMLElement>) => {*/}
+                    {/*        e.stopPropagation();*/}
+                    {/*    }}*/}
+                    {/*    className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300"*/}
+                    {/*>*/}
+                    {/*    <EllipsisHorizontalIcon className="size-7" />*/}
+                    {/*</button>*/}
+
+                    { creator.id_authentication == user.connectedUser?.id_authentication && (<button
+                        onClick={(e) => {
                             e.stopPropagation();
+                            onOpenEdit?.();
                         }}
                         className="absolute top-0 right-0 p-1 rounded-4xl text-green-breezy hover:bg-green-breezy/10 cursor-pointer transition duration-300"
+                        aria-label="Répondre"
                     >
-                        <EllipsisHorizontalIcon className="size-7" />
-                    </button>
+                        <PencilIcon className="size-6" />
+                    </button>)}
+
+
                     <div className="flex gap-2 items-center">
                         <span className="text-xl font-semibold">{creator.pseudo}</span>
                         <span className="text-sm text-gray-500">{datePostFormatted}</span>
@@ -340,17 +353,17 @@ const Post: React.FC<PostType> = ({
                             </button>
                             <span className="ms-1">{likesCount[_id] ?? nbLike}</span>
                         </div>
-                        <div className='flex items-center mt-2'>
-                            { creator.id_authentication == user.connectedUser?.id_authentication && (<button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onOpenEdit?.();
-                                }}
-                                aria-label="Répondre"
-                            >
-                                <PencilIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />
-                            </button>)}
-                        </div>
+                        {/*<div className='flex items-center mt-2'>*/}
+                        {/*    { creator.id_authentication == user.connectedUser?.id_authentication && (<button*/}
+                        {/*        onClick={(e) => {*/}
+                        {/*            e.stopPropagation();*/}
+                        {/*            onOpenEdit?.();*/}
+                        {/*        }}*/}
+                        {/*        aria-label="Répondre"*/}
+                        {/*    >*/}
+                        {/*        <PencilIcon className="text-breezy hover:text-green-breezy size-6 cursor-pointer" />*/}
+                        {/*    </button>)}*/}
+                        {/*</div>*/}
                     </div>
                 </div>
             </div>
