@@ -74,7 +74,7 @@ const Login = () => {
                 <div className="absolute bottom-0 left-0">
                     <ParametersComponent onClick={() => setIsModalOpen(true)} />
                 </div>
-                <ModalComponent isOpen={isModalOpen} height="45%" width="25%" onClose={() => setIsModalOpen(false)}>
+                <ModalComponent isOpen={isModalOpen} height="auto" width="25%" onClose={() => setIsModalOpen(false)} canScroll={false}>
                     <TraductionComponent />
                     <ThemeComponent />
                 </ModalComponent>
