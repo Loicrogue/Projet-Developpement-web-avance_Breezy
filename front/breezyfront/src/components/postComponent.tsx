@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import type { PostType } from '../types/PostType';
 import { useTranslation } from 'react-i18next';
-import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid, PencilIcon } from '@heroicons/react/24/solid';
-import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon } from '@heroicons/react/24/outline';
+import { EllipsisHorizontalIcon, HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
+import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon, PencilIcon } from '@heroicons/react/24/outline';
 import dayjs from 'dayjs';
 import ModalComponent from './ModalComponent';
 import ViewAnotherUserProfil from './modals/viewAnotherUserProfil';
