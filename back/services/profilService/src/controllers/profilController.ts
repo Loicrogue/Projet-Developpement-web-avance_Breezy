@@ -55,30 +55,6 @@ const saveProfilInfos = async (req: any, res: any) => {
     }
 }
 
-const getProfilInfos = async (req: any, res: any) => {
-    try {
-        const profil: any = await Profil.findOne({id_authentication: req.query.id_authentication});
-        if (!profil) {
-            return res.status(404).json("Profil not found");
-        }
-
-        res.status(200).json({
-            pseudo: profil.pseudo,
-            at: profil.atPseudo,
-            bio: profil.descriptionU,
-            pp: profil.pathProfilPicture,
-            nbSubcriber: profil.nbSubcriber,
-            nbFollower: profil.nbFollower,
-            followers: profil.followers,
-            conversations: profil.conversations
-        });
-    } catch (err: any) {
-        console.log(err);
-        console.error("Error in getProfilInfos:", err);
-        res.status(500).json(err);
-    }
-}
-
 const updateProfil = async(req: any, res: any) => {
     try{
         const updateFields: any = {
@@ -105,6 +81,30 @@ const updateProfil = async(req: any, res: any) => {
             pp: profil.pathProfilPicture,
         });
     }catch(err: any){
+        console.error("Error in getProfilInfos:", err);
+        res.status(500).json(err);
+    }
+}
+
+const getProfilInfos = async (req: any, res: any) => {
+    try {
+        const profil: any = await Profil.findOne({id_authentication: req.query.id_authentication});
+        if (!profil) {
+            return res.status(404).json("Profil not found");
+        }
+
+        res.status(200).json({
+            pseudo: profil.pseudo,
+            at: profil.atPseudo,
+            bio: profil.descriptionU,
+            pp: profil.pathProfilPicture,
+            nbSubcriber: profil.nbSubcriber,
+            nbFollower: profil.nbFollower,
+            followers: profil.followers,
+            conversations: profil.conversations
+        });
+    } catch (err: any) {
+        console.log(err);
         console.error("Error in getProfilInfos:", err);
         res.status(500).json(err);
     }

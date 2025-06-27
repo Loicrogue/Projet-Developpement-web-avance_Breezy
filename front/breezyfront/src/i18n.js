@@ -4,6 +4,9 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import Backend from 'i18next-http-backend';
 import enTranslation from './locales/en/translation.json';
 import frTranslation from './locales/fr/translation.json';
+import esTranslation from './locales/es/translation.json';
+import itTranslation from './locales/it/translation.json';
+import alTranslation from './locales/al/translation.json';
 
 i18n
   .use(Backend)
@@ -20,6 +23,15 @@ i18n
       },
       fr: {
         translation: frTranslation
+      },
+      es: {
+        translation: esTranslation
+      },
+      it: {
+        translation: itTranslation
+      },
+      al: {
+        translation: alTranslation
       }
     }    
   });

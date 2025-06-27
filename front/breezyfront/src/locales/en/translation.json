@@ -5,7 +5,10 @@
       "language": "Language:",
       "languageOptions": {
         "fr": "French",
-        "en": "English"
+        "en": "English",
+        "es": "Spanish",
+        "it": "Italian",
+        "al": "German"
       },
       "theme": "Theme:",
       "themeOptions": {
@@ -164,7 +167,9 @@
         "Messages": "Messages"
       },
       "middleBar": {
-        "ago": "ago"
+        "follow": "subscribed to you.",
+        "like": "liked your post.",
+        "message": "sent you a message."
       }
     },
     "messages": {
@@ -174,8 +179,15 @@
         "notifications": "Notifications",
         "messages": "Messages"
       },
+      "middleBar": {
+        "messagePlaceHolder": "Write a message...",
+        "sendButton": "Send"
+      },
       "rightSideBar": {
-        "ago": "ago"
+        "noConv": "Search for people to chat...",
+        "loadingConv": "Loading conversation...",
+        "seen": "Seen",
+        "newMessage": "Nouveau message"
       }
     }
   }
