@@ -10,7 +10,7 @@ dotenv.config();
 const generateAccessToken = (user: AuthType) => {
   try {
     return jwt.sign(user, process.env.ACCES_TOKEN_SECRET, {
-      expiresIn: "15min",
+      expiresIn: "1day",
     });
   } catch (err: any) {
     console.error(err);

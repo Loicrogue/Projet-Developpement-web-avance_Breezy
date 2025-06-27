@@ -19,7 +19,7 @@ export const useCheckIfFirstLogin = () => {
             } 
         } catch (error) {
             console.log("error checkIfFirstLogin", error);
-            navigate('/login');
+            //navigate('/login');
         }
         };
         checkLogin();
