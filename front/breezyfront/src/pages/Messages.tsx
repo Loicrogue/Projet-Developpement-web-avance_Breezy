@@ -30,6 +30,7 @@ const Messages = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const accessToken: string | null = localStorage.getItem('accessToken');
+    const [activeConvId, setActiveConvId] = useState<string | null>(null);
 
     const handleSearchSelect = async (id: number) => {
         const profilInfos = await getProfilInfos();
@@ -190,8 +191,8 @@ const Messages = () => {
                                             seen={conv.seen}
                                             targetUser={conv.targetUser}
                                             ppTargetUser={conv.targetUser.pathProfilPicture}
+                                            isActive={conv.id_conversation === activeConvId}
                                             onClick={() => {
-                                                console.log('chaque conv', conv);
                                                 setSearchbarIdRegister({
                                                     convId: conv.id_conversation,
                                                     targetUserId: conv.targetUser.id_authentication,
@@ -206,6 +207,8 @@ const Messages = () => {
                                                             : c,
                                                     ),
                                                 );
+
+                                                setActiveConvId(conv.id_conversation);
                                             }}
                                         />
                                     ))}

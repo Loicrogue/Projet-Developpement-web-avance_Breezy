@@ -260,6 +260,11 @@ const Home = () => {
 
             setPosts((prevPosts) => [newPost, ...prevPosts]);
             setIsModalOpen2(false);
+
+            // Renvoyer sur flux
+            resetPagination();
+            setAbonnes(false);
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             console.log(error);

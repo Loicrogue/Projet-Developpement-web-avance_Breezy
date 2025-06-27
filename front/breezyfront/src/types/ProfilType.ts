@@ -9,6 +9,7 @@ export interface convType {
     targetUser: LinkedUser;
     onClick?: (e: React.MouseEvent<HTMLElement>) => void;
     ppTargetUser: string;
+    isActive: boolean;
 }
 
 export interface profilInfos {

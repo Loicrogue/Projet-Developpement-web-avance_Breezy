@@ -2,11 +2,18 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { convType } from '../types/ProfilType';
 
-const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick, ppTargetUser }) => {
+const Conv: React.FC<convType> = ({ _id, lastMessage, seen, targetUser, onClick, ppTargetUser, isActive }) => {
     const { t } = useTranslation();
 
     return (
-        <div id={_id} key={_id} onClick={onClick} className="flex px-4 py-3 hover:bg-green-breezy/20 transition-all cursor-pointer">
+        <div
+            id={_id}
+            key={_id}
+            onClick={onClick}
+            className={`flex px-4 py-3 transition-all cursor-pointer 
+        ${isActive ? 'bg-green-breezy/30 border-l-4 border-green-breezy' : 'hover:bg-green-breezy/20'}
+    `}
+        >
             {/* Avatar */}
             <img src={ppTargetUser ? import.meta.env.VITE_LINK_USER_SERVICE + ppTargetUser : ''} alt="Profile" className="w-14 h-14 rounded-full object-cover mr-4 border border-gray-300" />
 
